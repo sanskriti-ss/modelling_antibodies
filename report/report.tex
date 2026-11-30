@@ -214,7 +214,7 @@ A key design choice is the asymmetric affinity: K\_d,CD20 = 1.0 nM vs. K\_d,CD3 
 
 \subsection{Integration of PK/PD and QE Binding Frameworks}
 
-This modelling mechanism follows the PK/PD framework from the \cite{ref6}. Glofitamab is a 2:1 CD20xCD3 bispecific T-cell engager clinically approved for relapsed/refractory diffuse large B-cell lymphoma (DLBCL). The model uses target-mediated drug disposition, ternary complex pharmacology, CRS risk prediction, and fatigue modeling to support dose optimization.
+The quasi-equilibrium binding component follows Ng and Bauer \cite{ref6}, and the target-mediated drug disposition framework follows Schropp et al. \cite{ref20}. Glofitamab is a 2:1 CD20xCD3 bispecific T-cell engager clinically approved for relapsed/refractory diffuse large B-cell lymphoma (DLBCL) \cite{ref22,ref26}. The model uses target-mediated drug disposition, ternary complex pharmacology, CRS risk prediction, and fatigue modeling to support dose optimization.
 \par\medskip
 
 Glofitamab bridges CD20+ B cells (tumor) to CD3+ T-cells (effector) via a ternary complex (RCAB). The complex is pharmacologically active (triggers T-cell activation, cytokine release, and then tumor cell killing). The 2:1 format (two CD20 arms, one CD3 arm) has high tumor binding with (designed) weak CD3 affinity to reduce off-tumor activation while being effective at binding to tumours.
@@ -247,13 +247,13 @@ From a modeling standpoint, CRS reflects the fact that different biological proc
 \label{eq:il6-response}
 \end{equation}
 
-\emph{Simplified $R_{TC}$-modulated IL-6 model based on a Hill-type cytokine framework from Lefévre et al. \cite{ref18}}
+\emph{Simplified $R_{TC}$-modulated IL-6 model based on a Hill-type cytokine framework from Lefèvre et al. \cite{ref1}}
 \par\medskip
 
 In Equation~\ref{eq:il6-response}, IL-6 represents the concentration of IL-6 in the bloodstream. The parameter k\textsubscript{prod} is the maximum rate at which activated immune cells produce IL-6, while $R_{TC}$ represents the concentration of the ternary complex responsible for activating T cells. The term EC\textsubscript{50} is the amount of ternary complex required to reach half of the maximum cytokine production rate, which introduces a nonlinear response. Finally, k\textsubscript{clear} represents the rate at which IL-6 is removed from circulation. Together, Equation~\ref{eq:il6-response} reflects how cytokine production increases with immune activation but eventually saturates, while clearance continuously reduces cytokine levels.
 \par\medskip
 
-To connect cytokine dynamics with drug behavior in the body, this model is coupled with pharmacokinetic equations \cite{ref4,ref6}. The drug concentration in the central compartment (blood plasma), denoted $D_c$, can be modeled as:
+To connect cytokine dynamics with drug behavior in the body, this model is coupled with pharmacokinetic equations \cite{ref20,ref21}. The drug concentration in the central compartment (blood plasma), denoted $D_c$, can be modeled as:
 \par\medskip
 
 \begin{equation}
@@ -310,17 +310,17 @@ Together, Equation~\ref{eq:il6-response} through Equation~\ref{eq:ternary-qe} fo
 
 \subsection{Modeling CRS and Hypothalamic Temperature Response}
 
-The modeling of hypothalamic temperature regulation during Glofitamab treatment follows a sequential cascade that bridges molecular immune activation with physical thermodynamic response. To accurately capture this process, we utilize a mechanistic PK/PD framework adapted from \cite{ref18}, which tracks the drug’s journey from blood infusion to the generation of a cytokine signal (\emph{Figure~\ref{fig:original-20})}. As Glofitamab bridges T-cells and target B-cells, it triggers the transition of naive T-cells into an activated state through a series of transit compartments. This activation eventually drives a massive burst of pyrogenic cytokines, specifically IL-6, which serves as the primary biological messenger to the central nervous system. In our model, Equation~\ref{eq:thermo-naive} and Equation~\ref{eq:thermo-il6} represent this drug-to-cytokine phase, ensuring we account for the critical transit delay observed in clinical fever onset.
+The modeling of hypothalamic temperature regulation during Glofitamab treatment follows a sequential cascade that bridges molecular immune activation with physical thermodynamic response. To accurately capture this process, we utilize a mechanistic PK/PD framework adapted from \cite{ref1}, which tracks the drug’s journey from blood infusion to the generation of a cytokine signal (\emph{Figure~\ref{fig:original-20})}. As Glofitamab bridges T-cells and target B-cells, it triggers the transition of naive T-cells into an activated state through a series of transit compartments. This activation eventually drives a massive burst of pyrogenic cytokines, specifically IL-6, which serves as the primary biological messenger to the central nervous system. In our model, Equation~\ref{eq:thermo-naive} and Equation~\ref{eq:thermo-il6} represent this drug-to-cytokine phase, ensuring we account for the critical transit delay observed in clinical fever onset.
 \par\medskip
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_20.pdf}
-\caption{Graphical representation of the mechanistic PK/PD model. The model describes the T-cell engager plasma concentration and its impact on the transition from naive T-cells to activated T-cells, leading to cytokine release and tumor cell killing. Adapted from: Lefèvre et al. (2025), Figure 1, reference \cite{ref18}.}
+\caption{Graphical representation of the mechanistic PK/PD model. The model describes the T-cell engager plasma concentration and its impact on the transition from naive T-cells to activated T-cells, leading to cytokine release and tumor cell killing. Adapted from: Lefèvre et al. (2025), Figure 1, reference \cite{ref1}.}
 \label{fig:original-20}
 \end{figure}
 
-Since the original model in \cite{ref18} concludes at the cytokine level, we expanded the architecture to include a final temperature control compartment with the corresponding ODEs (\emph{Figure~\ref{fig:original-21}}).
+Since the original model in \cite{ref1} concludes at the cytokine level, we expanded the architecture to include a final temperature control compartment with the corresponding ODEs (\emph{Figure~\ref{fig:original-21}}).
 \par\medskip
 
 \begin{figure}[H]
@@ -500,7 +500,7 @@ Fatigue remains unchanged despite variations in dose size and dosing interval, i
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/plot10_dose_temperature.pdf}
-\caption{Dose-dependent hypothalamic temperature response in the coupled Lef\`evre--Stolwijk model. From left to right: temperature trajectories, peak fever, and fever duration for 1.0, 2.5, 10.0, and 30.0 mg. Dashed reference lines indicate the fever thresholds.}
+\caption{Dose-dependent hypothalamic temperature response in the coupled Lef\`evre--Stolwijk model \cite{ref1,stolwijk1971}. From left to right: temperature trajectories, peak fever, and fever duration for 1.0, 2.5, 10.0, and 30.0 mg. Dashed reference lines indicate the fever thresholds.}
 \label{fig:plot10-dose-temperature}
 \end{figure}
 

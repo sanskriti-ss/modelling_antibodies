@@ -108,15 +108,16 @@ $\alpha$ & 1.0 & — & Cooperativity factor & Assumed & Default (tunable) \\
 \endfoot
 \bottomrule
 \endlastfoot
-$CL$ & 0.602 & L/day & Linear clearance & Clinical - Population PK modeling & Gibiansky et al \cite{ref21}, popPK analysis 2023 \\
+$CL$ & 0.602 & L/day & Linear clearance & Clinical - Population PK modeling & EAMS treatment protocol, section 5.2 \cite{ref21} \\
 $V_c$ & 3.33 & L & Central volume of distribution & Clinical - Population PK modeling & \cite{ref21} \\
 $V_p$ & 2.18 & L & Peripheral volume of distribution & Clinical - Population PK modeling & \cite{ref21} \\
-$Q$ & 0.459 & L/day & Intercompartmental clearance & Clinical - Population PK modeling & \cite{ref21} \\
+$Q$ & 0.459 & L/day & Intercompartmental clearance & Project value; provenance unverified & Source of listed value not verified \\
 $\mathrm{MW}$ & 197,000 & Da & Molecular weight & Drug Property & Glofitamab FDA label \cite{ref22} \\
 $t_{1/2,\mathrm{eff}}$ & \textasciitilde{}6.5 & days & Effective half-life at steady state & Drug Property & \cite{ref22} \\
 $CL_{\mathrm{TMDD},0}$ & 0.396 & L/day & Initial TMDD clearance (CD20-mediated) & Model-derived & \cite{ref21} \\
-$\tau_{\mathrm{TMDD}}$ & 1.56 & days & TMDD clearance decay time constant & Model-derived & \cite{ref21} \\
+$\tau_{\mathrm{TMDD}}$ & 1.56 & days & TMDD clearance decay time constant & Project parameterization & Compare decay half-life in \cite{ref21}; see note below \\
 \end{longtable}
+\par\smallskip\noindent\textit{Source clarification:} The EAMS protocol supports the listed $CL$, $V_c$, $V_p$, and initial time-varying clearance. It reports 1.56 days as a clearance-decay \emph{half-life}, not an exponential time constant. The project uses 1.56 days as $\tau_{\mathrm{TMDD}}$; that discrepancy and the source of $Q=0.459$ L/day remain unresolved. Model values are unchanged.
 \endgroup
 \end{landscape}
 \clearpage
@@ -168,9 +169,9 @@ $k_{\mathrm{deg},\mathrm{CD3}}$ & 0.2 & 1/day & CD3 degradation ($t_{1/2}$ \text
 \endfoot
 \bottomrule
 \endlastfoot
-$k_{\mathrm{int},\mathrm{CD20}}$ & 0.15 & 1/day & Drug–CD20 dimer internalization & Computational - Model parameter in Schropp et al. & \cite{ref20} (BsAb TMDD framework) \\
-$k_{\mathrm{int},\mathrm{CD3}}$ & 0.1 & 1/day & Drug–CD3 dimer internalization & Computational - Model parameter in Schropp et al. & \cite{ref20} \\
-$k_{\mathrm{int},\mathrm{RCAB}}$ & 0.3 & 1/day & Ternary complex internalization & Computational - Model parameter in Schropp et al. & \cite{ref20} \\
+$k_{\mathrm{int},\mathrm{CD20}}$ & 0.15 & 1/day & Drug–CD20 dimer internalization & Project model assumption; TMDD framework & \cite{ref20} (BsAb TMDD framework) \\
+$k_{\mathrm{int},\mathrm{CD3}}$ & 0.1 & 1/day & Drug–CD3 dimer internalization & Project model assumption; TMDD framework & \cite{ref20} \\
+$k_{\mathrm{int},\mathrm{RCAB}}$ & 0.3 & 1/day & Ternary complex internalization & Project model assumption; TMDD framework & \cite{ref20} \\
 \end{longtable}
 \endgroup
 \end{landscape}
@@ -199,14 +200,14 @@ $k_{\mathrm{deact}}$ & 1.5 & 1/day & T-cell deactivation rate & Computational - 
 $EC_{50,\mathrm{act}}$ & 0.3 & nM & RCAB EC50 for activation & Computational - Model-calibrated & Tuned \\
 $n_{\mathrm{hill}}$ & 2.0 & — & Hill coefficient & Assumed - Standard Hill coefficient & Standard cooperativity \\
 $k_{\mathrm{syn},\mathrm{IL6}}$ & 10.0 & pg/mL/day & Baseline IL-6 synthesis & Assumed - Physiologically informed & Physiological range \\
-$k_{\mathrm{deg},\mathrm{IL6}}$ & 6.0 & 1/day & IL-6 degradation ($t_{1/2}$ \textasciitilde{} 2.8h) & In vivo - Human & Nishimoto \& Kishimoto, Curr Opin Rheumatol 2006 \cite{ref25} \\
+$k_{\mathrm{deg},\mathrm{IL6}}$ & 6.0 & 1/day & IL-6 degradation ($t_{1/2}$ \textasciitilde{} 2.8h) & Project model assumption & Project rate assumption; IL-6 background: Nishimoto 2006 \cite{ref25} \\
 $E_{\mathrm{max},\mathrm{IL6}}$ & 500 & fold & Max IL-6 increase at full activation & Clinical - range and model calibrated & CRS clinical data range \\
 $k_{\mathrm{syn},\mathrm{TNF}}$ & 5.0 & pg/mL/day & Baseline TNF-$\alpha$ synthesis & Assumed - Physiologically informed & Physiological range \\
 $k_{\mathrm{deg},\mathrm{TNF}}$ & 8.0 & 1/day & TNF-$\alpha$ degradation ($t_{1/2}$ \textasciitilde{} 2h) & Assumed - Physiologically informed & Physiological range \\
 $E_{\mathrm{max},\mathrm{TNF}}$ & 200 & fold & Max TNF-$\alpha$ increase & Clinical - range and model calibrated & CRS clinical data range \\
-$\beta_0$ & -0.5 & — & Logistic intercept & Computational - Model-calibrated to clinical incidence & Tuned to Dickinson et al. 2021 \cite{ref26} (\textasciitilde{}56\% CRS at dose 1) \\
+$\beta_0$ & -0.5 & — & Logistic intercept & Computational - Model-calibrated to clinical incidence & Tuned to FDA label, section 5.1 \cite{ref22} (\textasciitilde{}56\% CRS at dose 1) \\
 $\beta_1$ & 1.8 & — & log($R_{\mathrm{CAB,peak}}$) coefficient & Computational - Model-calibrated & Tuned \\
-$\beta_2$ & -1.5 & — & Dose number coefficient (attenuation) & Computational - Model-calibrated to clinical incidence & Tuned to \cite{ref26} (56\% → 2.8\%) \\
+$\beta_2$ & -1.5 & — & Dose number coefficient (attenuation) & Computational - Model-calibrated to clinical incidence & Tuned to FDA label, section 5.1 \cite{ref22} (56\% → 2.8\%) \\
 \end{longtable}
 \endgroup
 \end{landscape}
@@ -235,10 +236,11 @@ $k_{\mathrm{out}}$ & 0.1 & 1/day & Fatigue resolution rate ($t_{1/2}$ \textascii
 $EC_{50,\mathrm{fatigue}}$ & 10.0 & burden units & Immune burden EC50 & Computational - Model-calibrated & Tuned \\
 $w_{\mathrm{cyt}}$ & 0.6 & — & Cytokine burden weight & Computational - Assumed weighting parameter & Tuned \\
 $w_{\mathrm{act}}$ & 0.4 & — & T-cell activation burden weight & Computational - Assumed weighting parameter & Tuned \\
-Grade 1 threshold & 0.3 & score units & Mild fatigue cutoff & Clinical - FDA label-informed and model-calibrated thresholds & Tuned to \cite{ref22} (85\% of cases) \\
-Grade 2 threshold & 2.0 & score units & Moderate fatigue cutoff & Clinical - FDA label-informed and model-calibrated thresholds & Tuned to \cite{ref22} (14\% of cases) \\
-Grade 3 threshold & 5.0 & score units & Severe fatigue cutoff & Clinical - FDA label-informed and model-calibrated thresholds & Tuned to \cite{ref22} (1.4\% of cases) \\
+Grade 1 threshold & 0.3 & score units & Mild fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \cite{ref22} (85\% of cases) \\
+Grade 2 threshold & 2.0 & score units & Moderate fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \cite{ref22} (14\% of cases) \\
+Grade 3 threshold & 5.0 & score units & Severe fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \cite{ref22} (1.4\% of cases) \\
 \end{longtable}
+\par\smallskip\noindent\textit{Source clarification:} The fatigue thresholds and 85/14/1.4\% grade distribution are project assumptions, not a grade-specific distribution verified in the FDA label. The label reports fatigue in 20\% of patients and grade 3--4 fatigue in 1.4\% of patients \cite{ref22}.
 \endgroup
 \end{landscape}
 \clearpage
@@ -262,9 +264,9 @@ Grade 3 threshold & 5.0 & score units & Severe fatigue cutoff & Clinical - FDA l
 \endlastfoot
 $C_{\mathrm{max}}$ (2.5 mg) & 0.674 µg/mL & \textasciitilde{}0.75 µg/mL & Clinical - Human & \cite{ref22} \\
 $C_{\mathrm{max}}$ (10 mg) & 2.34 µg/mL & \textasciitilde{}3.0 µg/mL & Clinical - Human & \cite{ref22} \\
-CRS onset & \textasciitilde{}14 hours & \textasciitilde{}13.5 hours & Clinical - Human & \cite{ref26} \\
-CRS at dose 1 & 56\% & \textasciitilde{}38\% & Clinical - Human & \cite{ref26} \\
-CRS attenuation & 56\% → 2.8\% & 38\% → 3\% & Clinical - Human & \cite{ref26} \\
+CRS onset & \textasciitilde{}14 hours & \textasciitilde{}13.5 hours & Clinical - Human & \cite{ref22} \\
+CRS at dose 1 & 56\% & \textasciitilde{}38\% & Clinical - Human & \cite{ref22} \\
+CRS attenuation & 56\% → 2.8\% & 38\% → 3\% & Clinical - Human & \cite{ref22} \\
 Fatigue grade distribution & 85/14/1.4\% (G1/G2/G3) & >95\% Grade 1 & Clinical - Human & \cite{ref22} \\
 \end{longtable}
 \endgroup
