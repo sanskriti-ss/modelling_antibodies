@@ -1,0 +1,1426 @@
+[
+  {
+    "index": 0,
+    "previous": "",
+    "caption": "Table 1. Kinetic parameters for the BS1 bispecific antibody model, reproduced from Ray et al. (2024).",
+    "rows": [
+      [
+        "Parameter",
+        "Description",
+        "Best-Fit Value",
+        "Units"
+      ],
+      [
+        "k_on,6R",
+        "Association rate to IL-6R (1st arm)",
+        "5.92 × 10⁻⁶",
+        "nM⁻¹s⁻¹"
+      ],
+      [
+        "k_on,8R",
+        "Association rate to IL-8R (1st arm)",
+        "9.03 × 10⁻⁶",
+        "nM⁻¹s⁻¹"
+      ],
+      [
+        "k_on,6R*",
+        "Association rate to IL-6R (2nd arm / cross-link)",
+        "8.11 × 10⁻⁸",
+        "(#/cell)⁻¹s⁻¹"
+      ],
+      [
+        "k_on,8R*",
+        "Association rate to IL-8R (2nd arm / cross-link)",
+        "1.24 × 10⁻⁷",
+        "(#/cell)⁻¹s⁻¹"
+      ],
+      [
+        "k_off,6R",
+        "Dissociation rate from IL-6R",
+        "5.61 × 10⁻⁵",
+        "s⁻¹"
+      ],
+      [
+        "k_off,8R",
+        "Dissociation rate from IL-8R",
+        "6.38 × 10⁻⁵",
+        "s⁻¹"
+      ]
+    ]
+  },
+  {
+    "index": 1,
+    "previous": "",
+    "caption": "Table 2. Parameters for the Glofitimab 2:1 extended binding model.",
+    "rows": [
+      [
+        "Parameter",
+        "Description",
+        "Value",
+        "Units",
+        "Source / Justification"
+      ],
+      [
+        "K_d,CD20",
+        "Equilibrium dissociation constant for CD20",
+        "1.0",
+        "nM",
+        "Obinutuzumab-derived high-affinity binding"
+      ],
+      [
+        "k_on,CD20",
+        "Initial association rate to CD20 (B-cell)",
+        "1.0 × 10⁻⁵",
+        "nM⁻¹s⁻¹",
+        "Standard mAb association rate"
+      ],
+      [
+        "k_off,CD20",
+        "Dissociation rate from monovalent CD20",
+        "1.0 × 10⁻⁵",
+        "s⁻¹",
+        "Calculated (K_d × k_on)"
+      ],
+      [
+        "K_d,CD3",
+        "Equilibrium dissociation constant for CD3",
+        "30.0",
+        "nM",
+        "Engineered low-affinity to limit systemic CRS"
+      ],
+      [
+        "k_on,CD3",
+        "Initial association rate to CD3 (T-cell)",
+        "1.0 × 10⁻⁵",
+        "nM⁻¹s⁻¹",
+        "Standard mAb association rate"
+      ],
+      [
+        "k_off,CD3",
+        "Dissociation rate from monovalent CD3",
+        "3.0 × 10⁻⁴",
+        "s⁻¹",
+        "Calculated (K_d × k_on)"
+      ],
+      [
+        "α",
+        "Volume-to-surface unit conversion factor",
+        "8.3 × 10⁻⁷",
+        "nM/(#/cell)",
+        "Ray et al. (2024)"
+      ],
+      [
+        "k_on,CD20*",
+        "Cross-linking rate to 2nd CD20 (bivalent anchor)",
+        "8.3 × 10⁻⁹",
+        "(#/cell)⁻¹s⁻¹",
+        "k_on,CD20 × 1000 × α"
+      ],
+      [
+        "k_off,CD20*",
+        "Dissociation rate from bivalent CD20 anchor",
+        "1.0 × 10⁻⁵",
+        "s⁻¹",
+        "Assumed similar to 1st arm"
+      ],
+      [
+        "k_on,CD3_syn",
+        "Association rate for 2:1 immunological synapse",
+        "8.3 × 10⁻¹⁰",
+        "(#/cell)⁻¹s⁻¹",
+        "k_on,CD3 × 100 × α (restricted trans-binding)"
+      ],
+      [
+        "k_off,CD3_syn",
+        "Dissociation rate from immunological synapse",
+        "3.0 × 10⁻⁴",
+        "s⁻¹",
+        "Assumed similar to monovalent CD3"
+      ],
+      [
+        "B_total",
+        "Total CD20 receptors per B-cell",
+        "2.0 × 10⁵",
+        "#/cell",
+        "Standard lymphoma cell expression"
+      ],
+      [
+        "T_total",
+        "Total CD3 receptors per T-cell",
+        "1.0 × 10⁵",
+        "#/cell",
+        "Standard peripheral T-cell expression"
+      ]
+    ]
+  },
+  {
+    "index": 2,
+    "previous": "",
+    "caption": "Table 1. Kinetic parameters for the BS1 bispecific antibody model [4]",
+    "rows": [
+      [
+        "Parameter",
+        "Description",
+        "Best-Fit Value",
+        "Units"
+      ],
+      [
+        "k_on,6R",
+        "Association rate to IL-6R (1st arm)",
+        "5.92 × 10⁻⁶",
+        "nM⁻¹s⁻¹"
+      ],
+      [
+        "k_on,8R",
+        "Association rate to IL-8R (1st arm)",
+        "9.03 × 10⁻⁶",
+        "nM⁻¹s⁻¹"
+      ],
+      [
+        "k_on,6R*",
+        "Association rate to IL-6R (2nd arm / cross-link)",
+        "8.11 × 10⁻⁸",
+        "(#/cell)⁻¹s⁻¹"
+      ],
+      [
+        "k_on,8R*",
+        "Association rate to IL-8R (2nd arm / cross-link)",
+        "1.24 × 10⁻⁷",
+        "(#/cell)⁻¹s⁻¹"
+      ],
+      [
+        "k_off,6R",
+        "Dissociation rate from IL-6R",
+        "5.61 × 10⁻⁵",
+        "s⁻¹"
+      ],
+      [
+        "k_off,8R",
+        "Dissociation rate from IL-8R",
+        "6.38 × 10⁻⁵",
+        "s⁻¹"
+      ]
+    ]
+  },
+  {
+    "index": 3,
+    "previous": "",
+    "caption": "Table 2. Parameters for the Glofitaimab 2:1 extended binding model",
+    "rows": [
+      [
+        "Parameter",
+        "Description",
+        "Value",
+        "Units",
+        "Source / Justification"
+      ],
+      [
+        "K_d,CD20",
+        "Equilibrium dissociation constant for CD20",
+        "1.0",
+        "nM",
+        "Obinutuzumab-derived high-affinity binding"
+      ],
+      [
+        "k_on,CD20",
+        "Initial association rate to CD20 (B-cell)",
+        "1.0 × 10⁻⁵",
+        "nM⁻¹s⁻¹",
+        "Standard mAb association rate"
+      ],
+      [
+        "k_off,CD20",
+        "Dissociation rate from monovalent CD20",
+        "1.0 × 10⁻⁵",
+        "s⁻¹",
+        "Calculated (K_d × k_on)"
+      ],
+      [
+        "K_d,CD3",
+        "Equilibrium dissociation constant for CD3",
+        "30.0",
+        "nM",
+        "Engineered low-affinity to limit systemic CRS"
+      ],
+      [
+        "k_on,CD3",
+        "Initial association rate to CD3 (T-cell)",
+        "1.0 × 10⁻⁵",
+        "nM⁻¹s⁻¹",
+        "Standard mAb association rate"
+      ],
+      [
+        "k_off,CD3",
+        "Dissociation rate from monovalent CD3",
+        "3.0 × 10⁻⁴",
+        "s⁻¹",
+        "Calculated (K_d × k_on)"
+      ],
+      [
+        "α",
+        "Volume-to-surface unit conversion factor",
+        "8.3 × 10⁻⁷",
+        "nM/(#/cell)",
+        "[4]"
+      ],
+      [
+        "k_on,CD20*",
+        "Cross-linking rate to 2nd CD20 (bivalent anchor)",
+        "8.3 × 10⁻⁹",
+        "(#/cell)⁻¹s⁻¹",
+        "k_on,CD20 × 1000 × α"
+      ],
+      [
+        "k_off,CD20*",
+        "Dissociation rate from bivalent CD20 anchor",
+        "1.0 × 10⁻⁵",
+        "s⁻¹",
+        "Assumed similar to 1st arm"
+      ],
+      [
+        "k_on,CD3_syn",
+        "Association rate for 2:1 immunological synapse",
+        "8.3 × 10⁻¹⁰",
+        "(#/cell)⁻¹s⁻¹",
+        "k_on,CD3 × 100 × α (restricted trans-binding)"
+      ],
+      [
+        "k_off,CD3_syn",
+        "Dissociation rate from immunological synapse",
+        "3.0 × 10⁻⁴",
+        "s⁻¹",
+        "Assumed similar to monovalent CD3"
+      ],
+      [
+        "B_total",
+        "Total CD20 receptors per B-cell",
+        "2.0 × 10⁵",
+        "#/cell",
+        "Standard lymphoma cell expression"
+      ],
+      [
+        "T_total",
+        "Total CD3 receptors per T-cell",
+        "1.0 × 10⁵",
+        "#/cell",
+        "Standard peripheral T-cell expression"
+      ]
+    ]
+  },
+  {
+    "index": 4,
+    "previous": "Binding Affinities",
+    "caption": "Table 3. Binding affinities and kinetic parameters for CD20 and CD3 interactions",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "KD_CD20",
+        "4.8",
+        "nM",
+        "CD20 binding affinity (on B cells)",
+        "In vitro - Flow cytometry binding assay",
+        "Bacac et al., Clin Cancer Res 2018 [19]"
+      ],
+      [
+        "KD_CD3",
+        "100",
+        "nM",
+        "CD3 binding affinity (intentionally weak)",
+        "Adapted from [19]",
+        "[19]"
+      ],
+      [
+        "kon_CD20",
+        "0.1",
+        "1/(nM·day)",
+        "CD20 association rate",
+        "Adapted from [19] and [20]",
+        "[19], Schropp et al. 2019 [20]"
+      ],
+      [
+        "koff_CD20",
+        "0.48",
+        "1/day",
+        "CD20 dissociation rate (= KD × kon)",
+        "Derived",
+        "Derived from KD_CD20"
+      ],
+      [
+        "kon_CD3",
+        "0.01",
+        "1/(nM·day)",
+        "CD3 association rate",
+        "Adapted from [19] and [20]",
+        "[19, 20]"
+      ],
+      [
+        "koff_CD3",
+        "1.0",
+        "1/day",
+        "CD3 dissociation rate (= KD × kon)",
+        "Derived",
+        "Derived from KD_CD3"
+      ],
+      [
+        "alpha",
+        "1.0",
+        "—",
+        "Cooperativity factor",
+        "Assumed",
+        "Default (tunable)"
+      ]
+    ]
+  },
+  {
+    "index": 5,
+    "previous": "Pharmacokinetic Parameters",
+    "caption": "Table 4. Pharmacokinetic parameters used in TMDD model",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "CL",
+        "0.602",
+        "L/day",
+        "Linear clearance",
+        "Clinical - Population PK modeling",
+        "Gibiansky et al [21], popPK analysis 2023"
+      ],
+      [
+        "Vc",
+        "3.33",
+        "L",
+        "Central volume of distribution",
+        "Clinical - Population PK modeling",
+        "[21]"
+      ],
+      [
+        "Vp",
+        "2.18",
+        "L",
+        "Peripheral volume of distribution",
+        "Clinical - Population PK modeling",
+        "[21]"
+      ],
+      [
+        "Q",
+        "0.459",
+        "L/day",
+        "Intercompartmental clearance",
+        "Clinical - Population PK modeling",
+        "[21]"
+      ],
+      [
+        "MW",
+        "197,000",
+        "Da",
+        "Molecular weight",
+        "Drug Property",
+        "Glofitamab FDA label [22]"
+      ],
+      [
+        "t½eff",
+        "~6.5",
+        "days",
+        "Effective half-life at steady state",
+        "Drug Property",
+        "[22]"
+      ],
+      [
+        "CL_TMDD_0",
+        "0.396",
+        "L/day",
+        "Initial TMDD clearance (CD20-mediated)",
+        "Model-derived",
+        "[21]"
+      ],
+      [
+        "tau_TMDD",
+        "1.56",
+        "days",
+        "TMDD clearance decay time constant",
+        "Model-derived",
+        "[21]"
+      ]
+    ]
+  },
+  {
+    "index": 6,
+    "previous": "Receptor Densities and Turnover",
+    "caption": "Table 5. Receptor densities and turnover parameters for CD20 and CD3",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "CD20/cell",
+        "250,000",
+        "molecules/cell",
+        "CD20 on B cells (NHL)",
+        "Assumed - Literature standard",
+        "Glennie et al. 2007 [23]"
+      ],
+      [
+        "CD3/cell",
+        "124,000",
+        "molecules/cell",
+        "CD3 on T cells",
+        "In vitro - Human",
+        "Haber et al. 2021 [24]"
+      ],
+      [
+        "ksyn_CD20",
+        "5.0",
+        "nM/day",
+        "CD20 synthesis rate",
+        "Computational - Derived from steady state assumption",
+        "Estimated (SS = ksyn/kdeg)"
+      ],
+      [
+        "kdeg_CD20",
+        "0.1",
+        "1/day",
+        "CD20 degradation (t½ ~ 7 days)",
+        "Estimated - Literature-informed",
+        "Estimated"
+      ],
+      [
+        "ksyn_CD3",
+        "10.0",
+        "nM/day",
+        "CD3 synthesis rate",
+        "Estimated - Literature-informed",
+        "Estimated"
+      ],
+      [
+        "kdeg_CD3",
+        "0.2",
+        "1/day",
+        "CD3 degradation (t½ ~ 3.5 days)",
+        "Estimated - Literature-informed",
+        "Estimated"
+      ]
+    ]
+  },
+  {
+    "index": 7,
+    "previous": "Internalization Rates",
+    "caption": "Table 6. Internalization rate constants for receptor-antibody complexes",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "kint_CD20",
+        "0.15",
+        "1/day",
+        "Drug–CD20 dimer internalization",
+        "Computational - Model parameter in Schropp et al.",
+        "[20] (BsAb TMDD framework)"
+      ],
+      [
+        "kint_CD3",
+        "0.1",
+        "1/day",
+        "Drug–CD3 dimer internalization",
+        "Computational - Model parameter in Schropp et al.",
+        "[20]"
+      ],
+      [
+        "kint_RCAB",
+        "0.3",
+        "1/day",
+        "Ternary complex internalization",
+        "Computational - Model parameter in Schropp et al.",
+        "[20]"
+      ]
+    ]
+  },
+  {
+    "index": 8,
+    "previous": "CRS Model Parameters",
+    "caption": "Table 7. CRS model parameters",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "kact",
+        "3.0",
+        "1/day",
+        "T-cell activation rate",
+        "Computational - Model-calibrated to clinical timing",
+        "Tuned to clinical CRS onset (~14h)"
+      ],
+      [
+        "kdeact",
+        "1.5",
+        "1/day",
+        "T-cell deactivation rate",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "EC50_act",
+        "0.3",
+        "nM",
+        "RCAB EC50 for activation",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "n_hill",
+        "2.0",
+        "—",
+        "Hill coefficient",
+        "Assumed - Standard Hill coefficient",
+        "Standard cooperativity"
+      ],
+      [
+        "ksyn_IL6",
+        "10.0",
+        "pg/mL/day",
+        "Baseline IL-6 synthesis",
+        "Assumed - Physiologically informed",
+        "Physiological range"
+      ],
+      [
+        "kdeg_IL6",
+        "6.0",
+        "1/day",
+        "IL-6 degradation (t½ ~ 2.8h)",
+        "In vivo - Human",
+        "Nishimoto & Kishimoto, Curr Opin Rheumatol 2006 [25]"
+      ],
+      [
+        "Emax_IL6",
+        "500",
+        "fold",
+        "Max IL-6 increase at full activation",
+        "Clinical - range and model calibrated",
+        "CRS clinical data range"
+      ],
+      [
+        "ksyn_TNF",
+        "5.0",
+        "pg/mL/day",
+        "Baseline TNF-α synthesis",
+        "Assumed - Physiologically informed",
+        "Physiological range"
+      ],
+      [
+        "kdeg_TNF",
+        "8.0",
+        "1/day",
+        "TNF-α degradation (t½ ~ 2h)",
+        "Assumed - Physiologically informed",
+        "Physiological range"
+      ],
+      [
+        "Emax_TNF",
+        "200",
+        "fold",
+        "Max TNF-α increase",
+        "Clinical - range and model calibrated",
+        "CRS clinical data range"
+      ],
+      [
+        "beta0",
+        "-0.5",
+        "—",
+        "Logistic intercept",
+        "Computational - Model-calibrated to clinical incidence",
+        "Tuned to Dickinson et al. 2021 [26] (~56% CRS at dose 1)"
+      ],
+      [
+        "beta1",
+        "1.8",
+        "—",
+        "log(RCAB_peak) coefficient",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "beta2",
+        "-1.5",
+        "—",
+        "Dose number coefficient (attenuation)",
+        "Computational - Model-calibrated to clinical incidence",
+        "Tuned to [26] (56% → 2.8%)"
+      ]
+    ]
+  },
+  {
+    "index": 9,
+    "previous": "Fatigue Model Parameters",
+    "caption": "Table 8. Fatigue model parameters",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "kin",
+        "0.12",
+        "1/day",
+        "Fatigue accumulation rate",
+        "Computational - Model-calibrated to clinical incidence",
+        "Tuned to ~20% incidence"
+      ],
+      [
+        "kout",
+        "0.1",
+        "1/day",
+        "Fatigue resolution rate (t½ ~ 7 days)",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "EC50_fatigue",
+        "10.0",
+        "burden units",
+        "Immune burden EC50",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "w_cyt",
+        "0.6",
+        "—",
+        "Cytokine burden weight",
+        "Computational - Assumed weighting parameter",
+        "Tuned"
+      ],
+      [
+        "w_act",
+        "0.4",
+        "—",
+        "T-cell activation burden weight",
+        "Computational - Assumed weighting parameter",
+        "Tuned"
+      ],
+      [
+        "Grade 1 threshold",
+        "0.3",
+        "score units",
+        "Mild fatigue cutoff",
+        "Clinical - FDA label-informed and model-calibrated thresholds",
+        "Tuned to [22] (85% of cases)"
+      ],
+      [
+        "Grade 2 threshold",
+        "2.0",
+        "score units",
+        "Moderate fatigue cutoff",
+        "Clinical - FDA label-informed and model-calibrated thresholds",
+        "Tuned to [22] (14% of cases)"
+      ],
+      [
+        "Grade 3 threshold",
+        "5.0",
+        "score units",
+        "Severe fatigue cutoff",
+        "Clinical - FDA label-informed and model-calibrated thresholds",
+        "Tuned to [22] (1.4% of cases)"
+      ]
+    ]
+  },
+  {
+    "index": 10,
+    "previous": "Clinical Validation Targets",
+    "caption": "Table 9. Clinical validation targets and model predictions",
+    "rows": [
+      [
+        "Endpoint",
+        "Clinical Data",
+        "Model Output",
+        "Type of Data",
+        "Source"
+      ],
+      [
+        "Cmax (2.5 mg)",
+        "0.674 µg/mL",
+        "~0.75 µg/mL",
+        "Clinical - Human",
+        "[22]"
+      ],
+      [
+        "Cmax (10 mg)",
+        "2.34 µg/mL",
+        "~3.0 µg/mL",
+        "Clinical - Human",
+        "[22]"
+      ],
+      [
+        "CRS onset",
+        "~14 hours",
+        "~13.5 hours",
+        "Clinical - Human",
+        "[26]"
+      ],
+      [
+        "CRS at dose 1",
+        "56%",
+        "~38%",
+        "Clinical - Human",
+        "[26]"
+      ],
+      [
+        "CRS attenuation",
+        "56% → 2.8%",
+        "38% → 3%",
+        "Clinical - Human",
+        "[26]"
+      ],
+      [
+        "Fatigue grade distribution",
+        "85/14/1.4% (G1/G2/G3)",
+        ">95% Grade 1",
+        "Clinical - Human",
+        "[22]"
+      ]
+    ]
+  },
+  {
+    "index": 11,
+    "previous": "Master Parameter & Variable Table",
+    "caption": "",
+    "rows": [
+      [
+        "Category",
+        "Symbol (Code)",
+        "Biological Definition",
+        "Value/Units"
+      ],
+      [
+        "Variable",
+        "BS1",
+        "Free Glofitamab (Bispecific Antibody)",
+        "Initial: 10 nM"
+      ],
+      [
+        "Variable",
+        "IL6R",
+        "Free CD20 receptors (Tumor Target)",
+        "Initial: 100 nM"
+      ],
+      [
+        "Variable",
+        "IL8R",
+        "Free CD3 receptors (T-cell Target)",
+        "Initial: 50 nM"
+      ],
+      [
+        "Variable",
+        "BS1_6R",
+        "Binary Complex: Drug bound only to CD20",
+        "Initial: 0 nM"
+      ],
+      [
+        "Variable",
+        "BS1_8R",
+        "Binary Complex: Drug bound only to CD3",
+        "Initial: 0 nM"
+      ],
+      [
+        "Variable",
+        "BS1_6R_8R",
+        "Ternary Complex: The \"T-cell Bridge\"",
+        "Initial: 0 nM"
+      ],
+      [
+        "Parameter",
+        "(CD20)",
+        "Association rate for CD20",
+        ""
+      ],
+      [
+        "Parameter",
+        "(CD3)",
+        "Dissociation rate for CD3",
+        ""
+      ],
+      [
+        "Parameter",
+        "alpha",
+        "Volume scaling factor",
+        "1 (Dimensionless)"
+      ]
+    ]
+  },
+  {
+    "index": 12,
+    "previous": "Binding Affinities",
+    "caption": "",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "KD_CD20",
+        "4.8",
+        "nM",
+        "CD20 binding affinity (on B cells)",
+        "In vitro - Flow cytometry binding assay",
+        "Bacac et al., Clin Cancer Res 2018"
+      ],
+      [
+        "KD_CD3",
+        "100",
+        "nM",
+        "CD3 binding affinity (intentionally weak)",
+        "Adapted from Bacac et al.",
+        "Bacac et al., Clin Cancer Res 2018"
+      ],
+      [
+        "kon_CD20",
+        "0.1",
+        "1/(nM·day)",
+        "CD20 association rate",
+        "Adapted from Bacac et al. and Schropp et al.",
+        "Bacac 2018; Schropp et al. 2019"
+      ],
+      [
+        "koff_CD20",
+        "0.48",
+        "1/day",
+        "CD20 dissociation rate (= KD × kon)",
+        "Derived",
+        "Derived from KD_CD20"
+      ],
+      [
+        "kon_CD3",
+        "0.01",
+        "1/(nM·day)",
+        "CD3 association rate",
+        "Adapted from Bacac et al. and Schropp et al.",
+        "Bacac 2018; Schropp et al. 2019"
+      ],
+      [
+        "koff_CD3",
+        "1.0",
+        "1/day",
+        "CD3 dissociation rate (= KD × kon)",
+        "Derived",
+        "Derived from KD_CD3"
+      ],
+      [
+        "alpha",
+        "1.0",
+        "—",
+        "Cooperativity factor",
+        "Assumed",
+        "Default (tunable)"
+      ]
+    ]
+  },
+  {
+    "index": 13,
+    "previous": "Pharmacokinetic Parameters",
+    "caption": "",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "CL",
+        "0.602",
+        "L/day",
+        "Linear clearance",
+        "Clinical - Population PK modeling",
+        "Gibiansky et al., popPK analysis 2023"
+      ],
+      [
+        "Vc",
+        "3.33",
+        "L",
+        "Central volume of distribution",
+        "Clinical - Population PK modeling",
+        "Gibiansky et al. 2023"
+      ],
+      [
+        "Vp",
+        "2.18",
+        "L",
+        "Peripheral volume of distribution",
+        "Clinical - Population PK modeling",
+        "Gibiansky et al. 2023"
+      ],
+      [
+        "Q",
+        "0.459",
+        "L/day",
+        "Intercompartmental clearance",
+        "Clinical - Population PK modeling",
+        "Gibiansky et al. 2023"
+      ],
+      [
+        "MW",
+        "197,000",
+        "Da",
+        "Molecular weight",
+        "Drug Property",
+        "Glofitamab FDA label"
+      ],
+      [
+        "t½eff",
+        "~6.5",
+        "days",
+        "Effective half-life at steady state",
+        "Drug Property",
+        "Glofitamab FDA label"
+      ],
+      [
+        "CL_TMDD_0",
+        "0.396",
+        "L/day",
+        "Initial TMDD clearance (CD20-mediated)",
+        "Model-derived",
+        "Gibiansky et al. 2023"
+      ],
+      [
+        "tau_TMDD",
+        "1.56",
+        "days",
+        "TMDD clearance decay time constant",
+        "Model-derived",
+        "Gibiansky et al. 2023"
+      ]
+    ]
+  },
+  {
+    "index": 14,
+    "previous": "Receptor Densities and Turnover",
+    "caption": "",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "CD20/cell",
+        "250,000",
+        "molecules/cell",
+        "CD20 on B cells (NHL)",
+        "Assumed - Literature standard",
+        "Glennie et al. 2007"
+      ],
+      [
+        "CD3/cell",
+        "124,000",
+        "molecules/cell",
+        "CD3 on T cells",
+        "In vitro - Human",
+        "Haber et al. 2021"
+      ],
+      [
+        "ksyn_CD20",
+        "5.0",
+        "nM/day",
+        "CD20 synthesis rate",
+        "Computational - Derived from steady state assumption",
+        "Estimated (SS = ksyn/kdeg)"
+      ],
+      [
+        "kdeg_CD20",
+        "0.1",
+        "1/day",
+        "CD20 degradation (t½ ~ 7 days)",
+        "Estimated - Literature-informed",
+        "Estimated"
+      ],
+      [
+        "ksyn_CD3",
+        "10.0",
+        "nM/day",
+        "CD3 synthesis rate",
+        "Estimated - Literature-informed",
+        "Estimated"
+      ],
+      [
+        "kdeg_CD3",
+        "0.2",
+        "1/day",
+        "CD3 degradation (t½ ~ 3.5 days)",
+        "Estimated - Literature-informed",
+        "E stimated"
+      ]
+    ]
+  },
+  {
+    "index": 15,
+    "previous": "Internalization Rates",
+    "caption": "",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "kint_CD20",
+        "0.15",
+        "1/day",
+        "Drug–CD20 dimer internalization",
+        "Computational - Model parameter in Schropp et al.",
+        "Schropp et al. 2019 (BsAb TMDD framework)"
+      ],
+      [
+        "kint_CD3",
+        "0.1",
+        "1/day",
+        "Drug–CD3 dimer internalization",
+        "Computational - Model parameter in Schropp et al.",
+        "Schropp et al. 2019"
+      ],
+      [
+        "kint_RCAB",
+        "0.3",
+        "1/day",
+        "Ternary complex internalization",
+        "Computational - Model parameter in Schropp et al.",
+        "Schropp et al. 2019"
+      ]
+    ]
+  },
+  {
+    "index": 16,
+    "previous": "CRS Model Parameters",
+    "caption": "",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "kact",
+        "3.0",
+        "1/day",
+        "T-cell activation rate",
+        "Computational - Model-calibrated to clinical timing",
+        "Tuned to clinical CRS onset (~14h)"
+      ],
+      [
+        "kdeact",
+        "1.5",
+        "1/day",
+        "T-cell deactivation rate",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "EC50_act",
+        "0.3",
+        "nM",
+        "RCAB EC50 for activation",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "n_hill",
+        "2.0",
+        "—",
+        "Hill coefficient",
+        "Assumed - Standard Hill coefficient",
+        "Standard cooperativity"
+      ],
+      [
+        "ksyn_IL6",
+        "10.0",
+        "pg/mL/day",
+        "Baseline IL-6 synthesis",
+        "Assumed - Physiologically informed",
+        "Physiological range"
+      ],
+      [
+        "kdeg_IL6",
+        "6.0",
+        "1/day",
+        "IL-6 degradation (t½ ~ 2.8h)",
+        "In vivo - Human",
+        "Nishimoto & Kishimoto, Curr Opin Rheumatol 2006"
+      ],
+      [
+        "Emax_IL6",
+        "500",
+        "fold",
+        "Max IL-6 increase at full activation",
+        "Clinical - range and model calibrated",
+        "CRS clinical data range"
+      ],
+      [
+        "ksyn_TNF",
+        "5.0",
+        "pg/mL/day",
+        "Baseline TNF-α synthesis",
+        "Assumed - Physiologically informed",
+        "Physiological range"
+      ],
+      [
+        "kdeg_TNF",
+        "8.0",
+        "1/day",
+        "TNF-α degradation (t½ ~ 2h)",
+        "Assumed - Physiologically informed",
+        "Physiological range"
+      ],
+      [
+        "Emax_TNF",
+        "200",
+        "fold",
+        "Max TNF-α increase",
+        "Clinical - range and model calibrated",
+        "CRS clinical data range"
+      ],
+      [
+        "beta0",
+        "-0.5",
+        "—",
+        "Logistic intercept",
+        "Computational - Model-calibrated to clinical incidence",
+        "Tuned to Dickinson et al. 2021 (~56% CRS at dose 1)"
+      ],
+      [
+        "beta1",
+        "1.8",
+        "—",
+        "log(RCAB_peak) coefficient",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "beta2",
+        "-1.5",
+        "—",
+        "Dose number coefficient (attenuation)",
+        "Computational - Model-calibrated to clinical incidence",
+        "Tuned to Dickinson et al. 2021 (56% → 2.8%)"
+      ]
+    ]
+  },
+  {
+    "index": 17,
+    "previous": "Fatigue Model Parameters",
+    "caption": "",
+    "rows": [
+      [
+        "Parameter",
+        "Value",
+        "Unit",
+        "Description",
+        "Method",
+        "Source"
+      ],
+      [
+        "kin",
+        "0.12",
+        "1/day",
+        "Fatigue accumulation rate",
+        "Computational - Model-calibrated to clinical incidence",
+        "Tuned to ~20% incidence"
+      ],
+      [
+        "kout",
+        "0.1",
+        "1/day",
+        "Fatigue resolution rate (t½ ~ 7 days)",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "EC50_fatigue",
+        "10.0",
+        "burden units",
+        "Immune burden EC50",
+        "Computational - Model-calibrated",
+        "Tuned"
+      ],
+      [
+        "w_cyt",
+        "0.6",
+        "—",
+        "Cytokine burden weight",
+        "Computational - Assumed weighting parameter",
+        "Tuned"
+      ],
+      [
+        "w_act",
+        "0.4",
+        "—",
+        "T-cell activation burden weight",
+        "Computational - Assumed weighting parameter",
+        "Tuned"
+      ],
+      [
+        "Grade 1 threshold",
+        "0.3",
+        "score units",
+        "Mild fatigue cutoff",
+        "Clinical - FDA label-informed and model-calibrated thresholds",
+        "Tuned to FDA label (85% of cases)"
+      ],
+      [
+        "Grade 2 threshold",
+        "2.0",
+        "score units",
+        "Moderate fatigue cutoff",
+        "Clinical - FDA label-informed and model-calibrated thresholds",
+        "Tuned to FDA label (14% of cases)"
+      ],
+      [
+        "Grade 3 threshold",
+        "5.0",
+        "score units",
+        "Severe fatigue cutoff",
+        "Clinical - FDA label-informed and model-calibrated thresholds",
+        "Tuned to FDA label (1.4% of cases)"
+      ]
+    ]
+  },
+  {
+    "index": 18,
+    "previous": "Clinical Validation Targets",
+    "caption": "",
+    "rows": [
+      [
+        "Endpoint",
+        "Clinical Data",
+        "Model Output",
+        "Type of Data",
+        "Source"
+      ],
+      [
+        "Cmax (2.5 mg)",
+        "0.674 µg/mL",
+        "~0.75 µg/mL",
+        "Clinical - Human",
+        "Glofitamab FDA label"
+      ],
+      [
+        "Cmax (10 mg)",
+        "2.34 µg/mL",
+        "~3.0 µg/mL",
+        "Clinical - Human",
+        "Glofitamab FDA label"
+      ],
+      [
+        "CRS onset",
+        "~14 hours",
+        "~13.5 hours",
+        "Clinical - Human",
+        "Dickinson et al., JCO 2021"
+      ],
+      [
+        "CRS at dose 1",
+        "56%",
+        "~38%",
+        "Clinical - Human",
+        "Dickinson et al., JCO 2021"
+      ],
+      [
+        "CRS attenuation",
+        "56% → 2.8%",
+        "38% → 3%",
+        "Clinical - Human",
+        "Dickinson et al., JCO 2021"
+      ],
+      [
+        "Fatigue grade distribution",
+        "85/14/1.4% (G1/G2/G3)",
+        ">95% Grade 1",
+        "Clinical - Human",
+        "Glofitamab FDA label"
+      ]
+    ]
+  },
+  {
+    "index": 19,
+    "previous": "",
+    "caption": "",
+    "rows": [
+      [
+        "Ray et al. (IL-6/8 bispecific)",
+        "This model (Glofitamab)",
+        "Role"
+      ],
+      [
+        "Target receptor (IL-6R)",
+        "CD20 (RA)",
+        "Tumor marker / targeting handle"
+      ],
+      [
+        "Second arm (IL-8R)",
+        "CD3 (RB)",
+        "Effector mechanism recruiter"
+      ],
+      [
+        "Ternary complex RCAB",
+        "RCAB",
+        "Active species"
+      ],
+      [
+        "kint (internalization)",
+        "kint_RCAB = 0.3/day",
+        "Complex turnover"
+      ],
+      [
+        "KD_target",
+        "KD_CD20 = 4.8 nM",
+        "Target binding"
+      ]
+    ]
+  }
+]

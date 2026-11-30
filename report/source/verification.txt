@@ -6,3 +6,5 @@ PASS: XeLaTeX compilation, no missing-character, overfull-box or LaTeX warnings 
 Equation-image OCR is a best-effort aid, not a replacement for preserved original images.
 
 Editorial revision: author names and collaboration credit removed; Overall summary renamed Abstract; informal Main takeaways paragraph removed. Verified in rebuilt PDF. Original extraction and initial text audit retain the source article for provenance.
+
+Nov 29 appendix restructure: 91/91 checked narrative blocks preserved under reference-only normalization. All 36 equations and 18 figures retained. Main text figures 1–15; moved figures A.1–A.3. Seven moved literature blocks in Appendix A. Nine native LaTeX tables in Appendix B, transcribed from the numbered appendix set in the source Google document. All 26 supplied references embedded with native bibitem/cite links; source numbering retained.

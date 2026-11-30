@@ -1,0 +1,44 @@
+[
+  {
+    "heading": "Modeling Frameworks for Antibody Therapy Dynamics",
+    "appendix_label": "app:modeling-frameworks",
+    "main_characters": 864,
+    "moved_characters": 1362
+  },
+  {
+    "heading": "Mass-Action ODE Models for Bispecific Binding",
+    "appendix_label": "app:mass-action",
+    "main_characters": 696,
+    "moved_characters": 1800
+  },
+  {
+    "heading": "Multivalent Binding and Avidity Effects",
+    "appendix_label": "app:avidity",
+    "main_characters": 479,
+    "moved_characters": 3000
+  },
+  {
+    "heading": "Quasi-Equilibrium Multivalent Binding Models",
+    "appendix_label": "app:qe",
+    "main_characters": 389,
+    "moved_characters": 1465
+  },
+  {
+    "heading": "Structural Design and Mechanism of Action of Bispecific Antibodies",
+    "appendix_label": "app:structural-design",
+    "main_characters": 0,
+    "moved_characters": 2591
+  },
+  {
+    "heading": "Cytokine Dynamics and CRS Mechanisms",
+    "appendix_label": "app:cytokines",
+    "main_characters": 1547,
+    "moved_characters": 3767
+  },
+  {
+    "heading": "Weight Loss Mechanisms",
+    "appendix_label": "app:weight-loss",
+    "main_characters": 0,
+    "moved_characters": 9909
+  }
+]

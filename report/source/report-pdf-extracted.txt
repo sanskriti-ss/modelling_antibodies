@@ -87,19 +87,7 @@ recycling, and turnover using coupled ODEs. For bispecific antibodies, this typi
                                                       3
 binary complexes and ternary complexes. Because all kinetic steps are modeled directly, mass-action sys-
 tems can capture transient behaviors such as time dependent target engagement, competition, and saturation.
-The second class comprises QE multivalent binding models formulated as DAE systems, which approximate
-fast binding dynamics using equilibrium relationships. When binding is fast relative to distribution, internal-
-ization, and turnover, we can approximate binding as relatively instantaneous. This replaces the fastest ODE
-dynamics with algebraic equilibrium relationships, producing DAEs. These formulations can dramatically
-reduce stiffness and parameter sensitivity while still retaining key nonlinearities.
-The final class consists of mechanistic PK/PD models for bispecifics. At the whole body scale, and within
-the context of this project, compartmental PK/PD frameworks describe antibody absorption, distribution
-between plasma and tissues, lymphatic transport, and elimination, while linking these processes to pharma-
-codynamic effects such as tumor killing and cytokine release. These models are well suited for dose and
-regimen exploration and translation across species and patient populations. However, they require careful
-assumptions about tissue structure, permeability, and target expression heterogeneity. Together, these three
-approaches underscore the need for integrated frameworks capable of capturing multivalent binding, immune
-activation, and clinically relevant outcomes, particularly those associated with CRS.
+See Appendix A.1.
 
 
 2.2   Mass-Action ODE Models for Bispecific Binding
@@ -110,128 +98,16 @@ focusing on a representative bispecific design (BS1) targeting IL-6 and IL-8 rec
 setup, they argue that bispecific binding can produce more efficient functional engagement than monospe-
 cific approaches because a single molecule can coordinate interactions across two receptor types rather than
 acting independently on one target at a time.
-A central contribution of the paper is a kinetic mass-action ODE model of cell-surface receptor–antibody
-binding, constructed to explicitly track the full set of interacting species over time.
+See Appendix A.2.
 
 
-
-
-                                                      4
-Figure 2: Schematic representations of mono- and bispecific antibody binding interactions and reaction kinetics. (A)
-Structural representation of monoclonal antibodies targeting IL-6R or IL-8R and a bispecific antibody. (B) Reversible
-binding interactions between antibodies and receptors governed by rate constants. (C) Simplified binding pathways
-demonstrating interconversion between free receptors, binary complexes, and ternary complexes [4].
-
-The binding model is given by Equation 1 and Equation 2:
-
-                            d[R1 · Ab]
-                                       = kon,R1 [R1 ][Ab] + koff,R2∗ [R1 · Ab · R2 ]
-                               dt                                                                                (1)
-                                         − kon,R2∗ [R2 ][R1 · Ab] − koff,R1 [R1 · Ab].
-
-                      d[R1 · Ab · R2 ]
-                                       = kon,R1∗ [R1 ][R2 · Ab] + kon,R2∗ [R2 ][R1 · Ab]
-                             dt                                                                                  (2)
-                                         − koff,R1∗ [R1 · Ab · R2 ] − koff,R2∗ [R1 · Ab · R2 ].
-Equation 1 and Equation 2 describe sequential antibody binding, where initial receptor engagement forms
-a binary complex followed by cross-linking to a second receptor to form a ternary complex [4].
-
-
-                                                         5
-2.3   Multivalent Binding and Avidity Effects
+2.3   Multivalent Binding and Avidity Effects
 A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects.
 Rhoden et al. [5] combine a mechanistic mass action ODE model of multivalent/bispecific binding with
 quantitative cell based receptor occupancy experiments to explain how antigen density and the expression
 ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent
 affinity (sometimes by orders of magnitude).
-The avidity model is given by Equation 3 through Equation 8.
-                               d[Ab]
-                                     = −kon
-                                          Ag1
-                                              [Ag1][Ab] − konAg2
-                                                                 [Ag2][Ab]
-                                 dt                                                                   (3)
-                                          Ag1            Ag2
-                                       + koff [BAg1 ] + koff [BAg2 ].
-
-                          d[Ag1]                          Ag1
-                                 = −kon
-                                      Ag1
-                                          [Ag1][Ab] + koff    [BAg1 ]
-                            dt
-                                                                                                      (4)
-                                                     [Ag1]             Ag1
-                                   − kon
-                                      Ag1
-                                          [Ag1eff ]         [BAg2 ] + koff [Bdbl ].
-                                                    [Ag10 ]
-                          d[Ag2]                          Ag2
-                                 = −kon
-                                      Ag2
-                                          [Ag2][Ab] + koff    [BAg2 ]
-                            dt
-                                                                                                      (5)
-                                                     [Ag2]             Ag2
-                                   − kon
-                                      Ag2
-                                          [Ag2eff ]         [BAg1 ] + koff [Bdbl ].
-                                                    [Ag20 ]
-                         d[BAg1 ]                         Ag1
-                                     Ag1
-                                  = kon  [Ag1][Ab] − koff      [BAg1 ]
-                            dt
-                                                                                                      (6)
-                                                       [Ag2]             Ag2
-                                    − kon
-                                        Ag2
-                                            [Ag2eff ]         [BAg1 ] + koff [Bdbl ].
-                                                      [Ag20 ]
-                         d[BAg2 ]                         Ag2
-                                     Ag2
-                                  = kon  [Ag2][Ab] − koff      [BAg2 ]
-                            dt
-                                                                                                      (7)
-                                                       [Ag1]             Ag1
-                                    − kon
-                                        Ag1
-                                            [Ag1eff ]         [BAg2 ] + koff [Bdbl ].
-                                                      [Ag10 ]
-                                 d[Bdbl ]    Ag1                   [Ag1]
-                                          = kon  [BAg2 ][Ag1eff ]
-                                   dt                             [Ag10 ]
-                                                Ag2                   [Ag2]                           (8)
-                                            + kon   [BAg1 ][Ag2eff ]
-                                                                     [Ag20 ]
-                                              (              )
-                                                 Ag1     Ag2
-                                            − koff    + koff   [Bdbl ].
-                                                      Ag1
-                                                     kon
-                                         Ab + Ag1 ⇄ BAg1 ,                                            (9)
-                                                      Ag1
-                                                     koff
-                                                      Ag2
-                                                     kon
-                                         Ab + Ag2 ⇄ BAg2 ,                                           (10)
-                                                      Ag2
-                                                     koff
-                                                             Ag2
-                                                            kon
-                                      BAg1 + Ag2    surf
-                                                            ⇄ Bdbl ,                                 (11)
-                                                             Ag2
-                                                            koff
-                                                             Ag1
-                                                            kon
-                                       BAg2 + Ag1    surf
-                                                             ⇄ Bdbl .                                (12)
-                                                             Ag1
-                                                            koff
-
-
-                                                      6
-Equation 3 through Equation 8 describe antibody-antigen dynamics; Equation 9 through Equation 12 show
-the corresponding reversible binding reactions. [5]
+See Appendix A.3.
 
 
 2.4   Quasi-Equilibrium Multivalent Binding Models
@@ -239,64 +115,13 @@ Ng and Bauer [6] utilize a QE binding model which is implemented using DAEs inst
 authors assume fast binding in kinetics equilibrates instantly in relation to the PK processes. The processes
 are then separated into two timescales, slow (in cases such as drug distribution, elimination, and receptor
 turnover) and fast (such as drug-receptor binding).
-The different ways biologics are able to bind constitute their pharmacokinetics and pharmacodynamics. Bi-
-ologics refer to complex and different groups of molecules that have diverse binding kinetics to receptors
-such as IgG, bispecific antibodies, and antibodies, each with different capabilities as to how many different
-receptors they can bind to at a time. Previous models have been created that show how drug receptor binding
-occurs and models the drug binding kinetics’ effects on PK and PD behaviors. These models were created
-with ODEs with rates of dissociation between drugs and receptors. The rates of dissociation however are
-hard to estimate because binding can be quicker than elimination and distribution. Additionally there are
-previously constructed QE models, but they have only taken into account drug-receptor interactions that
-can only bind one-to-one. Other such models have been created such as quasi-steady-state (QSS), yet each
-need intense mathematical derivations and cannot be generalized and applied in different instances without
-additional changes to the preexisting models. This study aims to construct a DAE based QE multivalent
-drug-receptor binding model to apply to different and complex drug receptor interactions of biologics with
-the goals of it being applicable across bispecific antibodies, IgG molecules, and anti-VEGF IgG monoclonal
-antibodies, in which each type can bind to different amounts of receptors.
+See Appendix A.4.
 
 
-2.5   Structural Design and Mechanism of Action of Bispecific Antibodies
-Madsen et al. [7] review the key structural and engineering principles that govern the design of bispecific
-antibodies, emphasizing that their therapeutic advantages arise directly from their dual-binding capability.
-Bispecific antibodies enable “simultaneous targeting of antigens and synergetic binding effects beyond what
-can be obtained even with combinations of conventional monospecific antibodies [7]”. However, this benefit
-comes with increased structural complexity compared to monospecific IgGs. The authors note that bispecific
-antibody development is frequently challenged by “decreased biophysical stability from fusion of exogenous
-antigen-binding domains” and “antibody chain mispairing [leads] to formation of antibody-related impurities
-that are very difficult to remove [7]”. As a result, bispecific antibody construction requires careful molecular
-engineering to ensure correct chain pairing, structural integrity, and favorable drug-like properties. This
-highlights that therapeutic performance is inseparable from structural design and manufacturability.
-
-
-
-
-                                                       7
-Figure 3: Mechanisms of bispecific antibody action, including cell bridging, receptor modulation, targeted localization,
-transport across barriers, and cofactor mimicry [7].
-
-
-
-
-                                                           8
-Figure 4: Structural classes of bispecific antibodies, including fragment-based, symmetric Fc-containing, and asym-
-metric Fc-containing formats [7].
-
-A central part of the paper is the emphasis on mechanism of action and spatial configuration. The authors
-explain that for many bispecific antibodies, efficacy depends on a precise “spatiotemporal connection be-
-tween the two binding events” meaning that “the two binding specificities must be engaged in a specific
-physical arrangement…and/or with a specific timing [7]”. Figure 3 illustrates key obligate mechanisms, in-
-cluding in-trans cell bridging and in-cis receptor agonism or antagonism, demonstrating how geometry and
-target positioning directly influence biological outcomes. Additionally, Figure 4 categorizes major molecu-
-lar formats like symmetric Fc-containing and asymmetric Fc-containing constructors which affect stability,
-valency, and chain-pairing risk.
-
-
-2.6   Cytokine Dynamics and CRS Mechanisms
+2.5   Cytokine Dynamics and CRS Mechanisms
 Although IL-6 is commonly used as the primary biomarker for CRS, it does not always fully capture the
 severity of the immune response. More recent studies suggest that other cytokines, particularly IL-10 and
-
-                                                        9
-interferon-gamma (IFN-γ), may be better indicators depending on the therapy being used. For example, one
+interferon-gamma (IFN-γ), may be better indicators depending on the therapy being used. For example, one
 paper states that “IL-6 trended with CRS for mosunetuzumab tebentafusp and tarlatamab, but IL-10 and
 IFN-γ better trended with CRS for glofitamab and elranatamab [8]”. Mechanistically, Glofitamab induces a
 rapid pharmacodynamic response that is characterized by early T-cell activation and cytokine release, with
@@ -305,171 +130,17 @@ Glofitamab caused dose-dependent induction of inflammatory cytokines right after
 IFN-γ peaking at the end of infusion, whereas IL-6 peaks later at approximately six hours after infusion.
 IL-10 was also rapidly induced alongside these early cytokines, indicating that it participates in the initial
 immune activation phase rather than only a delayed regulatory response. This supports the conclusion that
-IFN-γ and IL-10 are a better fit for modeling glofitamab-driven CRS, since these cytokines more directly
+
+
+                                                      4
+IFN-γ and IL-10 are a better fit for modeling glofitamab-driven CRS, since these cytokines more directly
 reflect early T-cell activation phases rather than the later downstream signal of the macrophage-amplified
 inflammatory cascade [8]. This shows that CRS should not be treated as a single-cytokine problem, but
 rather as a system involving multiple interacting cytokines.
-
-From a modeling perspective, IL-10 and IFN-γ can be incorporated using a similar structure to IL-6,
-with production and clearance terms coupled to immune cell populations. In CAR T-cell models, cytokine
-dynamics are described using ordinary differential equations (ODEs) that account for both cytokine
-production and decay, as well as their relationship to immune activation [2]. In these models, activated T
-cells and monocytes are the main drivers of IL-10 and IFN-γ production, which means their levels depend
-directly on immune activation. The models also introduce the idea of a combined cytokine burden that
-correlates CRS severity, rather than relying on a single cytokine measurement.
-
-These CAR-T based models are useful starting points for bispecific antibody modeling because their
-structure can be adapted. For example, CAR-T cell counts can be replaced with activated T-cell populations,
-and monocyte dynamics can be modified to represent macrophage or general immune activation states.
-Additionally, these models provide reasonable estimates for cytokine production and decay rates, along
-with reference concentration ranges for mild versus severe CRS. While the numerical values may differ due
-to differences in exposure time between CAR-T and bispecific therapies, general properties such as decay
-rates and equation structure can still be applied.
-Further understanding of IL-10 and IFN-γ comes from studies of cytokine storms, which focus on how dif-
-ferent cytokines interact over time. These studies show that IL-10 and IFN-γ operate on different timescales
-and have different roles in the immune response. IFN-γ acts as an early pro-inflammatory driver, increasing
-rapidly after immune activation and helping amplify the overall response. In contrast, IL-10 appears later
-and functions as part of a regulatory system that reduces inflammation. As described in one study, IFN-γ is
-an early driver while IL-10 is part of a later regulatory cluster [9]. IL-10 also has inhibitory effects on other
-cytokines, meaning it helps dampen the overall immune response once it has been activated.
-This regulatory role of IL-10 is also supported by reduced inflammatory response models. These models
-describe anti-inflammatory mediators such as cortisol and IL-10 that suppress pro-inflammatory signaling.
-In these frameworks, IL-10 is produced in response to immune activation and tissue damage, and then decays
-over time through first-order kinetics. Its main effect is to reduce the activity of pro-inflammatory cytokines,
-often through nonlinear inhibition such as Hill-type functions. This type of structure can be directly incor-
-porated into CRS models as a feedback mechanism.
-In addition to its role in cytokine signaling, IL-10 also affects immune cell behavior. For example, it has been
-shown to act as a down regulator of T-cell expansion and macrophage phenotypes, which further supports
-its role in limiting excessive immune activation [10]. Overall, this suggests that IL-10 acts as a stabilizing
-component in the system, while IFN-γ acts as an amplifying component.
+See Appendix A.6.
 
 
-                                                      10
-Based on these findings, a more complete CRS model should include both positive and negative mechanisms.
-IFN-γ contributes to early immune activation and amplification of cytokine release, while IL-10 provides
-delayed negative feedback that helps control and resolve inflammation. Incorporating both cytokines al-
-lows the model to better reproduce the characteristic rise-and-fall behavior of cytokine levels during CRS.
-However, these additions still require calibration using clinical data, particularly for Glofitamab, in order to
-accurately match observed cytokine levels and CRS grading.
-
-
-2.7   Weight Loss Mechanisms
-Weight loss in this system arises from two overlapping sources: the underlying cancer/cachexia state and
-treatment associated inflammatory signaling. For modeling purposes, this distinction matters because acute
-cytokine elevations during CRS are most likely to capture short term anorexia and sickness behavior, whereas
-larger, progressive body weight decline is more consistent with chronic cachexia, which involves ongoing
-loss of both fat and lean tissue rather than reduced intake alone [11, 12, 13]. This has also been clinically
-supported by a CAR T-cell lymphoma study, which found that recent pre-treatment weight loss was associ-
-ated with higher inflammatory markers, including IL-6, and with poorer outcomes, suggesting that weight
-loss should be treated as a meaningful inflammatory disease state rather than a trivial side effect [14].
-A major mechanism is IL-6 driven skeletal muscle wasting. Chronic IL-6 has been identified as a critical in-
-flammatory mediator in cancer cachexia and is strongly linked to loss of muscle mass [15]. More specifically,
-it has been shown that IL-6 overexpression can accelerate body weight loss and muscle wasting, while IL-6
-receptor blockade can improve mitochondrial content and attenuated progression of cachexia [16]. Mecha-
-nistically, this muscle loss pathway involves proteolysis, autophagy, and mitochondrial dysfunction: early
-in cachexia, PGC-1α, Mfn1, and Mfn2 are suppressed, and with progressive wasting, FIS1 increases, sup-
-porting a shift toward impaired mitochondrial maintenance and a more catabolic muscle state [16]. Thus,
-IL-6 is not simply associated with weakness, it plausibly contributes directly to the lean mass component of
-weight loss through muscle proteolysis and mitochondrial remodeling [15, 16].
-A second major mechanism is IL-6 driven adipose depletion. In a study with cachectic patients, serum IL-6
-was positively associated with serum free fatty acids, supporting a link between IL-6 and adipose lipolysis
-[12]. This same study found that white adipose tissue lipolysis is elevated in early cachexia, whereas white
-adipose browning is more evident in late cachexia, therefore suggesting a progression from early fat mo-
-bilization to later thermogenic energy wasting [12]. Importantly, blocking IL-6 signaling with anti-IL-6R
-inhibited lipolysis and browning, and partially preserved fat mass in cachectic mice, indicating that IL-6 is
-a strong candidate driver of the fat loss component of weight loss [12]. This has been corroborated in the
-literature, describing chronic IL-6 as promoting lipolysis, browning, insulin resistance, and negative energy
-balance in cachexia [11].
-In addition to these tissue effects, the reviewed literature supports a central hypothalamic mechanism that
-can further amplify weight loss. Cachexia is described as a state produced by a “synergistic combination”
-of decreased appetite and increased metabolism of fat and lean body mass [13]. The hypothalamus contains
-anorexigenic POMC/CART neurons and orexigenic AgRP/NPY neurons, and cytokine signaling shifts this
-system towards reduced feeding and greater catabolic output [13, 17]. More broadly, hypothalamic inflam-
-mation is described as a key driver of anorexia, lethargy, altered energy balance, and downstream catabolism,
-with the HPA axis and related neuroendocrine pathways promoting adipose lipolysis and skeletal muscle pro-
-teolysis [17]. An IL-6 specific version of this pathway is further supported, as IL-6 can suppress appetite
-by inhibiting NPY/AgRP neurons and stimulating POMC neurons while also increasing energy expenditure
-[11]. Therefore, any observed weight loss can be understood as the result of both reduced intake and active
-inflammatory tissue wasting, not appetite loss or weakness alone [13, 17].
-
-
-                                                      11
-Taken together, the literature supports representing body weight as the sum of at least two biological compart-
-ments, namely fat mass and lean mass, with an additional central regulatory effect for hypothalamic appetite
-and energy balance signaling. In this framework, chronic IL-6 contributes to fat loss through lipolysis and
-browning, to muscle loss through proteolysis, autophagy, and mitochondrial dysfunction, and to further
-weight decline through centrally mediated anorexia and increased energy expenditure [12, 13, 16, 17]. Ac-
-cordingly, modeling CRS associated IL-6 is most appropriate for capturing short term appetite suppression
-and sickness behavior, whereas long term progressive weight loss is more plausibly explained by a sustained
-IL-6 centered cachexia process. The literature reviewed supports an inflammatory cachexia mechanism as
-the main explanation for weight loss. Based on these findings, a possible model is given below.
-
-
-                                          W (t) = F (t) + L(t).                                           (13)
-Equation 13 expresses total body weight as the sum of fat mass and lean mass.
-                                        (                               )
-                      dF                                  IL6
-                          = kF,in I(H) − kF,0 + kF,IL6          + kF B B F.                               (14)
-                       dt                              KF + IL6
-                                        (                               )
-                      dL                                 IL6
-                          = kL,in I(H) − kL,0 + kL,IL6          + kLM M L.                                (15)
-                      dt                               KL + IL6
-                                       dB        IL6
-                                          = aB          − dB B.                                           (16)
-                                       dt      KB + IL6
-                                     dM         IL6
-                                         = aM          − dM M.                                            (17)
-                                      dt      KM + IL6
-                                      dH         IL6
-                                          = aH          − dH H.                                           (18)
-                                       dt      KH + IL6
-Equation 14 through Equation 18 describe IL-6 mediated fat loss, lean mass loss, adipose browning, muscle
-catabolism, and hypothalamic appetite dysregulation.
-
-                                                          I0
-                                           I(H) =               .                                         (19)
-                                                       1 + αH H
-Equation 19 defines the effective nutritional drive.
-This proposed model is consistent with the literature reviewed, as it captures an IL-6 dependent fat loss path-
-way through lipolysis and later browning [12], an IL-6 dependent lean mass loss pathway through proteolysis,
-autophagy, and mitochondrial dysfunction [15, 16], and a central appetite/energy expenditure pathway [13,
-17].
-In Equation 13 through Equation 19, with t as time, W(t) represents total body weight, F(t) represents fat
-mass, and L(t) represents lean mass, interpreted mainly as muscle containing lean tissue. IL6 is circulat-
-ing IL-6 concentration. B(t) is a lumped adipose browning/thermogenic state, representing the degree to
-which adipose tissue has shifted toward a beige/brown, energy wasting phenotype. M(t) is a lumped muscle
-catabolic/mitochondrial dysfunction state, representing the downstream muscle damaging processes trig-
-gered by chronic inflammation, such as mitochondrial remodeling, oxidative stress, autophagy, and proteol-
-ysis. H(t) is a lumped hypothalamic anorexia/catabolic drive state, representing central cytokine signaling
-that suppresses appetite and raises catabolic tone. I(H) is the effective nutritional or intake related support
-term after hypothalamic suppression is taken into account, and I_0 is its baseline value when hypothalamic
-inhibition is absent. α_H measures how strongly hypothalamic inflammation suppresses intake.
-
-
-                                                       12
-kF,in is the rate at which effective nutritional input supports maintenance or gain of fat mass. kL,in is the
-corresponding rate for lean mass maintenance or synthesis. kF,0 is the baseline fat turnover or fat loss rate
-present even without IL-6 driven cachexia. kL,0 is the analogous baseline lean mass turnover rate. kF,IL6
-is the strength of direct IL-6 driven fat loss, mainly through lipolysis. kL,IL6 is the strength of direct IL-6
-driven lean mass loss, mainly through proteolysis and catabolic signaling. KF and KL are half saturation
-constants, meaning the IL-6 concentration scale at which the direct IL-6 effects on fat and lean tissue are
-about half maximal. kF B is the extra fat loss coefficient caused by browning/thermogenesis. kLM is the
-extra lean mass loss coefficient caused by the muscle catabolic state M . aB , aM , and aH are activation rate
-constants describing how quickly IL-6 builds up the browning state B, the muscle catabolic state M , and
-the hypothalamic state H, respectively. KB , KM , and KH are the corresponding half saturation constants
-for those activation processes. Finally, dB , dM , and dH are decay or relaxation rate constants that describe
-how quickly those states resolve when IL-6 falls.
-This formulation also lets the model reflect how CRS associated IL-6 should mainly influence the fast hy-
-pothalamic state H, capturing short term anorexia and sickness behavior, whereas longer term progressive
-weight loss should primarily emerge through the slower buildup of the adipose browning state B and the
-muscle catabolic state M [11]. Ergo, H should be treated as a relatively fast state, while B and M should be
-treated as slower states. That makes this model more biologically feasible than a single one-compartment
-weight equation. Based on the literature reviewed, the strongest conclusion is therefore that IL-6 centered
-inflammatory cachexia is the main explanation currently supported for weight loss.
-
-
-2.8   Summary and Research Gap
+2.6   Summary and Research Gap
 Together, these studies demonstrate that bispecific antibody behavior is governed not only by binding affinity,
 but also by multivalent interactions, structural geometry, and the separation of biological timescales. Mech-
 anistic mass-action models provide detailed descriptions of binding dynamics at the receptor level, while
@@ -492,10 +163,7 @@ models described in the introduction, and from each selected work we analyzed an
 nistic models including state variables, processes, parameters, and assumptions.
 We then replicated the models in our literature review with a Python implementation. To formalize this pro-
 cess, we replicated representative mechanistic models from the literature and validated our implementations
-
-
-                                                      13
-by reproducing published results. With these results in mind, we conducted further research and developed a
+by reproducing published results. With these results in mind, we conducted further research and developed a
 best candidate model for Glofitamab that can mechanistically explain real world effects. Simulink was used
 to model and test the results of clinical side effects for this drug.
 Using the model, effects such as infusion reactions and cytokine disturbances can then be tested and simulated
@@ -510,24 +178,25 @@ targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one r
 complex, which then cross-links to the second to form a stable ternary complex. Three species are tracked
 — BS1-IL-6R, BS1-IL-8R, and IL-6R-BS1-IL-8R — governed by:
 
-                          d[R1 · Ab]
+                                                      5
+                          d[R1 · Ab]
                                      = kon,R1 [R1 ][Ab] + koff,R2∗ [R1 · Ab · R2 ]
-                             dt                                                                          (20)
+                             dt                                                                          (1)
                                        − kon,R2∗ [R2 ][R1 · Ab] − koff,R1 [R1 · Ab].
                           d[R2 · Ab]
                                      = kon,R2 [R2 ][Ab] + koff,R1∗ [R1 · Ab · R2 ]
-                             dt                                                                          (21)
+                             dt                                                                          (2)
                                        − kon,R1∗ [R1 ][R2 · Ab] − koff,R2 [R2 · Ab].
                        d[R1 · Ab · R2 ]
                                         = kon,R1∗ [R1 ][R2 · Ab] + kon,R2∗ [R2 ][R1 · Ab]
-                              dt            (                   )                                        (22)
+                              dt            (                   )                                        (3)
                                           − koff,R1∗ + koff,R2∗ [R1 · Ab · R2 ].
-Equation 20 through Equation 22 describe sequential antibody binding, with binary complex formation
-followed by cross-linking to a ternary complex under mass-action kinetics [4]
+Equation 1 through Equation 3 describe sequential antibody binding, with binary complex formation fol-
+lowed by cross-linking to a ternary complex under mass-action kinetics [4]
 Cross-linking rate constants (kon*, koff*) carry units of (#/cell)−1 s−1 , reflecting the geometrically con-
 strained intramolecular second-binding step. Initial receptor concentrations were [IL-6R]0 = 3.16 × 105
 and [IL-8R]0 = 6.18 × 105 #/cell; all complex species were initialized to zero. Best-fit parameters are given
-in Table 1.
+in Table B.1.
 
 
 3.3   Extension to Glofitamab (2:1 Bispecific Architecture)
@@ -538,37 +207,37 @@ cacy and its improved CRS profile. The model was expanded from three to five bin
 lent B-Cell (CD20-Ab); (2) Bivalent B-Cell Anchor (CD20-Ab-CD20); (3) Monovalent T-Cell (CD3-Ab);
 (4) Monovalent Synapse (CD20-Ab-CD3); and (5) Fully Locked Synapse (CD20-Ab-CD20-CD3). The Ray
 et al. unit conversion factor α = 8.3 × 10−7 nM/(#/cell) was applied throughout. Parameters are given in
-Table 2.
+Table B.2.
 
-                      d[RB · Ab]
-                                 = kon,B [RB ][Ab] − koff,B [RB · Ab]
-                         dt
-                                   − kon,B ∗ [RB ][RB · Ab] + koff,B ∗ [RB · Ab · RB ]                   (23)
+                     d[RB · Ab]
+                                = kon,B [RB ][Ab] − koff,B [RB · Ab]
+                        dt
+                                  − kon,B ∗ [RB ][RB · Ab] + koff,B ∗ [RB · Ab · RB ]                    (4)
                                     − kon,Tsyn [RT ][RB · Ab] + koff,Tsyn [RB · Ab · RT ].
-
-                                                      14
-                     d[RB · Ab · RB ]
+                     d[RB · Ab · RB ]
                                       = kon,B ∗ [RB ][RB · Ab] − koff,B ∗ [RB · Ab · RB ]
                             dt
-                                        − kon,Tsyn [RT ][RB · Ab · RB ]                                    (24)
-                                          + koff,Tsyn [RB · Ab · RB · RT ].
-                      d[RT · Ab]
-                                 = kon,T [RT ][Ab] − koff,T [RT · Ab]
-                         dt                                                                                (25)
-                                   − kon,Bsyn [RB ][RT · Ab] + koff,Bsyn [RB · Ab · RT ].
-                     d[RB · Ab · RT ]
-                                      = kon,Tsyn [RT ][RB · Ab] + kon,Bsyn [RB ][RT · Ab]
-                           dt             (                    )
-                                        − koff,Tsyn + koff,Bsyn [RB · Ab · RT ]                            (26)
+                                        − kon,Tsyn [RT ][RB · Ab · RB ]                                  (5)
+                                         + koff,Tsyn [RB · Ab · RB · RT ].
+                     d[RT · Ab]
+                                = kon,T [RT ][Ab] − koff,T [RT · Ab]
+                        dt                                                                               (6)
+                                  − kon,Bsyn [RB ][RT · Ab] + koff,Bsyn [RB · Ab · RT ].
+                    d[RB · Ab · RT ]
+                                     = kon,Tsyn [RT ][RB · Ab] + kon,Bsyn [RB ][RT · Ab]
+                          dt             (                    )
+                                       − koff,Tsyn + koff,Bsyn [RB · Ab · RT ]                           (7)
                                          − kon,B ∗ [RB ][RB · Ab · RT ]
                                          + koff,B ∗ [RB · Ab · RB · RT ].
-                    d[RB · Ab · RB · RT ]
+
+                                                       6
+                    d[RB · Ab · RB · RT ]
                                           = kon,Tsyn [RT ][RB · Ab · RB ]
                             dt
-                                            + kon,B ∗ [RB ][RB · Ab · RT ]                                 (27)
+                                            + kon,B ∗ [RB ][RB · Ab · RT ]                                  (8)
                                               (                   )
                                             − koff,Tsyn + koff,B ∗ [RB · Ab · RB · RT ].
-Equation 23 through Equation 27 extend the binding model to a 2:1 bispecific antibody, capturing sequential
+Equation 4 through Equation 8 extend the binding model to a 2:1 bispecific antibody, capturing sequential
 binding to CD20 and CD3 receptors and formation of higher-order synapse complexes
 A key design choice is the asymmetric affinity: K_d,CD20 = 1.0 nM vs. K_d,CD3 = 30.0 nM. The weak
 CD3 affinity is intentional — it ensures T-cell engagement is restricted to contexts where the antibody is
@@ -589,15 +258,15 @@ to reduce off-tumor activation while being effective at binding to tumours.
 
 
 
-                                                      15
-Figure 5: Schematic of the integrated modeling framework linking drug dosing, receptor binding, and PK/TMDD
+                                                       7
+Figure 2: Schematic of the integrated modeling framework linking drug dosing, receptor binding, and PK/TMDD
 dynamics to downstream cytokine release, efficacy, CRS risk, fatigue, and dose optimization.
 
 
 
 
-                                                    16
-Figure 6: Schematic of the mechanistic PK/PD framework describing drug distribution, sequential CD20/CD3 binding,
+                                                    8
+Figure 3: Schematic of the mechanistic PK/PD framework describing drug distribution, sequential CD20/CD3 binding,
 and formation of ternary T-cell/B-cell synapse complexes that drive T-cell activation, cytokine release, CRS severity,
 and fatigue outcomes.
 
@@ -611,26 +280,26 @@ processors [6]. Cytokine production is then modeled as a nonlinear function of t
 cytokine clearance is typically first-order.
                                             (                )
                                 dIL6                RT C
-                                     = kprod 1 +               − kclear IL6.                                     (28)
+                                     = kprod 1 +               − kclear IL6.                                      (9)
                                  dt              EC50 + RT C
 Simplified RT C -modulated IL-6 model based on a Hill-type cytokine framework from Lefévre et al. [18]
-In Equation 28, IL-6 represents the concentration of IL-6 in the bloodstream. The parameter kprod is the
+In Equation 9, IL-6 represents the concentration of IL-6 in the bloodstream. The parameter kprod is the
 maximum rate at which activated immune cells produce IL-6, while RT C represents the concentration of the
 ternary complex responsible for activating T cells. The term EC50 is the amount of ternary complex required
 to reach half of the maximum cytokine production rate, which introduces a nonlinear response. Finally, kclear
-represents the rate at which IL-6 is removed from circulation. Together, Equation 28 reflects how cytokine
+represents the rate at which IL-6 is removed from circulation. Together, Equation 9 reflects how cytokine
 production increases with immune activation but eventually saturates, while clearance continuously reduces
 cytokine levels.
 
-                                                         17
+                                                          9
 To connect cytokine dynamics with drug behavior in the body, this model is coupled with pharmacokinetic
 equations [4, 6]. The drug concentration in the central compartment (blood plasma), denoted Dc , can be
 modeled as:
 
                                   dDc    CL
-                                      =−    Dc − k12 Dc + k21 Dp + u(t).                                      (29)
+                                      =−    Dc − k12 Dc + k21 Dp + u(t).                                      (10)
                                    dt    Vc
-In Equation 29, CL represents the clearance rate of the drug from the body, and Vc is the volume of the central
+In Equation 10, CL represents the clearance rate of the drug from the body, and Vc is the volume of the central
 compartment. The ratio CL/Vc determines how quickly the drug concentration decreases due to elimination.
 The terms k21 and k12 represent the rates of drug movement between the central compartment and the tissue
 compartment, with Dp denoting the drug concentration in the tissue compartment. The term u(t) accounts
@@ -638,29 +307,29 @@ for drug input from infusion or injection.
 The tissue compartment is described by:
 
                                        dDp
-                                            = k12 Dc − k21 Dp .                                    (30)
+                                             = k12 Dc − k21 Dp .                                   (11)
                                         dt
-Equation 30 captures the exchange of drugs between blood and tissue, where k12 moves drugs into tissues
+Equation 11 captures the exchange of drugs between blood and tissue, where k12 moves drugs into tissues
 and k21 returns it to circulation.
 Tumor dynamics are also included to reflect how the therapy affects cancer cells:
 
                                            dTc
-                                                = rTc − kkill RT C .                                     (31)
+                                                = rTc − kkill RT C .                                     (12)
                                             dt
-In Equation 31, T represents the tumor cell population, and r is the natural tumor growth rate. The term kkill
+In Equation 12, T represents the tumor cell population, and r is the natural tumor growth rate. The term kkill
 represents the rate at which activated T cells kill tumor cells, which depends on the presence of the ternary
 complex RT C .
 
                                                          Dc RTa
-                                                RT C =          .                                             (32)
+                                                RT C =          .                                             (13)
                                                           KD
 
-Equation 32 models the ternary complex itself.
-In Equation 32, Dc is the drug concentration, R is the concentration of T-cell receptors, and Ta represents
+Equation 13 models the ternary complex itself.
+In Equation 13, Dc is the drug concentration, R is the concentration of T-cell receptors, and Ta represents
 tumor antigen concentration. The parameter KD is the binding affinity constant, which determines how
 strongly the drug binds to its targets. This relationship reflects how ternary complex formation increases
 with drug, receptor, and tumor concentration, but is limited by binding affinity.
-Together, Equation 28 through Equation 32 form a mechanistic PK/PD framework that connects drug dosing,
+Together, Equation 9 through Equation 13 form a mechanistic PK/PD framework that connects drug dosing,
 immune activation, cytokine release, and tumor response. Previous modeling studies of bispecific antibodies
 support this structure, showing that multivalent binding and ternary complex formation are central drivers
 of therapeutic effects.
@@ -670,53 +339,53 @@ of therapeutic effects.
 The modeling of hypothalamic temperature regulation during Glofitamab treatment follows a sequential
 cascade that bridges molecular immune activation with physical thermodynamic response. To accurately
 capture this process, we utilize a mechanistic PK/PD framework adapted from [18], which tracks the drug’s
-journey from blood infusion to the generation of a cytokine signal (Figure 7). As Glofitamab bridges T-cells
+journey from blood infusion to the generation of a cytokine signal (Figure 4). As Glofitamab bridges T-cells
 and target B-cells, it triggers the transition of naive T-cells into an activated state through a series of transit
 
 
-                                                        18
+                                                        10
 compartments. This activation eventually drives a massive burst of pyrogenic cytokines, specifically IL-6,
-which serves as the primary biological messenger to the central nervous system. In our model, Equation 33
-and Equation 34 represent this drug-to-cytokine phase, ensuring we account for the critical transit delay
+which serves as the primary biological messenger to the central nervous system. In our model, Equation 14
+and Equation 15 represent this drug-to-cytokine phase, ensuring we account for the critical transit delay
 observed in clinical fever onset.
 
 
 
 
-Figure 7: Graphical representation of the mechanistic PK/PD model. The model describes the T-cell engager plasma
+Figure 4: Graphical representation of the mechanistic PK/PD model. The model describes the T-cell engager plasma
 concentration and its impact on the transition from naive T-cells to activated T-cells, leading to cytokine release and
 tumor cell killing [9].
 
 Since the original model in [18] concludes at the cytokine level, we expanded the architecture to include a
-final temperature control compartment with the corresponding ODEs (Figure 8).
+final temperature control compartment with the corresponding ODEs (Figure 5).
 
 
 
 
-                                                          19
-Figure 8: Compartmental model of temperature regulation. Schematic representation of how glofitamab inputs trigger
+                                                          11
+Figure 5: Compartmental model of temperature regulation. Schematic representation of how glofitamab inputs trigger
 different factors such as T-cell activation and cytokine production that will then signal the hypothalamic controller to
 internally control the system’s temperature.
 
 
                                        dTnaive
-                                               = k1 − (kd + fkact ) Tnaive .                                       (33)
+                                               = k1 − (kd + fkact ) Tnaive .                                       (14)
                                          dt
                                       d[IL6]       (          )
-                                              = k2 1 + fkcyt − kd2 [IL6].                                          (34)
+                                              = k2 1 + fkcyt − kd2 [IL6].                                          (15)
                                         dt
                                                               (           )
                                                                  [IL6]tot
-                                     Thypo (t) = Tbase + α ln                .                                     (35)
+                                     Thypo (t) = Tbase + α ln                .                                     (16)
                                                                 [IL6]base
                           dTbody       (             )       (              )
-                                 = k3 Thypo − Tbody − kd3 Tbody − Troom .                             (36)
+                                 = k3 Thypo − Tbody − kd3 Tbody − Troom .                             (17)
                             dt
-Equation 33 through Equation 36 describe T-cell activation, IL-6 production, and thermoregulation, linking
+Equation 14 through Equation 17 describe T-cell activation, IL-6 production, and thermoregulation, linking
 cytokine signaling to hypothalamic set-point changes and resulting body temperature dynamics
-Equation 35 defines the hypothalamic set-point (Thypo ), which is derived from the patient’s baseline temper-
+Equation 16 defines the hypothalamic set-point (Thypo ), which is derived from the patient’s baseline temper-
 ature plus the logarithmic fold-change of IL-6 concentration scaled by a sensitivity factor, α. This represents
-the brain’s “thermostat” being reset to a higher target in response to inflammation. Equation 36 calculates
+the brain’s “thermostat” being reset to a higher target in response to inflammation. Equation 17 calculates
 the actual body temperature (Tbody ) response, balancing internal heat generation against Newton’s Law of
 Cooling. By including the term kd3 (Tbody − Troom ), we account for the fact that the environment is typically
 cooler than the body; without this passive dissipation term, the model would inaccurately show heat accumu-
@@ -726,14 +395,14 @@ the initial IV drip to the physical peak of a fever.
 
 
 
-                                                          20
+                                                          12
 4     Results
 4.1   Replication of Avidity Model
 
 
 
 
-Figure 9: Local steady-state reimplementation of the avidity model in Rhoden et al. [5]. Panels from left to right
+Figure 6: Local steady-state reimplementation of the avidity model in Rhoden et al. [5]. Panels from left to right
 show EGFR:MET ratios of 1:1, 10:1, and 100:1. Bound antibody is normalized by its value at the highest sampled
 antibody concentration; free EGFR and MET are normalized by their own starting pools. Published baseline kinetic
 and geometric parameters are used. A closed antibody pool and an assumed cell density of 6.02214 × 105 cells/mL
@@ -742,14 +411,14 @@ are used; this is not an exact reproduction of the published figure.
 
 
 
-Figure 10: Independent ODE verification of Figure 9. The six-state mass-action model is integrated from unbound
+Figure 7: Independent ODE verification of Figure 6. The six-state mass-action model is integrated from unbound
 initial conditions to stationary state for each antibody concentration, using the same parameters, normalization, and
 panel ordering. The curves are checked against the independent algebraic solution at every dose. Numerical relaxation
 time is not an experimental incubation time.
 
 4.2   Replication of BS1 Binding Model
-In Figure 11a, during the binding phase (0–2 hours), the ternary complex (IL-6R-BS1-IL-8R, orange) satu-
-rated near 3.1 × 105 complexes/cell, mirroring the IL-6R ceiling of 3.16 × 105 #/cell, which confirmed IL-6R
+In Figure 8a, during the binding phase (0–2 hours), the ternary complex (IL-6R-BS1-IL-8R, orange) saturated
+near 3.1 × 105 complexes/cell, mirroring the IL-6R ceiling of 3.16 × 105 #/cell, which confirmed IL-6R
 as the limiting receptor. The binary IL-8R complex (BS1-IL-8R, blue) accumulated steadily thereafter as
 excess antibodies engaged the more abundant IL-8R pool. The binary IL-6R complex (BS1-IL-6R, yellow)
 remained near zero throughout, as any IL-6R-bound antibody rapidly completed cross-linking before a stable
@@ -760,18 +429,18 @@ binary complexes release free receptors that tethered antibodies exploit to comp
 is sustained ternary occupancy in the complete absence of free drug, with implications for therapeutic activity
 beyond the pharmacokinetic window.
 
-                                                         21
-                11a Complex concentrations                                     11b Net reaction fluxes
+                                                         13
+                8a Complex concentrations                                      8b Net reaction fluxes
 
-Figure 11: BS1 binding dynamics with 100 nM free antibody before washout at 2 hours. Panel (a) shows complex
-amounts; panel (b) shows the four net binding-reaction fluxes. Kinetic parameters follow appendix Table 1; the BS1
-dose is inferred from the original curves. Each net flux equals forward association minus reverse dissociation: positive
-values indicate forward binding, and negative values indicate net unbinding. Flux axes use a symmetric-log scale,
-linear between −0.1 and 0.1 complexes/cell/s. Dashed vertical lines mark washout.
+Figure 8: BS1 binding dynamics with 100 nM free antibody before washout at 2 hours. Panel (a) shows complex
+amounts; panel (b) shows the four net binding-reaction fluxes. Kinetic parameters follow Table B.1; the BS1 dose is
+inferred from the original curves. Each net flux equals forward association minus reverse dissociation: positive values
+indicate forward binding, and negative values indicate net unbinding. Flux axes use a symmetric-log scale, linear
+between −0.1 and 0.1 complexes/cell/s. Dashed vertical lines mark washout.
 
 
 4.3   Dose-dependent Binding Behavior
-To extend the BS1 replication beyond the four-hour time-course shown in Figure 11a, we analyzed how
+To extend the BS1 replication beyond the four-hour time-course shown in Figure 8a, we analyzed how
 initial BS1 concentration affected final receptor occupancy and ternary complex formation under a fixed
 receptor condition of IL-6R = 50 and IL-8R = 50. The simulations showed that total bound receptor in-
 creased monotonically with BS1 dose and approached saturation near the total available receptor pool, while
@@ -789,8 +458,8 @@ and effector T-cells.
 
 
 
-                                                          22
-Figure 12: Reconstructed BS1 dose response for initial IL-6R and IL-8R pools of 50 each. Left: final ternary complex
+                                                          14
+Figure 9: Reconstructed BS1 dose response for initial IL-6R and IL-8R pools of 50 each. Left: final ternary complex
 normalized by its maximum over the dose grid. Right: total occupied receptors (binary complexes plus twice the ternary
 complex) and absolute ternary complex. Each dose is integrated for an assumed 14,400 seconds without washout.
 Rate constants are recovered from the available Simulink binding block, which labels them Glofitamab estimates; the
@@ -799,7 +468,7 @@ values in the original screenshots.
 
 
 4.4   Glofitamab Binding Dynamics (2:1 Architecture)
-In Figure 13a, during the binding phase (0–2 hours), the high-affinity CD20 arms drove rapid B-cell coating:
+In Figure 10a, during the binding phase (0–2 hours), the high-affinity CD20 arms drove rapid B-cell coating:
 the monovalent B-cell complex (yellow) peaked near 8.7 × 104 , and the bivalent anchor (blue) stabilized near
 4.8 × 104 with notably flat kinetics once formed. The monovalent T-cell complex (orange) also accumulated
 given the 100 nM dose exceeding the CD3 K_d, but these represent transient solution-phase contacts rather
@@ -817,14 +486,14 @@ basis for Glofitamab’s sustained anti-tumor activity beyond its pharmacokineti
 
 
 
-                                                          23
-               13a Complex concentrations                                   13b Net reaction fluxes
+                                                          15
+               10a Complex concentrations                                     10b Net reaction fluxes
 
-Figure 13: Glofitamab binding and synapse dynamics with 100 nM free antibody before washout at 2 hours. Panel
-(a) shows the five complex amounts; panel (b) shows seven net binding-reaction fluxes. Parameters follow appendix
-Table 2; CD20 recruitment uses the CD20 cross-linking rate. Each net flux equals forward association minus reverse
-dissociation: positive values indicate forward binding, and negative values indicate net unbinding. Flux axes use a
-symmetric-log scale, linear between −0.1 and 0.1 complexes/cell/s. Dashed vertical lines mark washout.
+Figure 10: Glofitamab binding and synapse dynamics with 100 nM free antibody before washout at 2 hours. Panel
+(a) shows the five complex amounts; panel (b) shows seven net binding-reaction fluxes. Parameters follow Table B.2;
+CD20 recruitment uses the CD20 cross-linking rate. Each net flux equals forward association minus reverse dissocia-
+tion: positive values indicate forward binding, and negative values indicate net unbinding. Flux axes use a symmetric-
+log scale, linear between −0.1 and 0.1 complexes/cell/s. Dashed vertical lines mark washout.
 
 
 4.5   Comparative Analysis of 1:1 versus 2:1 Architectures
@@ -847,8 +516,8 @@ sented below, with full parameter tables provided.
 
 
 
-                                                        24
-Figure 14: CRS probability plotted against first dose size. This figure shows the effect of the first-dose on CRS risk
+                                                         16
+Figure 11: CRS probability plotted against first dose size. This figure shows the effect of the first-dose on CRS risk
 and efficacy in a system. Lower initial doses reduces the chance of CRS and preserves efficacy as well (RCAB AUC).
 
 Lowering the initial dose significantly reduces the probability of CRS, including both moderate (grade 2)
@@ -858,8 +527,8 @@ is highly sensitive to initial dosing conditions.
 
 
 
-                                                         25
-Figure 15: Complex formation, T-Cell activation, IL-6 cytokine release, and CRS risk for a smaller first dose. Figures
+                                                         17
+Figure 12: Complex formation, T-Cell activation, IL-6 cytokine release, and CRS risk for a smaller first dose. Figures
 above show the comparison of current and optimized first doses (2.5 mg and 1.0 mg respectively) to represent the
 reduced values of ternary complex formation, T-cell activation, IL-6 release, and significantly lower CRS risk with the
 optimized first dose in comparison to the current regimen. Obinutuzumab pretreatment and the maintenance schedule
@@ -872,11 +541,11 @@ an effective strategy for reducing CRS risk.
 
 
 
-   Figure 16: Step up ramp design affecting severe CRS probability, along with comparison for efficacy retained
+   Figure 13: Step up ramp design affecting severe CRS probability, along with comparison for efficacy retained
 
 
 
-                                                          26
+                                                          18
 Gentler step-up dosing schedules maintain high therapeutic efficacy while significantly reducing the proba-
 bility of severe CRS. Extremely slow ramping strategies provide additional reductions in CRS risk, though
 with diminishing returns in efficacy.
@@ -884,7 +553,7 @@ with diminishing returns in efficacy.
 
 
 
-Figure 17: Predicted fatigue sensitivity to dosing changes. Left: maintenance doses of 10–40 mg. Center: dosing
+Figure 14: Predicted fatigue sensitivity to dosing changes. Left: maintenance doses of 10–40 mg. Center: dosing
 intervals of 14–42 days. Both panels show percentage change in peak fatigue relative to 30 mg every 21 days; absolute
 peak scores span 1.135–1.143 and 1.126–1.143, respectively. Right: the saturating model response, b/(b + EC50 ),
 where b is immune burden. Large regimen changes yield small changes in predicted fatigue.
@@ -895,7 +564,7 @@ response.
 
 
 
-Figure 18: Dose-dependent hypothalamic temperature response in the coupled Lefèvre–Stolwijk model. From left to
+Figure 15: Dose-dependent hypothalamic temperature response in the coupled Lefèvre–Stolwijk model. From left to
 right: temperature trajectories, peak fever, and fever duration for 1.0, 2.5, 10.0, and 30.0 mg. Dashed reference lines
 indicate the fever thresholds.
 
@@ -911,7 +580,7 @@ Furthermore, the model reveals a significant relationship between drug dosage an
 recovery period extending from 101 hours at 1.0 mg to 110 hours at 30.0 mg. This prolonged elevation high-
 lights the “thermal inertia” inherent in the Stolwijk passive system; as higher drug concentrations maintain
 
-                                                          27
+                                                          19
 elevated IL-6 levels for longer periods, the hypothalamic set-point remains high, delaying the transition to
 the cooling phase governed by Newton’s Law of Cooling. These findings underscore the importance of the
 initial “priming” dose in clinical settings. By predicting the onset and duration of these thermal spikes, this
@@ -959,7 +628,7 @@ tion of patient-specific variability, integration of spatially resolved modeling
 
 
 
-                                                       28
+                                                       20
 parameter estimation using clinical datasets will be essential for advancing model fidelity. In particular, im-
 proving the representation of immune heterogeneity and toxicity dynamics will be critical for capturing the
 complexity of clinical outcomes. The present framework serves as a foundational framework for which more
@@ -1007,17 +676,653 @@ puts across the linked submodules. Testing should confirm whether predictions re
 across short timescale binding dynamics and also longer timescale outcomes. Any additions should conform
 
 
-                                                      29
+                                                      21
 to the existing findings or provide other mechanistic explanations. In this way, further model testing will
 improve confidence in the integrated framework and help refine it into a predictive tool for treatment design.
 
 
-6    Appendix
-Tables and citations are available here: https://docs.google.com/document/d/1TBuxTPJg9zp_
-3K0JgFu_k3pjpyx64Na5BnBF_wPYApE/edit?usp=sharing
+
+
+                                                     22
+A     Supplementary Background and Literature Review
+A.1    Modeling Frameworks for Antibody Therapy Dynamics
+The second class comprises QE multivalent binding models formulated as DAE systems, which approximate
+fast binding dynamics using equilibrium relationships. When binding is fast relative to distribution, internal-
+ization, and turnover, we can approximate binding as relatively instantaneous. This replaces the fastest ODE
+dynamics with algebraic equilibrium relationships, producing DAEs. These formulations can dramatically
+reduce stiffness and parameter sensitivity while still retaining key nonlinearities.
+The final class consists of mechanistic PK/PD models for bispecifics. At the whole body scale, and within
+the context of this project, compartmental PK/PD frameworks describe antibody absorption, distribution
+between plasma and tissues, lymphatic transport, and elimination, while linking these processes to pharma-
+codynamic effects such as tumor killing and cytokine release. These models are well suited for dose and
+regimen exploration and translation across species and patient populations. However, they require careful
+assumptions about tissue structure, permeability, and target expression heterogeneity. Together, these three
+approaches underscore the need for integrated frameworks capable of capturing multivalent binding, immune
+activation, and clinically relevant outcomes, particularly those associated with CRS.
+
+
+A.2    Mass-Action ODE Models for Bispecific Binding
+A central contribution of the paper is a kinetic mass-action ODE model of cell-surface receptor–antibody
+binding, constructed to explicitly track the full set of interacting species over time.
 
 
 
 
-                                                     30
+                                                      23
+Figure A.1: Schematic representations of mono- and bispecific antibody binding interactions and reaction kinetics. (A)
+Structural representation of monoclonal antibodies targeting IL-6R or IL-8R and a bispecific antibody. (B) Reversible
+binding interactions between antibodies and receptors governed by rate constants. (C) Simplified binding pathways
+demonstrating interconversion between free receptors, binary complexes, and ternary complexes [4].
+
+The binding model is given by Equation A.1 and Equation A.2:
+
+                            d[R1 · Ab]
+                                       = kon,R1 [R1 ][Ab] + koff,R2∗ [R1 · Ab · R2 ]
+                               dt                                                                               (A.1)
+                                         − kon,R2∗ [R2 ][R1 · Ab] − koff,R1 [R1 · Ab].
+
+                      d[R1 · Ab · R2 ]
+                                       = kon,R1∗ [R1 ][R2 · Ab] + kon,R2∗ [R2 ][R1 · Ab]
+                             dt                                                                                 (A.2)
+                                         − koff,R1∗ [R1 · Ab · R2 ] − koff,R2∗ [R1 · Ab · R2 ].
+Equation A.1 and Equation A.2 describe sequential antibody binding, where initial receptor engagement
+forms a binary complex followed by cross-linking to a second receptor to form a ternary complex [4].
+
+
+                                                         24
+A.3   Multivalent Binding and Avidity Effects
+The avidity model is given by Equation A.3 through Equation A.8.
+
+                               d[Ab]
+                                     = −kon
+                                          Ag1
+                                              [Ag1][Ab] − konAg2
+                                                                 [Ag2][Ab]
+                                 dt                                                        (A.3)
+                                          Ag1            Ag2
+                                       + koff [BAg1 ] + koff [BAg2 ].
+
+                         d[Ag1]                          Ag1
+                                = −kon
+                                     Ag1
+                                         [Ag1][Ab] + koff    [BAg1 ]
+                           dt
+                                                                                           (A.4)
+                                                    [Ag1]             Ag1
+                                  − kon
+                                     Ag1
+                                         [Ag1eff ]         [BAg2 ] + koff [Bdbl ].
+                                                   [Ag10 ]
+                         d[Ag2]                          Ag2
+                                = −kon
+                                     Ag2
+                                         [Ag2][Ab] + koff    [BAg2 ]
+                           dt
+                                                                                           (A.5)
+                                                    [Ag2]             Ag2
+                                  − kon
+                                     Ag2
+                                         [Ag2eff ]         [BAg1 ] + koff [Bdbl ].
+                                                   [Ag20 ]
+                         d[BAg1 ]                         Ag1
+                                     Ag1
+                                  = kon  [Ag1][Ab] − koff      [BAg1 ]
+                            dt
+                                                                                           (A.6)
+                                                       [Ag2]             Ag2
+                                    − kon
+                                        Ag2
+                                            [Ag2eff ]         [BAg1 ] + koff [Bdbl ].
+                                                      [Ag20 ]
+                         d[BAg2 ]                         Ag2
+                                     Ag2
+                                  = kon  [Ag2][Ab] − koff      [BAg2 ]
+                            dt
+                                                                                           (A.7)
+                                                       [Ag1]             Ag1
+                                    − kon
+                                        Ag1
+                                            [Ag1eff ]         [BAg2 ] + koff [Bdbl ].
+                                                      [Ag10 ]
+                                 d[Bdbl ]    Ag1                   [Ag1]
+                                          = kon  [BAg2 ][Ag1eff ]
+                                   dt                             [Ag10 ]
+                                                Ag2                   [Ag2]                (A.8)
+                                            + kon   [BAg1 ][Ag2eff ]
+                                                                     [Ag20 ]
+                                              (              )
+                                                 Ag1     Ag2
+                                            − koff    + koff   [Bdbl ].
+                                                      Ag1
+                                                     kon
+                                         Ab + Ag1 ⇄ BAg1 ,                                 (A.9)
+                                                      Ag1
+                                                     koff
+
+                                                      Ag2
+                                                     kon
+                                         Ab + Ag2 ⇄ BAg2 ,                               (A.10)
+                                                      Ag2
+                                                     koff
+
+                                                            Ag2
+                                                           kon
+                                      BAg1 + Ag2    surf
+                                                            ⇄ Bdbl ,                     (A.11)
+                                                            Ag2
+                                                           koff
+
+                                                            Ag1
+                                                           kon
+                                       BAg2 + Ag1surf ⇄ Bdbl .                           (A.12)
+                                                            Ag1
+                                                           koff
+
+Equation A.3 through Equation A.8 describe antibody-antigen dynamics; Equation A.9 through Equa-
+tion A.12 show the corresponding reversible binding reactions. [5]
+
+
+
+
+                                                     25
+A.4    Quasi-Equilibrium Multivalent Binding Models
+The different ways biologics are able to bind constitute their pharmacokinetics and pharmacodynamics. Bi-
+ologics refer to complex and different groups of molecules that have diverse binding kinetics to receptors
+such as IgG, bispecific antibodies, and antibodies, each with different capabilities as to how many different
+receptors they can bind to at a time. Previous models have been created that show how drug receptor binding
+occurs and models the drug binding kinetics’ effects on PK and PD behaviors. These models were created
+with ODEs with rates of dissociation between drugs and receptors. The rates of dissociation however are
+hard to estimate because binding can be quicker than elimination and distribution. Additionally there are
+previously constructed QE models, but they have only taken into account drug-receptor interactions that
+can only bind one-to-one. Other such models have been created such as quasi-steady-state (QSS), yet each
+need intense mathematical derivations and cannot be generalized and applied in different instances without
+additional changes to the preexisting models. This study aims to construct a DAE based QE multivalent
+drug-receptor binding model to apply to different and complex drug receptor interactions of biologics with
+the goals of it being applicable across bispecific antibodies, IgG molecules, and anti-VEGF IgG monoclonal
+antibodies, in which each type can bind to different amounts of receptors.
+
+
+A.5    Structural Design and Mechanism of Action of Bispecific Antibodies
+Madsen et al. [7] review the key structural and engineering principles that govern the design of bispecific
+antibodies, emphasizing that their therapeutic advantages arise directly from their dual-binding capability.
+Bispecific antibodies enable “simultaneous targeting of antigens and synergetic binding effects beyond what
+can be obtained even with combinations of conventional monospecific antibodies [7]”. However, this benefit
+comes with increased structural complexity compared to monospecific IgGs. The authors note that bispecific
+antibody development is frequently challenged by “decreased biophysical stability from fusion of exogenous
+antigen-binding domains” and “antibody chain mispairing [leads] to formation of antibody-related impurities
+that are very difficult to remove [7]”. As a result, bispecific antibody construction requires careful molecular
+engineering to ensure correct chain pairing, structural integrity, and favorable drug-like properties. This
+highlights that therapeutic performance is inseparable from structural design and manufacturability.
+
+
+
+
+                                                      26
+Figure A.2: Mechanisms of bispecific antibody action, including cell bridging, receptor modulation, targeted localiza-
+tion, transport across barriers, and cofactor mimicry [7].
+
+
+
+
+                                                         27
+Figure A.3: Structural classes of bispecific antibodies, including fragment-based, symmetric Fc-containing, and asym-
+metric Fc-containing formats [7].
+
+A central part of the paper is the emphasis on mechanism of action and spatial configuration. The authors
+explain that for many bispecific antibodies, efficacy depends on a precise “spatiotemporal connection be-
+tween the two binding events” meaning that “the two binding specificities must be engaged in a specific
+physical arrangement…and/or with a specific timing [7]”. Figure A.2 illustrates key obligate mechanisms,
+including in-trans cell bridging and in-cis receptor agonism or antagonism, demonstrating how geometry
+and target positioning directly influence biological outcomes. Additionally, Figure A.3 categorizes major
+molecular formats like symmetric Fc-containing and asymmetric Fc-containing constructors which affect
+stability, valency, and chain-pairing risk.
+
+
+A.6    Cytokine Dynamics and CRS Mechanisms
+From a modeling perspective, IL-10 and IFN-γ can be incorporated using a similar structure to IL-6, with
+production and clearance terms coupled to immune cell populations. In CAR T-cell models, cytokine
+
+                                                        28
+dynamics are described using ordinary differential equations (ODEs) that account for both cytokine
+production and decay, as well as their relationship to immune activation [2]. In these models, activated T
+cells and monocytes are the main drivers of IL-10 and IFN-γ production, which means their levels depend
+directly on immune activation. The models also introduce the idea of a combined cytokine burden that
+correlates CRS severity, rather than relying on a single cytokine measurement.
+
+These CAR-T based models are useful starting points for bispecific antibody modeling because their
+structure can be adapted. For example, CAR-T cell counts can be replaced with activated T-cell populations,
+and monocyte dynamics can be modified to represent macrophage or general immune activation states.
+Additionally, these models provide reasonable estimates for cytokine production and decay rates, along
+with reference concentration ranges for mild versus severe CRS. While the numerical values may differ due
+to differences in exposure time between CAR-T and bispecific therapies, general properties such as decay
+rates and equation structure can still be applied.
+Further understanding of IL-10 and IFN-γ comes from studies of cytokine storms, which focus on how dif-
+ferent cytokines interact over time. These studies show that IL-10 and IFN-γ operate on different timescales
+and have different roles in the immune response. IFN-γ acts as an early pro-inflammatory driver, increasing
+rapidly after immune activation and helping amplify the overall response. In contrast, IL-10 appears later
+and functions as part of a regulatory system that reduces inflammation. As described in one study, IFN-γ is
+an early driver while IL-10 is part of a later regulatory cluster [9]. IL-10 also has inhibitory effects on other
+cytokines, meaning it helps dampen the overall immune response once it has been activated.
+This regulatory role of IL-10 is also supported by reduced inflammatory response models. These models
+describe anti-inflammatory mediators such as cortisol and IL-10 that suppress pro-inflammatory signaling.
+In these frameworks, IL-10 is produced in response to immune activation and tissue damage, and then decays
+over time through first-order kinetics. Its main effect is to reduce the activity of pro-inflammatory cytokines,
+often through nonlinear inhibition such as Hill-type functions. This type of structure can be directly incor-
+porated into CRS models as a feedback mechanism.
+In addition to its role in cytokine signaling, IL-10 also affects immune cell behavior. For example, it has been
+shown to act as a down regulator of T-cell expansion and macrophage phenotypes, which further supports
+its role in limiting excessive immune activation [10]. Overall, this suggests that IL-10 acts as a stabilizing
+component in the system, while IFN-γ acts as an amplifying component.
+Based on these findings, a more complete CRS model should include both positive and negative mechanisms.
+IFN-γ contributes to early immune activation and amplification of cytokine release, while IL-10 provides
+delayed negative feedback that helps control and resolve inflammation. Incorporating both cytokines al-
+lows the model to better reproduce the characteristic rise-and-fall behavior of cytokine levels during CRS.
+However, these additions still require calibration using clinical data, particularly for Glofitamab, in order to
+accurately match observed cytokine levels and CRS grading.
+
+
+A.7    Weight Loss Mechanisms
+Weight loss in this system arises from two overlapping sources: the underlying cancer/cachexia state and
+treatment associated inflammatory signaling. For modeling purposes, this distinction matters because acute
+cytokine elevations during CRS are most likely to capture short term anorexia and sickness behavior, whereas
+larger, progressive body weight decline is more consistent with chronic cachexia, which involves ongoing
+loss of both fat and lean tissue rather than reduced intake alone [11, 12, 13]. This has also been clinically
+supported by a CAR T-cell lymphoma study, which found that recent pre-treatment weight loss was associ-
+
+
+
+                                                      29
+ated with higher inflammatory markers, including IL-6, and with poorer outcomes, suggesting that weight
+loss should be treated as a meaningful inflammatory disease state rather than a trivial side effect [14].
+A major mechanism is IL-6 driven skeletal muscle wasting. Chronic IL-6 has been identified as a critical in-
+flammatory mediator in cancer cachexia and is strongly linked to loss of muscle mass [15]. More specifically,
+it has been shown that IL-6 overexpression can accelerate body weight loss and muscle wasting, while IL-6
+receptor blockade can improve mitochondrial content and attenuated progression of cachexia [16]. Mecha-
+nistically, this muscle loss pathway involves proteolysis, autophagy, and mitochondrial dysfunction: early
+in cachexia, PGC-1α, Mfn1, and Mfn2 are suppressed, and with progressive wasting, FIS1 increases, sup-
+porting a shift toward impaired mitochondrial maintenance and a more catabolic muscle state [16]. Thus,
+IL-6 is not simply associated with weakness, it plausibly contributes directly to the lean mass component of
+weight loss through muscle proteolysis and mitochondrial remodeling [15, 16].
+A second major mechanism is IL-6 driven adipose depletion. In a study with cachectic patients, serum IL-6
+was positively associated with serum free fatty acids, supporting a link between IL-6 and adipose lipolysis
+[12]. This same study found that white adipose tissue lipolysis is elevated in early cachexia, whereas white
+adipose browning is more evident in late cachexia, therefore suggesting a progression from early fat mo-
+bilization to later thermogenic energy wasting [12]. Importantly, blocking IL-6 signaling with anti-IL-6R
+inhibited lipolysis and browning, and partially preserved fat mass in cachectic mice, indicating that IL-6 is
+a strong candidate driver of the fat loss component of weight loss [12]. This has been corroborated in the
+literature, describing chronic IL-6 as promoting lipolysis, browning, insulin resistance, and negative energy
+balance in cachexia [11].
+In addition to these tissue effects, the reviewed literature supports a central hypothalamic mechanism that
+can further amplify weight loss. Cachexia is described as a state produced by a “synergistic combination”
+of decreased appetite and increased metabolism of fat and lean body mass [13]. The hypothalamus contains
+anorexigenic POMC/CART neurons and orexigenic AgRP/NPY neurons, and cytokine signaling shifts this
+system towards reduced feeding and greater catabolic output [13, 17]. More broadly, hypothalamic inflam-
+mation is described as a key driver of anorexia, lethargy, altered energy balance, and downstream catabolism,
+with the HPA axis and related neuroendocrine pathways promoting adipose lipolysis and skeletal muscle pro-
+teolysis [17]. An IL-6 specific version of this pathway is further supported, as IL-6 can suppress appetite
+by inhibiting NPY/AgRP neurons and stimulating POMC neurons while also increasing energy expenditure
+[11]. Therefore, any observed weight loss can be understood as the result of both reduced intake and active
+inflammatory tissue wasting, not appetite loss or weakness alone [13, 17].
+Taken together, the literature supports representing body weight as the sum of at least two biological compart-
+ments, namely fat mass and lean mass, with an additional central regulatory effect for hypothalamic appetite
+and energy balance signaling. In this framework, chronic IL-6 contributes to fat loss through lipolysis and
+browning, to muscle loss through proteolysis, autophagy, and mitochondrial dysfunction, and to further
+weight decline through centrally mediated anorexia and increased energy expenditure [12, 13, 16, 17]. Ac-
+cordingly, modeling CRS associated IL-6 is most appropriate for capturing short term appetite suppression
+and sickness behavior, whereas long term progressive weight loss is more plausibly explained by a sustained
+IL-6 centered cachexia process. The literature reviewed supports an inflammatory cachexia mechanism as
+the main explanation for weight loss. Based on these findings, a possible model is given below.
+
+                                          W (t) = F (t) + L(t).                                        (A.13)
+Equation A.13 expresses total body weight as the sum of fat mass and lean mass.
+                                        (                               )
+                       dF                                IL6
+                          = kF,in I(H) − kF,0 + kF,IL6          + kF B B F.                            (A.14)
+                       dt                              KF + IL6
+
+                                                      30
+                                       (                              )
+                      dL                                IL6
+                         = kL,in I(H) − kL,0 + kL,IL6          + kLM M L.                               (A.15)
+                      dt                              KL + IL6
+                                   dB            IL6
+                                       = aB              − dB B.                                (A.16)
+                                    dt        KB + IL6
+                                  dM             IL6
+                                       = aM              − dM M.                                (A.17)
+                                   dt         KM + IL6
+                                   dH            IL6
+                                       = aH              − dH H.                                (A.18)
+                                    dt        KH + IL6
+Equation A.14 through Equation A.18 describe IL-6 mediated fat loss, lean mass loss, adipose browning,
+muscle catabolism, and hypothalamic appetite dysregulation.
+
+                                                        I0
+                                           I(H) =             .                                         (A.19)
+                                                     1 + αH H
+Equation A.19 defines the effective nutritional drive.
+This proposed model is consistent with the literature reviewed, as it captures an IL-6 dependent fat loss
+pathway through lipolysis and later browning [12], an IL-6 dependent lean mass loss pathway through prote-
+olysis, autophagy, and mitochondrial dysfunction [15, 16], and a central appetite/energy expenditure pathway
+[13, 17].
+In Equation A.13 through Equation A.19, with t as time, W(t) represents total body weight, F(t) represents
+fat mass, and L(t) represents lean mass, interpreted mainly as muscle containing lean tissue. IL6 is circu-
+lating IL-6 concentration. B(t) is a lumped adipose browning/thermogenic state, representing the degree
+to which adipose tissue has shifted toward a beige/brown, energy wasting phenotype. M(t) is a lumped
+muscle catabolic/mitochondrial dysfunction state, representing the downstream muscle damaging processes
+triggered by chronic inflammation, such as mitochondrial remodeling, oxidative stress, autophagy, and prote-
+olysis. H(t) is a lumped hypothalamic anorexia/catabolic drive state, representing central cytokine signaling
+that suppresses appetite and raises catabolic tone. I(H) is the effective nutritional or intake related support
+term after hypothalamic suppression is taken into account, and I_0 is its baseline value when hypothalamic
+inhibition is absent. α_H measures how strongly hypothalamic inflammation suppresses intake.
+kF,in is the rate at which effective nutritional input supports maintenance or gain of fat mass. kL,in is the
+corresponding rate for lean mass maintenance or synthesis. kF,0 is the baseline fat turnover or fat loss rate
+present even without IL-6 driven cachexia. kL,0 is the analogous baseline lean mass turnover rate. kF,IL6
+is the strength of direct IL-6 driven fat loss, mainly through lipolysis. kL,IL6 is the strength of direct IL-6
+driven lean mass loss, mainly through proteolysis and catabolic signaling. KF and KL are half saturation
+constants, meaning the IL-6 concentration scale at which the direct IL-6 effects on fat and lean tissue are
+about half maximal. kF B is the extra fat loss coefficient caused by browning/thermogenesis. kLM is the
+extra lean mass loss coefficient caused by the muscle catabolic state M . aB , aM , and aH are activation rate
+constants describing how quickly IL-6 builds up the browning state B, the muscle catabolic state M , and
+the hypothalamic state H, respectively. KB , KM , and KH are the corresponding half saturation constants
+for those activation processes. Finally, dB , dM , and dH are decay or relaxation rate constants that describe
+how quickly those states resolve when IL-6 falls.
+This formulation also lets the model reflect how CRS associated IL-6 should mainly influence the fast hy-
+pothalamic state H, capturing short term anorexia and sickness behavior, whereas longer term progressive
+weight loss should primarily emerge through the slower buildup of the adipose browning state B and the
+muscle catabolic state M [11]. Ergo, H should be treated as a relatively fast state, while B and M should be
+treated as slower states. That makes this model more biologically feasible than a single one-compartment
+
+                                                      31
+weight equation. Based on the literature reviewed, the strongest conclusion is therefore that IL-6 centered
+inflammatory cachexia is the main explanation currently supported for weight loss.
+
+
+
+
+                                                    32
+B    Parameter Tables and Clinical Validation Targets
+
+               Table B.1: Kinetic parameters for the BS1 bispecific antibody model [4]
+
+Parameter        Description                                     Best-Fit Value      Units
+
+kon,6R           Association rate to IL-6R (1st arm)             5.92 × 10-6         nM-1 s-1
+kon,8R           Association rate to IL-8R (1st arm)             9.03 × 10-6         nM-1 s-1
+kon,6R∗          Association rate to IL-6R (2nd arm /            8.11 × 10-8         (#/cell)-1 s-1
+                 cross-link)
+kon,8R∗          Association rate to IL-8R (2nd arm /            1.24 × 10-7         (#/cell)-1 s-1
+                 cross-link)
+koff,6R          Dissociation rate from IL-6R                    5.61 × 10-5         s-1
+koff,8R          Dissociation rate from IL-8R                    6.38 × 10-5         s-1
+
+
+
+
+                                                 33
+               Table B.2: Parameters for the Glofitaimab 2:1 extended binding model
+
+Parameter     Description                     Value         Units            Source / Justification
+
+Kd,CD20       Equilibrium dissociation        1.0           nM               Obinutuzumab-derived
+              constant for CD20                                              high-affinity binding
+kon,CD20      Initial association rate to     1.0 × 10-5    nM-1 s-1         Standard mAb association
+              CD20 (B-cell)                                                  rate
+koff,CD20     Dissociation rate from          1.0 × 10-5    s-1              Calculated (Kd × kon )
+              monovalent CD20
+Kd,CD3        Equilibrium dissociation        30.0          nM               Engineered low-affinity to
+              constant for CD3                                               limit systemic CRS
+kon,CD3       Initial association rate to CD3 1.0 × 10-5    nM-1 s-1         Standard mAb association
+              (T-cell)                                                       rate
+koff,CD3      Dissociation rate from          3.0 × 10-4    s-1              Calculated (Kd × kon )
+              monovalent CD3
+α             Volume-to-surface unit          8.3 × 10-7    nM/(#/cell)      [4]
+              conversion factor
+kon,CD20∗     Cross-linking rate to 2nd       8.3 × 10-9    (#/cell)-1 s-1   kon,CD20 × 1000 × α
+              CD20 (bivalent anchor)
+koff,CD20∗    Dissociation rate from          1.0 × 10-5    s-1              Assumed similar to 1st arm
+              bivalent CD20 anchor
+kon,CD3syn    Association rate for 2:1        8.3 × 10-10   (#/cell)-1 s-1   kon,CD3 × 100 × α (restricted
+              immunological synapse                                          trans-binding)
+koff,CD3syn   Dissociation rate from          3.0 × 10-4    s-1              Assumed similar to
+              immunological synapse                                          monovalent CD3
+Btotal        Total CD20 receptors per        2.0 × 105     #/cell           Standard lymphoma cell
+              B-cell                                                         expression
+Ttotal        Total CD3 receptors per         1.0 × 105     #/cell           Standard peripheral T-cell
+              T-cell                                                         expression
+
+
+
+
+                                                    34
+                                Table B.3: Binding affinities and kinetic parameters for CD20 and CD3 interactions
+
+     Parameter   Value   Unit            Description                       Method                                    Source
+
+     KD,CD20     4.8     nM              CD20 binding affinity (on B       In vitro - Flow cytometry binding assay   Bacac et al., Clin Cancer Res
+                                         cells)                                                                      2018 [19]
+     KD,CD3      100     nM              CD3 binding affinity              Adapted from [19]                         [19]
+                                         (intentionally weak)
+     kon,CD20    0.1     1/(nM·day)      CD20 association rate             Adapted from [19] and [20]                [19], Schropp et al. 2019 [20]
+     koff,CD20   0.48    1/day           CD20 dissociation rate (= KD ×    Derived                                   Derived from KD,CD20
+                                         kon )
+     kon,CD3     0.01    1/(nM·day)      CD3 association rate              Adapted from [19] and [20]                [19, 20]
+     koff,CD3    1.0     1/day           CD3 dissociation rate (= KD ×     Derived                                   Derived from KD,CD3
+                                         kon )
+     α           1.0     —               Cooperativity factor              Assumed                                   Default (tunable)
+
+
+
+35
+                                   Table B.4: Pharmacokinetic parameters used in TMDD model
+
+     Parameter   Value     Unit    Description                           Method                              Source
+
+     CL          0.602     L/day   Linear clearance                      Clinical - Population PK modeling   Gibiansky et al [21], popPK
+                                                                                                             analysis 2023
+     Vc          3.33      L       Central volume of distribution        Clinical - Population PK modeling   [21]
+     Vp          2.18      L       Peripheral volume of distribution Clinical - Population PK modeling       [21]
+     Q           0.459     L/day   Intercompartmental clearance          Clinical - Population PK modeling   [21]
+     MW          197,000   Da      Molecular weight                      Drug Property                       Glofitamab FDA label [22]
+     t1/2,eff    ~6.5      days    Effective half-life at steady state   Drug Property                       [22]
+     CLTMDD,0    0.396     L/day   Initial TMDD clearance                Model-derived                       [21]
+                                   (CD20-mediated)
+     τTMDD       1.56      days    TMDD clearance decay time             Model-derived                       [21]
+                                   constant
+
+
+36
+                                    Table B.5: Receptor densities and turnover parameters for CD20 and CD3
+
+     Parameter   Value     Unit         Description                      Method                                Source
+
+     CD20/cell   250,000   molecules/   CD20 on B cells (NHL)            Assumed - Literature standard         Glennie et al. 2007 [23]
+                           cell
+     CD3/cell    124,000   molecules/   CD3 on T cells                   In vitro - Human                      Haber et al. 2021 [24]
+                           cell
+     ksyn,CD20   5.0       nM/day       CD20 synthesis rate              Computational - Derived from steady   Estimated (SS = ksyn /kdeg )
+                                                                         state assumption
+     kdeg,CD20   0.1       1/day        CD20 degradation (t1/2 ~ 7       Estimated - Literature-informed       Estimated
+                                        days)
+     ksyn,CD3    10.0      nM/day       CD3 synthesis rate               Estimated - Literature-informed       Estimated
+     kdeg,CD3    0.2       1/day        CD3 degradation (t1/2 ~ 3.5      Estimated - Literature-informed       Estimated
+                                        days)
+
+
+
+37
+                                 Table B.6: Internalization rate constants for receptor-antibody complexes
+
+     Parameter   Value   Unit        Description                        Method                               Source
+
+     kint,CD20   0.15    1/day       Drug–CD20 dimer                    Computational - Model parameter in   [20] (BsAb TMDD framework)
+                                     internalization                    Schropp et al.
+     kint,CD3    0.1     1/day       Drug–CD3 dimer internalization     Computational - Model parameter in   [20]
+                                                                        Schropp et al.
+     kint,RCAB   0.3     1/day       Ternary complex internalization    Computational - Model parameter in   [20]
+                                                                        Schropp et al.
+
+
+
+
+38
+                                                    Table B.7: CRS model parameters
+
+     Parameter   Value   Unit        Description                      Method                                  Source
+
+     kact        3.0     1/day       T-cell activation rate           Computational - Model-calibrated to     Tuned to clinical CRS onset
+                                                                      clinical timing                         (~14h)
+     kdeact      1.5     1/day       T-cell deactivation rate         Computational - Model-calibrated        Tuned
+     EC50,act    0.3     nM          RCAB EC50 for activation         Computational - Model-calibrated        Tuned
+     nhill       2.0     —           Hill coefficient                 Assumed - Standard Hill coefficient     Standard cooperativity
+     ksyn,IL6    10.0    pg/mL/day   Baseline IL-6 synthesis          Assumed - Physiologically informed      Physiological range
+     kdeg,IL6    6.0     1/day       IL-6 degradation (t1/2 ~ 2.8h)   In vivo - Human                         Nishimoto & Kishimoto, Curr
+                                                                                                              Opin Rheumatol 2006 [25]
+     Emax,IL6    500     fold        Max IL-6 increase at full        Clinical - range and model calibrated   CRS clinical data range
+                                     activation
+     ksyn,TNF    5.0     pg/mL/day   Baseline TNF-α synthesis         Assumed - Physiologically informed      Physiological range
+     kdeg,TNF    8.0     1/day       TNF-α degradation (t1/2 ~ 2h)    Assumed - Physiologically informed      Physiological range
+     Emax,TNF    200     fold        Max TNF-α increase               Clinical - range and model calibrated   CRS clinical data range
+39
+     β0          -0.5    —           Logistic intercept               Computational - Model-calibrated to     Tuned to Dickinson et al. 2021
+                                                                      clinical incidence                      [26] (~56% CRS at dose 1)
+     β1          1.8     —           log(RCAB,peak ) coefficient      Computational - Model-calibrated        Tuned
+     β2          -1.5    —           Dose number coefficient          Computational - Model-calibrated to     Tuned to [26] (56% → 2.8%)
+                                     (attenuation)                    clinical incidence
+                                                            Table B.8: Fatigue model parameters
+
+     Parameter         Value   Unit           Description                         Method                                Source
+
+     kin               0.12    1/day          Fatigue accumulation rate           Computational - Model-calibrated to   Tuned to ~20% incidence
+                                                                                  clinical incidence
+     kout              0.1     1/day          Fatigue resolution rate (t1/2 ~ 7   Computational - Model-calibrated      Tuned
+                                              days)
+     EC50,fatigue      10.0    burden units   Immune burden EC50                  Computational - Model-calibrated      Tuned
+     wcyt              0.6     —              Cytokine burden weight              Computational - Assumed weighting     Tuned
+                                                                                  parameter
+     wact              0.4     —              T-cell activation burden weight     Computational - Assumed weighting     Tuned
+                                                                                  parameter
+     Grade 1 threshold 0.3     score units    Mild fatigue cutoff                 Clinical - FDA label-informed and     Tuned to [22] (85% of cases)
+                                                                                  model-calibrated thresholds
+     Grade 2 threshold 2.0     score units    Moderate fatigue cutoff             Clinical - FDA label-informed and     Tuned to [22] (14% of cases)
+                                                                                  model-calibrated thresholds
+40   Grade 3 threshold 5.0     score units    Severe fatigue cutoff               Clinical - FDA label-informed and     Tuned to [22] (1.4% of cases)
+                                                                                  model-calibrated thresholds
+                    Table B.9: Clinical validation targets and model predictions
+
+Endpoint          Clinical Data             Model Output               Type of Data       Source
+
+Cmax (2.5 mg)     0.674 µg/mL               ~0.75 µg/mL                Clinical - Human   [22]
+Cmax (10 mg)      2.34 µg/mL                ~3.0 µg/mL                 Clinical - Human   [22]
+CRS onset         ~14 hours                 ~13.5 hours                Clinical - Human   [26]
+CRS at dose 1     56%                       ~38%                       Clinical - Human   [26]
+CRS attenuation   56% → 2.8%                38% → 3%                   Clinical - Human   [26]
+Fatigue grade     85/14/1.4% (G1/G2/G3)     >95% Grade 1               Clinical - Human   [22]
+distribution
+
+
+
+
+                                                41
+References
+ [1] Apolline Lefèvre, et al. “Mechanistic PKPD Modeling to Describe Cytokine Release Associated with CD3 T-Cell
+     Engager Therapies.” Frontiers in Immunology , vol. 15, 17 Jan. 2025
+
+ [2] Zhang, Zhuoyu, et al. “A Computational Model of Cytokine Release Syndrome during CAR T-Cell Therapy.”
+     Advanced Therapeutics , vol. 5, no. 10, 15 Aug. 2022, pmc.ncbi.nlm.nih.gov/articles/PMC9797206/.
+
+ [3] Mian, A.; Ferreira De Araujo Litvin, R.; Colon-Franco, J.; Patil, S.; Molnar, M.; Winter, A.; Mazzoni, S.; Dean,
+     R.; Williams, L.; Gerds, A.; Molina, J.; Raza, S.; Anwer, F.; Jagadeesh, D.; Hamilton, B. K.; Brunstein, C.; Hill,
+     B.; Caimi, P. Real-Time Interleukin-6 (IL-6) Kinetics Predict Cytokine Release Syndrome (CRS) in Patients Re-
+     ceiving Chimeric Antigen Receptor (CAR) T-Cell Therapy for Relapsed/Refractory B-Cell Malignancies. Blood
+     2025, 146 (Supplement 1), 2397–2397.
+
+ [4] Ray, C., Yang, H, Spangler, JB, Gabhann, FM (2024). ”Mechanistic computational modeling of monospecific
+     and bispecific antibodies targeting interleukin-6/8 receptors.” PLoS Comput Biol 20(6).
+
+ [5] Rhoden JJ, Dyas GL, Wroblewski VJ. A Modeling and Experimental Investigation of the Effects of Antigen
+     Density, Binding Affinity, and Antigen Expression Ratio on Bispecific Antibody Binding to Cell Surface Targets.
+     Journal of Biological Chemistry
+
+ [6] Ng, C. M. and R. J. Bauer (2024). ”General quasi-equilibrium multivalent binding model to study diverse and
+     complex drug-receptor interactions of biologics.” Journal of Pharmacokinetics and Pharmacodynamics 51(6):
+     841-857.
+
+ [7] Madsen AV, Pedersen LE, Kristensen P, Goletz S. Design and engineering of bispecific antibodies: insights and
+     practical considerations. Front Bioeng Biotechnol. 2024 Jan 25;12:1352014. doi: 10.3389/fbioe.2024.1352014.
+     PMID: 38333084; PMCID: PMC10850309.
+
+ [8] Radtke, Kendra K., et al. “Clinical Pharmacology of Cytokine Release Syndrome with T-Cell–Engaging Bispe-
+     cific Antibodies: Current Insights and Drug Development Strategies.” Clinical Cancer Research , vol. 31, no. 2,
+     18 Nov. 2024, pp. 245–257
+
+ [9] Yiu, Hao Hong, et al. “Dynamics of a Cytokine Storm.” PLoS ONE , vol. 7, no. 10, 1 Oct. 2012, p. e45027,
+     https://doi.org/10.1371/journal.pone.0045027. Accessed 1 Jan. 2020.
+
+[10] Marino, Simeone, et al. “TNF and IL-10 Are Major Factors in Modulation of the Phagocytic Cell Environment in
+     Lung and Lymph Node in Tuberculosis: A Next-Generation Two-Compartmental Model.” Journal of Theoretical
+     Biology , vol. 265, no. 4, 1 Aug. 2010, pp. 586–598
+
+[11] Wei, S., Lv, X., Xu, Y., & Ding, S. (2026). Exercise-modulated IL-6 in cancer cachexia: molecular mech-
+     anisms and therapeutic potential. Journal of Translational Medicine , 24 (1). https://doi.org/10.1186/
+     s12967-026-07690-5
+
+[12] Han, J., Meng, Q., Shen, L., & Wu, G. (2018). Interleukin-6 induces fat loss in cancer cachexia by promoting
+     white adipose tissue lipolysis and browning. Lipids in Health and Disease , 17 (1). https://doi.org/10.1186/
+     s12944-018-0657-0
+
+[13] Grossberg, A. J., Scarlett, J. M., & Marks, D. L. (2010). Hypothalamic mechanisms in cachexia. Physiology &
+     Behavior , 100 (5), 478–489. https://doi.org/10.1016/j.physbeh.2010.03.011
+
+[14] Valtis, Y. K., Devlin, S. M., Shouval, R., Rejeski, K., Corona, M., Luna, A., Rivas-Delgado, A., Efrat Luttwak,
+     Giulio cassanello, Landego, I., Heiko Schöder, Akshay Bedmutha, Boardman, A. P., Shah, G. L., Scordo, M.,
+     Perales, M.-A., Salles, G. A., Palomba, M. L., Shah, U. A., & Park, J. H. (2024). Cancer cachexia and weight loss
+     prior to CAR T-cell therapy for lymphoma are independently associated with poor outcomes. Blood Advances .
+     https://doi.org/10.1182/bloodadvances.2024014555
+
+
+
+                                                         42
+[15] Carson, J. A., & Baltgalvis, K. A. (2010). Interleukin 6 as a Key Regulator of Muscle Mass during Cachexia.
+     Exercise and Sport Sciences Reviews , 38 (4), 168–176. https://doi.org/10.1097/jes.0b013e3181f44
+
+[16] White, J. P., Puppa, M. J., Sato, S., Gao, S., Price, R. L., Baynes, J. W., Kostek, M. C., Matesic, L. E., & Carson,
+     J. A. (2012). IL-6 regulation on skeletal muscle mitochondrial remodeling during cancer cachexia in the Apc
+     Min/+ mouse. Skeletal Muscle , 2 (1). https://doi.org/10.1186/2044-5040-2-14
+
+[17] Burfeind, K. G., Michaelis, K. A., & Marks, D. L. (2016). The central role of hypothalamic inflammation in the
+     acute illness response and cachexia. Seminars in Cell & Developmental Biology , 54 , 42–52. https://doi.
+     org/10.1016/j.semcdb.2015.10.038
+
+[18] Lefèvre A, Parra-Guillen ZP, Trocóniz IF, Boetsch C, Frances N. Mechanistic PKPD modeling to describe
+     cytokine release associated with CD3 T-cell engager therapies. Front Immunol. 2025 Jan 17;15:1463915. doi:
+     10.3389/fimmu.2024.1463915. PMID: 39896804; PMCID: PMC11782561.
+
+[19] Bacac M, Colombetti S, Herter S, et al. CD20-TCB with obinutuzumab pretreatment as next-generation treatment
+     of hematologic malignancies. Clin Cancer Res . 2018;24(19):4785-4797.
+
+[20] Schropp J, Khot A, Shah DK, Koch G. Target-mediated drug disposition model for bispecific antibodies. J Phar-
+     macokinet Pharmacodyn . 2019;46:521-539.
+
+[21] Gibiansky L, et al. Population pharmacokinetic analysis of glofitamab. 2023. (Referenced via FDA review doc-
+     uments)
+
+[22] Glofitamab (Columvi) FDA prescribing information. Genentech, Inc. 2023.
+
+[23] Glennie, M. J., French, R. R., Cragg, M. S., & Taylor, R. P. (2007). Mechanisms of killing by anti-CD20 mono-
+     clonal antibodies. Molecular Immunology , 44 (16), 3823–3837.
+
+[24] Haber L, Olson K, Kelly MP, et al. Generation of T-cell-redirecting bispecific antibodies with differentiated
+     profiles of cytokine release. Sci Rep . 2021;11:14397.
+
+[25] Nishimoto N. Interleukin-6 in rheumatoid arthritis. Curr Opin Rheumatol. 2006 May;18(3):277-81. doi:
+     10.1097/01.bor.0000218949.19860.d1. PMID: 16582692.
+
+[26] Dickinson MJ, Carlo-Stella C, Morschhauser F, et al. Glofitamab for relapsed or refractory diffuse large B-cell
+     lymphoma. N Engl J Med . 2022;387(24):2220-2231.
+
+
+
+
+                                                          43
 
