@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  29 NOV 2026 20:29
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  29 NOV 2026 20:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -688,68 +688,71 @@ File: figures/original_00.pdf Graphic file (type pdf)
  [2] [3] [4] [5] [6]
 File: figures/diagram_architecture.pdf Graphic file (type pdf)
 <use figures/diagram_architecture.pdf>
- [7]
 File: figures/glofitamab_mechanism_of_action.pdf Graphic file (type pdf)
 <use figures/glofitamab_mechanism_of_action.pdf>
- [8] [9] [10]
+ [7] [8] [9]
 File: figures/original_20.pdf Graphic file (type pdf)
 <use figures/original_20.pdf>
 File: figures/original_21.pdf Graphic file (type pdf)
 <use figures/original_21.pdf>
- [11]
+ [10]
 File: figures/avidity_equilibrium.pdf Graphic file (type pdf)
 <use figures/avidity_equilibrium.pdf>
- [12]
+ [11]
 File: figures/avidity_ode.pdf Graphic file (type pdf)
 <use figures/avidity_ode.pdf>
- [13]
+ [12]
 File: figures/bs1_concentration.pdf Graphic file (type pdf)
 <use figures/bs1_concentration.pdf>
 File: figures/bs1_flux.pdf Graphic file (type pdf)
 <use figures/bs1_flux.pdf>
 File: figures/bs1_dose_response_combined.pdf Graphic file (type pdf)
 <use figures/bs1_dose_response_combined.pdf>
- [14]
+ [13]
 File: figures/glofitamab_concentration.pdf Graphic file (type pdf)
 <use figures/glofitamab_concentration.pdf>
 File: figures/glofitamab_flux.pdf Graphic file (type pdf)
 <use figures/glofitamab_flux.pdf>
- [15]
+ [14]
 File: figures/fig1_first_dose_sweet_spot.pdf Graphic file (type pdf)
 <use figures/fig1_first_dose_sweet_spot.pdf>
- [16]
+ [15]
 File: figures/fig2_current_vs_optimized.pdf Graphic file (type pdf)
 <use figures/fig2_current_vs_optimized.pdf>
- [17]
+ [16]
 File: figures/fig3_ramp_comparison.pdf Graphic file (type pdf)
 <use figures/fig3_ramp_comparison.pdf>
-
-[18]
+ [17]
 File: figures/fig4_fatigue_insensitivity.pdf Graphic file (type pdf)
 <use figures/fig4_fatigue_insensitivity.pdf>
 File: figures/plot10_dose_temperature.pdf Graphic file (type pdf)
 <use figures/plot10_dose_temperature.pdf>
- [19] [20] [21] [22]
+
+[18] [19] [20] [21]
 File: figures/original_01.pdf Graphic file (type pdf)
 <use figures/original_01.pdf>
- [23
+ [22
 
-] [24] [25]
+] [23] [24]
 File: figures/original_05.pdf Graphic file (type pdf)
 <use figures/original_05.pdf>
- [26]
+ [25]
 File: figures/original_06.pdf Graphic file (type pdf)
 <use figures/original_06.pdf>
- [27] [28]
-Underfull \hbox (badness 10000) in paragraph at lines 716--717
+ [26] [27]
+Underfull \hbox (badness 10000) in paragraph at lines 719--720
 
  []
 
-[29] [30] [31] [32] (./appendix_tables.tex [33
+[28] [29] [30] [31] (./appendix_tables.tex [32
+
+] [33
 
 ] [34
 
+
 ] [35
+
 
 
 ] [36
@@ -760,20 +763,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 716--717
 
 
 
-] [38
-
-
-
 ]
-[39
+[38
+
+
+
+] [39
 
 
 
 ] [40
-
-
-
-] [41
 
 
 ]) (./references.tex
@@ -781,7 +780,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [42
+ [41
 
 
 ]
@@ -790,7 +789,7 @@ Underfull \hbox (badness 1281) in paragraph at lines 51--52
 s. Curr Opin Rheumatol. 2006 May;18(3):277-81. doi:
  []
 
-) [43] (./report.aux)
+) [42] (./report.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -801,10 +800,10 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 Here is how much of TeX's memory you used:
  16857 strings out of 469709
  327738 string characters out of 5466024
- 832025 words of memory out of 5000000
+ 833021 words of memory out of 5000000
  45235 multiletter control sequences out of 15000+600000
  636293 words of font info for 113 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  73i,10n,93p,1579b,642s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on report.pdf (43 pages).
+Output written on report.pdf (42 pages).

@@ -64,7 +64,10 @@ Mechanistically, CRS is initiated as therapeutic agents promote the formation of
 To address these challenges and better predict toxicity and therapeutic efficacy, a range of modeling frameworks have been developed to describe antibody therapy dynamics. There are three primary classes of models, each spanning different levels of mechanistic detail and computational complexity. The first classification consists of full kinetic mass-action ODE models, which explicitly represent cell-surface binding interactions. These models explicitly represent receptor-ligand association and dissociation, internalization, recycling, and turnover using coupled ODEs. For bispecific antibodies, this typically includes formation of binary complexes and ternary complexes. Because all kinetic steps are modeled directly, mass-action systems can capture transient behaviors such as time dependent target engagement, competition, and saturation.
 \par\medskip
 
-\noindent\textit{See Appendix~\ref{app:modeling-frameworks}.}\par\medskip
+
+
+More detail on the accompanying literature review can be found in Appendix~\ref{app:modeling-frameworks}--\ref{app:weight-loss}.
+\par\medskip
 
 \subsection{Mass-Action ODE Models for Bispecific Binding}
 
@@ -72,7 +75,7 @@ To address these challenges and better predict toxicity and therapeutic efficacy
 Mass-action ODE models provide a detailed mechanistic framework for describing antibody-receptor interactions at the cellular level. Ray et al. \cite{ref4} developed a mechanistic computational framework to compare monospecific antibodies with bispecific antibodies that can bind two distinct receptor targets simultaneously, focusing on a representative bispecific design (BS1) targeting IL-6 and IL-8 receptor systems. Using this setup, they argue that bispecific binding can produce more efficient functional engagement than monospecific approaches because a single molecule can coordinate interactions across two receptor types rather than acting independently on one target at a time.
 \par\medskip
 
-\noindent\textit{See Appendix~\ref{app:mass-action}.}\par\medskip
+
 
 \subsection{Multivalent Binding and Avidity Effects}
 
@@ -80,7 +83,7 @@ Mass-action ODE models provide a detailed mechanistic framework for describing a
 A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. Rhoden et al. \cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell based receptor occupancy experiments to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity (sometimes by orders of magnitude).
 \par\medskip
 
-\noindent\textit{See Appendix~\ref{app:avidity}.}\par\medskip
+
 
 \subsection{Quasi-Equilibrium Multivalent Binding Models}
 
@@ -88,7 +91,7 @@ A key extension of mass-action frameworks is the incorporation of multivalent bi
 Ng and Bauer \cite{ref6} utilize a QE binding model which is implemented using DAEs instead of kinetic ODEs. The authors assume fast binding in kinetics equilibrates instantly in relation to the PK processes. The processes are then separated into two timescales, slow (in cases such as drug distribution, elimination, and receptor turnover) and fast (such as drug-receptor binding).
 \par\medskip
 
-\noindent\textit{See Appendix~\ref{app:qe}.}\par\medskip
+
 
 \subsection{Cytokine Dynamics and CRS Mechanisms}
 
@@ -96,7 +99,7 @@ Ng and Bauer \cite{ref6} utilize a QE binding model which is implemented using D
 Although IL-6 is commonly used as the primary biomarker for CRS, it does not always fully capture the severity of the immune response. More recent studies suggest that other cytokines, particularly IL-10 and interferon-gamma (IFN-γ), may be better indicators depending on the therapy being used. For example, one paper states that “IL-6 trended with CRS for mosunetuzumab tebentafusp and tarlatamab, but IL-10 and IFN-γ better trended with CRS for glofitamab and elranatamab \cite{ref8}”. Mechanistically, Glofitamab induces a rapid pharmacodynamic response that is characterized by early T-cell activation and cytokine release, with IFN-γ and IL-10 appearing to be the cytokines most closely aligned with CRS onset. In a phase 1 study, Glofitamab caused dose-dependent induction of inflammatory cytokines right after the first infusion with IFN-γ peaking at the end of infusion, whereas IL-6 peaks later at approximately six hours after infusion. IL-10 was also rapidly induced alongside these early cytokines, indicating that it participates in the initial immune activation phase rather than only a delayed regulatory response. This supports the conclusion that IFN-γ and IL-10 are a better fit for modeling glofitamab-driven CRS, since these cytokines more directly reflect early T-cell activation phases rather than the later downstream signal of the macrophage-amplified inflammatory cascade \cite{ref8}. This shows that CRS should not be treated as a single-cytokine problem, but rather as a system involving multiple interacting cytokines. 
 \par\medskip
 
-\noindent\textit{See Appendix~\ref{app:cytokines}.}\par\medskip
+
 
 \subsection{Summary and Research Gap}
 
