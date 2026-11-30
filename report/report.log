@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  29 NOV 2026 20:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  29 NOV 2026 20:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -740,12 +740,12 @@ File: figures/original_05.pdf Graphic file (type pdf)
  [26]
 File: figures/original_06.pdf Graphic file (type pdf)
 <use figures/original_06.pdf>
- [27]
+ [27] [28]
 Underfull \hbox (badness 10000) in paragraph at lines 716--717
 
  []
 
-[28] [29] [30] [31] [32] (./appendix_tables.tex [33
+[29] [30] [31] [32] (./appendix_tables.tex [33
 
 ] [34
 
@@ -760,12 +760,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 716--717
 
 
 
+] [38
+
+
+
 ]
-[38
-
-
-
-] [39
+[39
 
 
 
@@ -799,11 +799,11 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 2213C754D21EFFB78183B1CAFBEC4D82;9430.
  ) 
 Here is how much of TeX's memory you used:
- 16854 strings out of 469709
- 327606 string characters out of 5466024
- 830404 words of memory out of 5000000
- 45233 multiletter control sequences out of 15000+600000
- 636285 words of font info for 112 fonts, out of 8000000 for 9000
+ 16857 strings out of 469709
+ 327738 string characters out of 5466024
+ 832025 words of memory out of 5000000
+ 45235 multiletter control sequences out of 15000+600000
+ 636293 words of font info for 113 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  73i,10n,93p,1579b,642s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
