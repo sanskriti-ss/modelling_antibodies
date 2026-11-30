@@ -48,7 +48,7 @@ After the ternary complex forms, cytokine release happens quickly. IL-6 levels t
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_00.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_00.pdf}
 \caption{Simplified schematic of mechanistic PK/PD model linking drug pharmacokinetics, ternary complex formation, cytokine release, and tumor dynamics based on the simplified IL-6 model and separated ODE system}
 \label{fig:original-00}
 \end{figure}
@@ -219,14 +219,14 @@ Glofitamab bridges CD20+ B cells (tumor) to CD3+ T-cells (effector) via a ternar
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/diagram_architecture.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/diagram_architecture.pdf}
 \caption{Schematic of the integrated modeling framework linking drug dosing, receptor binding, and PK/TMDD dynamics to downstream cytokine release, efficacy, CRS risk, fatigue, and dose optimization.}
 \label{fig:diagram-architecture}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/glofitamab_mechanism_of_action.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/glofitamab_mechanism_of_action.pdf}
 \caption{Schematic of the mechanistic PK/PD framework describing drug distribution, sequential CD20/CD3 binding, and formation of ternary T-cell/B-cell synapse complexes that drive T-cell activation, cytokine release, CRS severity, and fatigue outcomes.}
 \label{fig:glofitamab-mechanism-of-action}
 \end{figure}
@@ -312,8 +312,8 @@ The modeling of hypothalamic temperature regulation during Glofitamab treatment 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_20.png}
-\caption{Graphical representation of the mechanistic PK/PD model. The model describes the T-cell engager plasma concentration and its impact on the transition from naive T-cells to activated T-cells, leading to cytokine release and tumor cell killing \cite{ref9}.}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_20.pdf}
+\caption{Graphical representation of the mechanistic PK/PD model. The model describes the T-cell engager plasma concentration and its impact on the transition from naive T-cells to activated T-cells, leading to cytokine release and tumor cell killing. Adapted from: Lefèvre et al. (2025), Figure 1, reference \cite{ref18}.}
 \label{fig:original-20}
 \end{figure}
 
@@ -322,7 +322,7 @@ Since the original model in \cite{ref18} concludes at the cytokine level, we exp
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_21.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_21.pdf}
 \caption{Compartmental model of temperature regulation. Schematic representation of how glofitamab inputs trigger different factors such as T-cell activation and cytokine production that will then signal the hypothalamic controller to internally control the system’s temperature.}
 \label{fig:original-21}
 \end{figure}
@@ -365,14 +365,14 @@ Equation~\ref{eq:thermo-setpoint} defines the hypothalamic set-point ($T_{\mathr
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/avidity_equilibrium.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/avidity_equilibrium.pdf}
 \caption{Local steady-state reimplementation of the avidity model in Rhoden et al. \cite{ref5}. Panels from left to right show EGFR:MET ratios of 1:1, 10:1, and 100:1. Bound antibody is normalized by its value at the highest sampled antibody concentration; free EGFR and MET are normalized by their own starting pools. Published baseline kinetic and geometric parameters are used. A closed antibody pool and an assumed cell density of $6.02214\times10^5$ cells/mL are used; this is not an exact reproduction of the published figure.}
 \label{fig:original-23}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/avidity_ode.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/avidity_ode.pdf}
 \caption{Independent ODE verification of Figure~\ref{fig:original-23}. The six-state mass-action model is integrated from unbound initial conditions to stationary state for each antibody concentration, using the same parameters, normalization, and panel ordering. The curves are checked against the independent algebraic solution at every dose. Numerical relaxation time is not an experimental incubation time.}
 \label{fig:original-24}
 \end{figure}
@@ -389,13 +389,13 @@ Upon washout at 2 hours, the binary IL-8R complex decayed while the ternary comp
 \centering
 \begin{subfigure}[t]{.49\linewidth}
 \centering
-\includegraphics[width=\linewidth]{figures/bs1_concentration.png}
+\includegraphics[width=\linewidth]{figures/bs1_concentration.pdf}
 \caption{Complex concentrations}
 \label{fig:bs1-concentration}
 \end{subfigure}\hfill
 \begin{subfigure}[t]{.49\linewidth}
 \centering
-\includegraphics[width=\linewidth]{figures/bs1_flux.png}
+\includegraphics[width=\linewidth]{figures/bs1_flux.pdf}
 \caption{Net reaction fluxes}
 \label{fig:bs1-flux}
 \end{subfigure}
@@ -410,7 +410,7 @@ To extend the BS1 replication beyond the four-hour time-course shown in \emph{Fi
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/bs1_dose_response_combined.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/bs1_dose_response_combined.pdf}
 \caption{Reconstructed BS1 dose response for initial IL-6R and IL-8R pools of 50 each. Left: final ternary complex normalized by its maximum over the dose grid. Right: total occupied receptors (binary complexes plus twice the ternary complex) and absolute ternary complex. Each dose is integrated for an assumed 14,400 seconds without washout. Rate constants are recovered from the available Simulink binding block, which labels them Glofitamab estimates; the original sweep settings are unavailable. These calculations reproduce the qualitative binding pattern, not the numerical values in the original screenshots.}
 \label{fig:bs1-dose-response-combined}
 \end{figure}
@@ -427,13 +427,13 @@ Upon washout at 2 hours, the monovalent T-cell complex (orange) decayed sharply 
 \centering
 \begin{subfigure}[t]{.49\linewidth}
 \centering
-\includegraphics[width=\linewidth]{figures/glofitamab_concentration.png}
+\includegraphics[width=\linewidth]{figures/glofitamab_concentration.pdf}
 \caption{Complex concentrations}
 \label{fig:glofitamab-concentration}
 \end{subfigure}\hfill
 \begin{subfigure}[t]{.49\linewidth}
 \centering
-\includegraphics[width=\linewidth]{figures/glofitamab_flux.png}
+\includegraphics[width=\linewidth]{figures/glofitamab_flux.pdf}
 \caption{Net reaction fluxes}
 \label{fig:glofitamab-flux}
 \end{subfigure}
@@ -456,7 +456,7 @@ To further investigate CRS dynamics, multiple ODE-based models were integrated, 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig1_first_dose_sweet_spot.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig1_first_dose_sweet_spot.pdf}
 \caption{CRS probability plotted against first dose size. This figure shows the effect of the first-dose on CRS risk and efficacy in a system. Lower initial doses reduces the chance of CRS and preserves efficacy as well (RCAB AUC).}
 \label{fig:fig1-first-dose-sweet-spot}
 \end{figure}
@@ -466,7 +466,7 @@ To further investigate CRS dynamics, multiple ODE-based models were integrated, 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig2_current_vs_optimized.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig2_current_vs_optimized.pdf}
 \caption{Complex formation, T-Cell activation, IL-6 cytokine release, and CRS risk for a smaller first dose. Figures above show the comparison of current and optimized first doses (2.5 mg and 1.0 mg respectively) to represent the reduced values of ternary complex formation, T-cell activation, IL-6 release, and significantly lower CRS risk with the optimized first dose in comparison to the current regimen. Obinutuzumab pretreatment and the maintenance schedule are identical in both regimens.}
 \label{fig:fig2-current-vs-optimized}
 \end{figure}
@@ -476,7 +476,7 @@ Reducing the initial dose leads to a lower peak in ternary complex formation, wh
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig3_ramp_comparison.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig3_ramp_comparison.pdf}
 \caption{Step up ramp design affecting severe CRS probability, along with comparison for efficacy retained}
 \label{fig:fig3-ramp-comparison}
 \end{figure}
@@ -486,7 +486,7 @@ Gentler step-up dosing schedules maintain high therapeutic efficacy while signif
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig4_fatigue_insensitivity.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig4_fatigue_insensitivity.pdf}
 \caption{Predicted fatigue sensitivity to dosing changes. Left: maintenance doses of 10--40 mg. Center: dosing intervals of 14--42 days. Both panels show percentage change in peak fatigue relative to 30 mg every 21 days; absolute peak scores span 1.135--1.143 and 1.126--1.143, respectively. Right: the saturating model response, $b/(b+EC_{50})$, where $b$ is immune burden. Large regimen changes yield small changes in predicted fatigue.}
 \label{fig:fig4-fatigue-insensitivity}
 \end{figure}
@@ -496,7 +496,7 @@ Fatigue remains unchanged despite variations in dose size and dosing interval, i
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/plot10_dose_temperature.png}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/plot10_dose_temperature.pdf}
 \caption{Dose-dependent hypothalamic temperature response in the coupled Lef\`evre--Stolwijk model. From left to right: temperature trajectories, peak fever, and fever duration for 1.0, 2.5, 10.0, and 30.0 mg. Dashed reference lines indicate the fever thresholds.}
 \label{fig:plot10-dose-temperature}
 \end{figure}
@@ -576,8 +576,8 @@ A central contribution of the paper is a kinetic mass-action ODE model of cell-s
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_01.png}
-\caption{Schematic representations of mono- and bispecific antibody binding interactions and reaction kinetics. (A) Structural representation of monoclonal antibodies targeting IL-6R or IL-8R and a bispecific antibody. (B) Reversible binding interactions between antibodies and receptors governed by rate constants. (C) Simplified binding pathways demonstrating interconversion between free receptors, binary complexes, and ternary complexes \cite{ref4}.}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_01.pdf}
+\caption{Schematic representations of mono- and bispecific antibody binding interactions and reaction kinetics. (A) Structural representation of monoclonal antibodies targeting IL-6R or IL-8R and a bispecific antibody. (B) Reversible binding interactions between antibodies and receptors governed by rate constants. (C) Simplified binding pathways demonstrating interconversion between free receptors, binary complexes, and ternary complexes. Adapted from: Ray et al. (2024), reference \cite{ref4}.}
 \label{fig:original-01}
 \end{figure}
 
@@ -696,15 +696,15 @@ Madsen et al. \cite{ref7} review the key structural and engineering principles t
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_05.png}
-\caption{Mechanisms of bispecific antibody action, including cell bridging, receptor modulation, targeted localization, transport across barriers, and cofactor mimicry \cite{ref7}.}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_05.pdf}
+\caption{Mechanisms of bispecific antibody action, including cell bridging, receptor modulation, targeted localization, transport across barriers, and cofactor mimicry. Adapted from: Madsen et al. (2024), Figure 1, reference \cite{ref7}.}
 \label{fig:original-05}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_06.png}
-\caption{Structural classes of bispecific antibodies, including fragment-based, symmetric Fc-containing, and asymmetric Fc-containing formats \cite{ref7}.}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_06.pdf}
+\caption{Structural classes of bispecific antibodies, including fragment-based, symmetric Fc-containing, and asymmetric Fc-containing formats. Adapted from: Madsen et al. (2024), Figure 2, reference \cite{ref7}.}
 \label{fig:original-06}
 \end{figure}
 

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  29 NOV 2026 19:47
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  29 NOV 2026 20:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -683,63 +683,63 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 [1
 
 ]
-File: figures/original_00.png Graphic file (type bmp)
-<figures/original_00.png>
+File: figures/original_00.pdf Graphic file (type pdf)
+<use figures/original_00.pdf>
  [2] [3] [4] [5] [6]
-File: figures/diagram_architecture.png Graphic file (type bmp)
-<figures/diagram_architecture.png>
+File: figures/diagram_architecture.pdf Graphic file (type pdf)
+<use figures/diagram_architecture.pdf>
  [7]
-File: figures/glofitamab_mechanism_of_action.png Graphic file (type bmp)
-<figures/glofitamab_mechanism_of_action.png>
+File: figures/glofitamab_mechanism_of_action.pdf Graphic file (type pdf)
+<use figures/glofitamab_mechanism_of_action.pdf>
  [8] [9] [10]
-File: figures/original_20.png Graphic file (type bmp)
-<figures/original_20.png>
-File: figures/original_21.png Graphic file (type bmp)
-<figures/original_21.png>
+File: figures/original_20.pdf Graphic file (type pdf)
+<use figures/original_20.pdf>
+File: figures/original_21.pdf Graphic file (type pdf)
+<use figures/original_21.pdf>
  [11]
-File: figures/avidity_equilibrium.png Graphic file (type bmp)
-<figures/avidity_equilibrium.png>
+File: figures/avidity_equilibrium.pdf Graphic file (type pdf)
+<use figures/avidity_equilibrium.pdf>
  [12]
-File: figures/avidity_ode.png Graphic file (type bmp)
-<figures/avidity_ode.png>
-File: figures/bs1_concentration.png Graphic file (type bmp)
-<figures/bs1_concentration.png>
-File: figures/bs1_flux.png Graphic file (type bmp)
-<figures/bs1_flux.png>
+File: figures/avidity_ode.pdf Graphic file (type pdf)
+<use figures/avidity_ode.pdf>
  [13]
-File: figures/bs1_dose_response_combined.png Graphic file (type bmp)
-<figures/bs1_dose_response_combined.png>
+File: figures/bs1_concentration.pdf Graphic file (type pdf)
+<use figures/bs1_concentration.pdf>
+File: figures/bs1_flux.pdf Graphic file (type pdf)
+<use figures/bs1_flux.pdf>
+File: figures/bs1_dose_response_combined.pdf Graphic file (type pdf)
+<use figures/bs1_dose_response_combined.pdf>
  [14]
-File: figures/glofitamab_concentration.png Graphic file (type bmp)
-<figures/glofitamab_concentration.png>
-File: figures/glofitamab_flux.png Graphic file (type bmp)
-<figures/glofitamab_flux.png>
+File: figures/glofitamab_concentration.pdf Graphic file (type pdf)
+<use figures/glofitamab_concentration.pdf>
+File: figures/glofitamab_flux.pdf Graphic file (type pdf)
+<use figures/glofitamab_flux.pdf>
  [15]
-File: figures/fig1_first_dose_sweet_spot.png Graphic file (type bmp)
-<figures/fig1_first_dose_sweet_spot.png>
+File: figures/fig1_first_dose_sweet_spot.pdf Graphic file (type pdf)
+<use figures/fig1_first_dose_sweet_spot.pdf>
  [16]
-File: figures/fig2_current_vs_optimized.png Graphic file (type bmp)
-<figures/fig2_current_vs_optimized.png>
+File: figures/fig2_current_vs_optimized.pdf Graphic file (type pdf)
+<use figures/fig2_current_vs_optimized.pdf>
  [17]
-File: figures/fig3_ramp_comparison.png Graphic file (type bmp)
-<figures/fig3_ramp_comparison.png>
+File: figures/fig3_ramp_comparison.pdf Graphic file (type pdf)
+<use figures/fig3_ramp_comparison.pdf>
 
 [18]
-File: figures/fig4_fatigue_insensitivity.png Graphic file (type bmp)
-<figures/fig4_fatigue_insensitivity.png>
-File: figures/plot10_dose_temperature.png Graphic file (type bmp)
-<figures/plot10_dose_temperature.png>
+File: figures/fig4_fatigue_insensitivity.pdf Graphic file (type pdf)
+<use figures/fig4_fatigue_insensitivity.pdf>
+File: figures/plot10_dose_temperature.pdf Graphic file (type pdf)
+<use figures/plot10_dose_temperature.pdf>
  [19] [20] [21] [22]
-File: figures/original_01.png Graphic file (type bmp)
-<figures/original_01.png>
+File: figures/original_01.pdf Graphic file (type pdf)
+<use figures/original_01.pdf>
  [23
 
 ] [24] [25]
-File: figures/original_05.png Graphic file (type bmp)
-<figures/original_05.png>
+File: figures/original_05.pdf Graphic file (type pdf)
+<use figures/original_05.pdf>
  [26]
-File: figures/original_06.png Graphic file (type bmp)
-<figures/original_06.png>
+File: figures/original_06.pdf Graphic file (type pdf)
+<use figures/original_06.pdf>
  [27]
 Underfull \hbox (badness 10000) in paragraph at lines 716--717
 
@@ -799,9 +799,9 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 2213C754D21EFFB78183B1CAFBEC4D82;9430.
  ) 
 Here is how much of TeX's memory you used:
- 16855 strings out of 469709
- 327290 string characters out of 5466024
- 830187 words of memory out of 5000000
+ 16854 strings out of 469709
+ 327606 string characters out of 5466024
+ 830404 words of memory out of 5000000
  45233 multiletter control sequences out of 15000+600000
  636285 words of font info for 112 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
