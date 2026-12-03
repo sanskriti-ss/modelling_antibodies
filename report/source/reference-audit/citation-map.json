@@ -1,0 +1,1064 @@
+[
+  {
+    "file": "report.tex",
+    "line": 43,
+    "keys": [
+      "ref1"
+    ],
+    "numbers": [
+      1
+    ],
+    "context": " that cytokine release in CD3 T-cell engager therapies is directly tied to immune activation mechanisms rather than just drug concentration \\cite{ref1}. Similarly, CAR T-cell modeling work shows that cytokine production depends on "
+  },
+  {
+    "file": "report.tex",
+    "line": 43,
+    "keys": [
+      "ref2"
+    ],
+    "numbers": [
+      2
+    ],
+    "context": "f1}. Similarly, CAR T-cell modeling work shows that cytokine production depends on activated immune cell populations and their interactions \\cite{ref2}.\n\\par\\medskip\n\nAfter the ternary complex forms, cytokine release happens quickl"
+  },
+  {
+    "file": "report.tex",
+    "line": 46,
+    "keys": [
+      "ref3"
+    ],
+    "numbers": [
+      3
+    ],
+    "context": "erity of CRS. Clinical evidence supports this, noting that “real-time interleukin-6 (IL-6) kinetics predict cytokine release syndrome (CRS) \\cite{ref3}”. Importantly, CRS severity is more strongly related to the peak level of immun"
+  },
+  {
+    "file": "report.tex",
+    "line": 75,
+    "keys": [
+      "ref4"
+    ],
+    "numbers": [
+      4
+    ],
+    "context": "-action ODE models provide a detailed mechanistic framework for describing antibody-receptor interactions at the cellular level. Ray et al. \\cite{ref4} developed a mechanistic computational framework to compare monospecific antibod"
+  },
+  {
+    "file": "report.tex",
+    "line": 83,
+    "keys": [
+      "ref5"
+    ],
+    "numbers": [
+      5
+    ],
+    "context": "Avidity Effects}\n\n\nA key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. Rhoden et al. \\cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding w"
+  },
+  {
+    "file": "report.tex",
+    "line": 91,
+    "keys": [
+      "ref6"
+    ],
+    "numbers": [
+      6
+    ],
+    "context": "alent affinity (sometimes by orders of magnitude).\n\\par\\medskip\n\n\n\n\\subsection{Quasi-Equilibrium Multivalent Binding Models}\n\n\nNg and Bauer \\cite{ref6} utilize a QE binding model which is implemented using DAEs instead of kinetic O"
+  },
+  {
+    "file": "report.tex",
+    "line": 99,
+    "keys": [
+      "ref8"
+    ],
+    "numbers": [
+      8
+    ],
+    "context": "6 trended with CRS for mosunetuzumab tebentafusp and tarlatamab, but IL-10 and IFN-γ better trended with CRS for glofitamab and elranatamab \\cite{ref8}”. Mechanistically, Glofitamab induces a rapid pharmacodynamic response that is "
+  },
+  {
+    "file": "report.tex",
+    "line": 99,
+    "keys": [
+      "ref8"
+    ],
+    "numbers": [
+      8
+    ],
+    "context": "re directly reflect early T-cell activation phases rather than the later downstream signal of the macrophage-amplified inflammatory cascade \\cite{ref8}. This shows that CRS should not be treated as a single-cytokine problem, but ra"
+  },
+  {
+    "file": "report.tex",
+    "line": 131,
+    "keys": [
+      "ref4"
+    ],
+    "numbers": [
+      4
+    ],
+    "context": "ass-Action Binding Model Replication}\n\nTo validate the mass-action modeling framework, we replicated the BS1 bispecific antibody model from \\cite{ref4}. All simulations were implemented in MATLAB Simulink using continuous-time ODE "
+  },
+  {
+    "file": "report.tex",
+    "line": 158,
+    "keys": [
+      "ref4"
+    ],
+    "numbers": [
+      4
+    ],
+    "context": "scribe sequential antibody binding, with binary complex formation followed by cross-linking to a ternary complex under mass-action kinetics \\cite{ref4}}\n\\par\\medskip\n\nCross-linking rate constants (kon*, koff*) carry units of (\\#/ce"
+  },
+  {
+    "file": "report.tex",
+    "line": 217,
+    "keys": [
+      "ref6"
+    ],
+    "numbers": [
+      6
+    ],
+    "context": "ut.\n\\par\\medskip\n\n\\subsection{Integration of PK/PD and QE Binding Frameworks}\n\nThe quasi-equilibrium binding component follows Ng and Bauer \\cite{ref6}, and the target-mediated drug disposition framework follows Schropp et al. \\cit"
+  },
+  {
+    "file": "report.tex",
+    "line": 217,
+    "keys": [
+      "ref20"
+    ],
+    "numbers": [
+      19
+    ],
+    "context": "i-equilibrium binding component follows Ng and Bauer \\cite{ref6}, and the target-mediated drug disposition framework follows Schropp et al. \\cite{ref20}. Glofitamab is a 2:1 CD20xCD3 bispecific T-cell engager clinically approved for"
+  },
+  {
+    "file": "report.tex",
+    "line": 217,
+    "keys": [
+      "ref22",
+      "ref26"
+    ],
+    "numbers": [
+      21,
+      25
+    ],
+    "context": "}. Glofitamab is a 2:1 CD20xCD3 bispecific T-cell engager clinically approved for relapsed/refractory diffuse large B-cell lymphoma (DLBCL) \\cite{ref22,ref26}. The model uses target-mediated drug disposition, ternary complex pharmacology,"
+  },
+  {
+    "file": "report.tex",
+    "line": 239,
+    "keys": [
+      "ref6"
+    ],
+    "numbers": [
+      6
+    ],
+    "context": "). Because of this, many models assume quasi-equilibrium binding, where receptor interactions are treated as fast compared to PK processors \\cite{ref6}. Cytokine production is then modeled as a nonlinear function of the ternary com"
+  },
+  {
+    "file": "report.tex",
+    "line": 250,
+    "keys": [
+      "ref1"
+    ],
+    "numbers": [
+      1
+    ],
+    "context": "eq:il6-response}\n\\end{equation}\n\n\\emph{Simplified $R_{TC}$-modulated IL-6 model based on a Hill-type cytokine framework from Lefèvre et al. \\cite{ref1}}\n\\par\\medskip\n\nIn Equation~\\ref{eq:il6-response}, IL-6 represents the concentra"
+  },
+  {
+    "file": "report.tex",
+    "line": 256,
+    "keys": [
+      "ref20",
+      "ref21"
+    ],
+    "numbers": [
+      19,
+      20
+    ],
+    "context": "ine levels.\n\\par\\medskip\n\nTo connect cytokine dynamics with drug behavior in the body, this model is coupled with pharmacokinetic equations \\cite{ref20,ref21}. The drug concentration in the central compartment (blood plasma), denoted $D_c"
+  },
+  {
+    "file": "report.tex",
+    "line": 313,
+    "keys": [
+      "ref1"
+    ],
+    "numbers": [
+      1
+    ],
+    "context": " activation with physical thermodynamic response. To accurately capture this process, we utilize a mechanistic PK/PD framework adapted from \\cite{ref1}, which tracks the drug’s journey from blood infusion to the generation of a cyt"
+  },
+  {
+    "file": "report.tex",
+    "line": 319,
+    "keys": [
+      "ref1"
+    ],
+    "numbers": [
+      1
+    ],
+    "context": " T-cells to activated T-cells, leading to cytokine release and tumor cell killing. Adapted from: Lefèvre et al. (2025), Figure 1, reference \\cite{ref1}.}\n\\label{fig:original-20}\n\\end{figure}\n\nSince the original model in \\cite{ref1}"
+  },
+  {
+    "file": "report.tex",
+    "line": 323,
+    "keys": [
+      "ref1"
+    ],
+    "numbers": [
+      1
+    ],
+    "context": "g. Adapted from: Lefèvre et al. (2025), Figure 1, reference \\cite{ref1}.}\n\\label{fig:original-20}\n\\end{figure}\n\nSince the original model in \\cite{ref1} concludes at the cytokine level, we expanded the architecture to include a fina"
+  },
+  {
+    "file": "report.tex",
+    "line": 372,
+    "keys": [
+      "ref5"
+    ],
+    "numbers": [
+      5
+    ],
+    "context": "height,keepaspectratio]{figures/avidity_equilibrium.pdf}\n\\caption{Local steady-state reimplementation of the avidity model in Rhoden et al. \\cite{ref5}. Panels from left to right show EGFR:MET ratios of 1:1, 10:1, and 100:1. Bound "
+  },
+  {
+    "file": "report.tex",
+    "line": 460,
+    "keys": [
+      "lee2019"
+    ],
+    "numbers": [
+      27
+    ],
+    "context": " Findings must be attributable to CRS; after antipyretic or anticytokine treatment, persistent fever is not required for subsequent grading \\cite{lee2019}. The model predicts probabilities for these severity categories from peak terna"
+  },
+  {
+    "file": "report.tex",
+    "line": 466,
+    "keys": [
+      "lee2019"
+    ],
+    "numbers": [
+      27
+    ],
+    "context": "-grade CRS (grades 1--4), grade $\\geq 2$ (grades 2--4), and grade $\\geq 3$ (grades 3--4) probabilities; clinical grading follows Lee et al. \\cite{lee2019}. The right axis shows cumulative ternary-complex (RCAB) AUC, normalized to the "
+  },
+  {
+    "file": "report.tex",
+    "line": 476,
+    "keys": [
+      "lee2019"
+    ],
+    "numbers": [
+      27
+    ],
+    "context": ", and grade $\\geq 3$ (grades 3--4); cumulative categories overlap and should not be added. Clinical severity terminology follows Lee et al. \\cite{lee2019}. The smaller first dose produces lower predicted complex formation, activation,"
+  },
+  {
+    "file": "report.tex",
+    "line": 486,
+    "keys": [
+      "lee2019"
+    ],
+    "numbers": [
+      27
+    ],
+    "context": "any-grade CRS probability (grades 1--4). Center: grade $\\geq 2$ CRS probability (grades 2--4), using the severity terminology of Lee et al. \\cite{lee2019}. Right: cumulative RCAB AUC, normalized to the highest value across the six reg"
+  },
+  {
+    "file": "report.tex",
+    "line": 506,
+    "keys": [
+      "ref1",
+      "stolwijk1971"
+    ],
+    "numbers": [
+      1,
+      26
+    ],
+    "context": "io]{figures/plot10_dose_temperature.pdf}\n\\caption{Dose-dependent hypothalamic temperature response in the coupled Lef\\`evre--Stolwijk model \\cite{ref1,stolwijk1971}. From left to right: temperature trajectories, peak fever, and fever duration f"
+  },
+  {
+    "file": "report.tex",
+    "line": 586,
+    "keys": [
+      "ref4"
+    ],
+    "numbers": [
+      4
+    ],
+    "context": "s demonstrating interconversion between free receptors, binary complexes, and ternary complexes. Adapted from: Ray et al. (2024), reference \\cite{ref4}.}\n\\label{fig:original-01}\n\\end{figure}\n\nThe binding model is given by Equation~"
+  },
+  {
+    "file": "report.tex",
+    "line": 612,
+    "keys": [
+      "ref4"
+    ],
+    "numbers": [
+      4
+    ],
+    "context": " binding, where initial receptor engagement forms a binary complex followed by cross-linking to a second receptor to form a ternary complex \\cite{ref4}.}\n\\par\\medskip\n\n\\subsection{Multivalent Binding and Avidity Effects}\n\\label{app"
+  },
+  {
+    "file": "report.tex",
+    "line": 688,
+    "keys": [
+      "ref5"
+    ],
+    "numbers": [
+      5
+    ],
+    "context": "igen dynamics; Equation~\\ref{eq:reaction-1} through Equation~\\ref{eq:reaction-4} show the corresponding reversible binding reactions. \\emph{\\cite{ref5}}\n\\par\\medskip\n\n\\subsection{Quasi-Equilibrium Multivalent Binding Models}\n\\label"
+  },
+  {
+    "file": "report.tex",
+    "line": 700,
+    "keys": [
+      "ref7"
+    ],
+    "numbers": [
+      7
+    ],
+    "context": "\\par\\medskip\n\n\\subsection{Structural Design and Mechanism of Action of Bispecific Antibodies}\n\\label{app:structural-design}\n\n\nMadsen et al. \\cite{ref7} review the key structural and engineering principles that govern the design of "
+  },
+  {
+    "file": "report.tex",
+    "line": 700,
+    "keys": [
+      "ref7"
+    ],
+    "numbers": [
+      7
+    ],
+    "context": "eting of antigens and synergetic binding effects beyond what can be obtained even with combinations of conventional monospecific antibodies \\cite{ref7}”. However, this benefit comes with increased structural complexity compared to "
+  },
+  {
+    "file": "report.tex",
+    "line": 700,
+    "keys": [
+      "ref7"
+    ],
+    "numbers": [
+      7
+    ],
+    "context": "tigen-binding domains” and “antibody chain mispairing [leads] to formation of antibody-related impurities that are very difficult to remove \\cite{ref7}”. As a result, bispecific antibody construction requires careful molecular engi"
+  },
+  {
+    "file": "report.tex",
+    "line": 706,
+    "keys": [
+      "ref7"
+    ],
+    "numbers": [
+      7
+    ],
+    "context": " acting as a co-factor mimetic by accurately positioning of enzyme and substrate.'' Adapted from: Madsen et al. (2024), Figure 1, reference \\cite{ref7}.}\n\\label{fig:original-05}\n\\end{figure}\n\n\\begin{figure}[H]\n\\centering\n\\includegr"
+  },
+  {
+    "file": "report.tex",
+    "line": 713,
+    "keys": [
+      "ref7"
+    ],
+    "numbers": [
+      7
+    ],
+    "context": "hnology is needed to ensure HC:HC heterodimerization and/or proper HC:LC pairing.'' Adapted from: Madsen et al. (2024), Figure 2, reference \\cite{ref7}.}\n\\label{fig:original-06}\n\\end{figure}\n\nA central part of the paper is the emph"
+  },
+  {
+    "file": "report.tex",
+    "line": 717,
+    "keys": [
+      "ref7"
+    ],
+    "numbers": [
+      7
+    ],
+    "context": "inding events” meaning that “the two binding specificities must be engaged in a specific physical arrangement…and/or with a specific timing \\cite{ref7}”. \\emph{Figure~\\ref{fig:original-05}} illustrates key obligate mechanisms, incl"
+  },
+  {
+    "file": "report.tex",
+    "line": 722,
+    "keys": [
+      "ref2"
+    ],
+    "numbers": [
+      2
+    ],
+    "context": "inary differential equations (ODEs) that account for both cytokine production and decay, as well as their relationship to immune activation \\cite{ref2}. In these models, activated T cells and monocytes are the main drivers of IL-10"
+  },
+  {
+    "file": "report.tex",
+    "line": 725,
+    "keys": [
+      "ref9"
+    ],
+    "numbers": [
+      9
+    ],
+    "context": "ory system that reduces inflammation. As described in one study, IFN-γ is an early driver while IL-10 is part of a later regulatory cluster \\cite{ref9}. IL-10 also has inhibitory effects on other cytokines, meaning it helps dampen "
+  },
+  {
+    "file": "report.tex",
+    "line": 731,
+    "keys": [
+      "ref10"
+    ],
+    "numbers": [
+      10
+    ],
+    "context": " as a down regulator of T-cell expansion and macrophage phenotypes, which further supports its role in limiting excessive immune activation \\cite{ref10}. Overall, this suggests that IL-10 acts as a stabilizing component in the syste"
+  },
+  {
+    "file": "report.tex",
+    "line": 741,
+    "keys": [
+      "ref11",
+      "ref12",
+      "ref13"
+    ],
+    "numbers": [
+      11,
+      12,
+      13
+    ],
+    "context": " decline is more consistent with chronic cachexia, which involves ongoing loss of both fat and lean tissue rather than reduced intake alone \\cite{ref11,ref12,ref13}. This has also been clinically supported by a CAR T-cell lymphoma study, which "
+  },
+  {
+    "file": "report.tex",
+    "line": 741,
+    "keys": [
+      "ref14"
+    ],
+    "numbers": [
+      14
+    ],
+    "context": "poorer outcomes, suggesting that weight loss should be treated as a meaningful inflammatory disease state rather than a trivial side effect \\cite{ref14}.\n\\par\\medskip\n\nA major mechanism is IL-6 driven skeletal muscle wasting. Chroni"
+  },
+  {
+    "file": "report.tex",
+    "line": 744,
+    "keys": [
+      "ref15"
+    ],
+    "numbers": [
+      15
+    ],
+    "context": "ting. Chronic IL-6 has been identified as a critical inflammatory mediator in cancer cachexia and is strongly linked to loss of muscle mass \\cite{ref15}. More specifically, it has been shown that IL-6 overexpression can accelerate b"
+  },
+  {
+    "file": "report.tex",
+    "line": 744,
+    "keys": [
+      "ref16"
+    ],
+    "numbers": [
+      16
+    ],
+    "context": " body weight loss and muscle wasting, while IL-6 receptor blockade can improve mitochondrial content and attenuated progression of cachexia \\cite{ref16}. Mechanistically, this muscle loss pathway involves proteolysis, autophagy, and"
+  },
+  {
+    "file": "report.tex",
+    "line": 744,
+    "keys": [
+      "ref16"
+    ],
+    "numbers": [
+      16
+    ],
+    "context": "nd with progressive wasting, FIS1 increases, supporting a shift toward impaired mitochondrial maintenance and a more catabolic muscle state \\cite{ref16}. Thus, IL-6 is not simply associated with weakness, it plausibly contributes di"
+  },
+  {
+    "file": "report.tex",
+    "line": 744,
+    "keys": [
+      "ref15",
+      "ref16"
+    ],
+    "numbers": [
+      15,
+      16
+    ],
+    "context": "akness, it plausibly contributes directly to the lean mass component of weight loss through muscle proteolysis and mitochondrial remodeling \\cite{ref15,ref16}.\n\\par\\medskip\n\nA second major mechanism is IL-6 driven adipose depletion. In a "
+  },
+  {
+    "file": "report.tex",
+    "line": 747,
+    "keys": [
+      "ref12"
+    ],
+    "numbers": [
+      12
+    ],
+    "context": " cachectic patients, serum IL-6 was positively associated with serum free fatty acids, supporting a link between IL-6 and adipose lipolysis \\cite{ref12}. This same study found that white adipose tissue lipolysis is elevated in early"
+  },
+  {
+    "file": "report.tex",
+    "line": 747,
+    "keys": [
+      "ref12"
+    ],
+    "numbers": [
+      12
+    ],
+    "context": "owning is more evident in late cachexia, therefore suggesting a progression from early fat mobilization to later thermogenic energy wasting \\cite{ref12}. Importantly, blocking IL-6 signaling with anti-IL-6R inhibited lipolysis and b"
+  },
+  {
+    "file": "report.tex",
+    "line": 747,
+    "keys": [
+      "ref12"
+    ],
+    "numbers": [
+      12
+    ],
+    "context": " partially preserved fat mass in cachectic mice, indicating that IL-6 is a strong candidate driver of the fat loss component of weight loss \\cite{ref12}. This has been corroborated in the literature, describing chronic IL-6 as promo"
+  },
+  {
+    "file": "report.tex",
+    "line": 747,
+    "keys": [
+      "ref11"
+    ],
+    "numbers": [
+      11
+    ],
+    "context": "ed in the literature, describing chronic IL-6 as promoting lipolysis, browning, insulin resistance, and negative energy balance in cachexia \\cite{ref11}.\n\\par\\medskip\n\nIn addition to these tissue effects, the reviewed literature sup"
+  },
+  {
+    "file": "report.tex",
+    "line": 750,
+    "keys": [
+      "ref13"
+    ],
+    "numbers": [
+      13
+    ],
+    "context": "ia is described as a state produced by a “synergistic combination” of decreased appetite and increased metabolism of fat and lean body mass \\cite{ref13}. The hypothalamus contains anorexigenic POMC/CART neurons and orexigenic AgRP/N"
+  },
+  {
+    "file": "report.tex",
+    "line": 750,
+    "keys": [
+      "ref13",
+      "ref17"
+    ],
+    "numbers": [
+      13,
+      17
+    ],
+    "context": "ART neurons and orexigenic AgRP/NPY neurons, and cytokine signaling shifts this system towards reduced feeding and greater catabolic output \\cite{ref13,ref17}. More broadly, hypothalamic inflammation is described as a key driver of anorex"
+  },
+  {
+    "file": "report.tex",
+    "line": 750,
+    "keys": [
+      "ref17"
+    ],
+    "numbers": [
+      17
+    ],
+    "context": "nd downstream catabolism, with the HPA axis and related neuroendocrine pathways promoting adipose lipolysis and skeletal muscle proteolysis \\cite{ref17}. An IL-6 specific version of this pathway is further supported, as IL-6 can sup"
+  },
+  {
+    "file": "report.tex",
+    "line": 750,
+    "keys": [
+      "ref11"
+    ],
+    "numbers": [
+      11
+    ],
+    "context": "pported, as IL-6 can suppress appetite by inhibiting NPY/AgRP neurons and stimulating POMC neurons while also increasing energy expenditure \\cite{ref11}. Therefore, any observed weight loss can be understood as the result of both re"
+  },
+  {
+    "file": "report.tex",
+    "line": 750,
+    "keys": [
+      "ref13",
+      "ref17"
+    ],
+    "numbers": [
+      13,
+      17
+    ],
+    "context": "ght loss can be understood as the result of both reduced intake and active inflammatory tissue wasting, not appetite loss or weakness alone \\cite{ref13,ref17}.\n\\par\\medskip\n\nTaken together, the literature supports representing body weight"
+  },
+  {
+    "file": "report.tex",
+    "line": 753,
+    "keys": [
+      "ref12",
+      "ref13",
+      "ref16",
+      "ref17"
+    ],
+    "numbers": [
+      12,
+      13,
+      16,
+      17
+    ],
+    "context": "utophagy, and mitochondrial dysfunction, and to further weight decline through centrally mediated anorexia and increased energy expenditure \\cite{ref12,ref13,ref16,ref17}. Accordingly, modeling CRS associated IL-6 is most appropriate for capturing sh"
+  },
+  {
+    "file": "report.tex",
+    "line": 813,
+    "keys": [
+      "ref12"
+    ],
+    "numbers": [
+      12
+    ],
+    "context": "ed model is consistent with the literature reviewed, as it captures an IL-6 dependent fat loss pathway through lipolysis and later browning \\cite{ref12}, an IL-6 dependent lean mass loss pathway through proteolysis, autophagy, and m"
+  },
+  {
+    "file": "report.tex",
+    "line": 813,
+    "keys": [
+      "ref15",
+      "ref16"
+    ],
+    "numbers": [
+      15,
+      16
+    ],
+    "context": "sis and later browning \\cite{ref12}, an IL-6 dependent lean mass loss pathway through proteolysis, autophagy, and mitochondrial dysfunction \\cite{ref15,ref16}, and a central appetite/energy expenditure pathway \\cite{ref13,ref17}.\n\\par\\med"
+  },
+  {
+    "file": "report.tex",
+    "line": 813,
+    "keys": [
+      "ref13",
+      "ref17"
+    ],
+    "numbers": [
+      13,
+      17
+    ],
+    "context": "pathway through proteolysis, autophagy, and mitochondrial dysfunction \\cite{ref15,ref16}, and a central appetite/energy expenditure pathway \\cite{ref13,ref17}.\n\\par\\medskip\n\nIn Equation~\\ref{eq:body-weight} through Equation~\\ref{eq:nutrit"
+  },
+  {
+    "file": "report.tex",
+    "line": 822,
+    "keys": [
+      "ref11"
+    ],
+    "numbers": [
+      11
+    ],
+    "context": "progressive weight loss should primarily emerge through the slower buildup of the adipose browning state B and the muscle catabolic state M \\cite{ref11}. Ergo, H should be treated as a relatively fast state, while B and M should be "
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 4,
+    "keys": [
+      "ref4"
+    ],
+    "numbers": [
+      4
+    ],
+    "context": "tablecontentwidth}>{\\raggedright\\arraybackslash}p{0.2\\tablecontentwidth}}\n\\caption{Kinetic parameters for the BS1 bispecific antibody model \\cite{ref4}}\\label{tab:bs1-kinetics}\\\\\n\\toprule\n\\textbf{Parameter} & \\textbf{Description} &"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 52,
+    "keys": [
+      "ref4"
+    ],
+    "numbers": [
+      4
+    ],
+    "context": "lculated ($K_d$ × $k_{\\mathrm{on}}$) \\\\\n$\\alpha$ & Volume-to-surface unit conversion factor & 8.3 × 10\\textsuperscript{-7} & nM/(\\#/cell) & \\cite{ref4} \\\\\n$k_{\\mathrm{on},\\mathrm{CD20}^{*}}$ & Cross-linking rate to 2nd CD20 (bivale"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 81,
+    "keys": [
+      "ref19"
+    ],
+    "numbers": [
+      18
+    ],
+    "context": "thrm{CD20}}$ & 4.8 & nM & CD20 binding affinity (on B cells) & In vitro - Flow cytometry binding assay & Bacac et al., Clin Cancer Res 2018 \\cite{ref19} \\\\\n$K_{D,\\mathrm{CD3}}$ & 100 & nM & CD3 binding affinity (intentionally weak) "
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 82,
+    "keys": [
+      "ref19"
+    ],
+    "numbers": [
+      18
+    ],
+    "context": "cac et al., Clin Cancer Res 2018 \\cite{ref19} \\\\\n$K_{D,\\mathrm{CD3}}$ & 100 & nM & CD3 binding affinity (intentionally weak) & Adapted from \\cite{ref19} & \\cite{ref19} \\\\\n$k_{\\mathrm{on},\\mathrm{CD20}}$ & 0.1 & 1/(nM·day) & CD20 ass"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 82,
+    "keys": [
+      "ref19"
+    ],
+    "numbers": [
+      18
+    ],
+    "context": "n Cancer Res 2018 \\cite{ref19} \\\\\n$K_{D,\\mathrm{CD3}}$ & 100 & nM & CD3 binding affinity (intentionally weak) & Adapted from \\cite{ref19} & \\cite{ref19} \\\\\n$k_{\\mathrm{on},\\mathrm{CD20}}$ & 0.1 & 1/(nM·day) & CD20 association rate &"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 83,
+    "keys": [
+      "ref19"
+    ],
+    "numbers": [
+      18
+    ],
+    "context": "ak) & Adapted from \\cite{ref19} & \\cite{ref19} \\\\\n$k_{\\mathrm{on},\\mathrm{CD20}}$ & 0.1 & 1/(nM·day) & CD20 association rate & Adapted from \\cite{ref19} and \\cite{ref20} & \\cite{ref19}, Schropp et al. 2019 \\cite{ref20} \\\\\n$k_{\\mathr"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 83,
+    "keys": [
+      "ref20"
+    ],
+    "numbers": [
+      19
+    ],
+    "context": "m \\cite{ref19} & \\cite{ref19} \\\\\n$k_{\\mathrm{on},\\mathrm{CD20}}$ & 0.1 & 1/(nM·day) & CD20 association rate & Adapted from \\cite{ref19} and \\cite{ref20} & \\cite{ref19}, Schropp et al. 2019 \\cite{ref20} \\\\\n$k_{\\mathrm{off},\\mathrm{CD"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 83,
+    "keys": [
+      "ref19"
+    ],
+    "numbers": [
+      18
+    ],
+    "context": "& \\cite{ref19} \\\\\n$k_{\\mathrm{on},\\mathrm{CD20}}$ & 0.1 & 1/(nM·day) & CD20 association rate & Adapted from \\cite{ref19} and \\cite{ref20} & \\cite{ref19}, Schropp et al. 2019 \\cite{ref20} \\\\\n$k_{\\mathrm{off},\\mathrm{CD20}}$ & 0.48 & "
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 83,
+    "keys": [
+      "ref20"
+    ],
+    "numbers": [
+      19
+    ],
+    "context": "\\mathrm{CD20}}$ & 0.1 & 1/(nM·day) & CD20 association rate & Adapted from \\cite{ref19} and \\cite{ref20} & \\cite{ref19}, Schropp et al. 2019 \\cite{ref20} \\\\\n$k_{\\mathrm{off},\\mathrm{CD20}}$ & 0.48 & 1/day & CD20 dissociation rate (= "
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 85,
+    "keys": [
+      "ref19"
+    ],
+    "numbers": [
+      18
+    ],
+    "context": " & Derived & Derived from $K_{D,\\mathrm{CD20}}$ \\\\\n$k_{\\mathrm{on},\\mathrm{CD3}}$ & 0.01 & 1/(nM·day) & CD3 association rate & Adapted from \\cite{ref19} and \\cite{ref20} & \\cite{ref19,ref20} \\\\\n$k_{\\mathrm{off},\\mathrm{CD3}}$ & 1.0 "
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 85,
+    "keys": [
+      "ref20"
+    ],
+    "numbers": [
+      19
+    ],
+    "context": "ved from $K_{D,\\mathrm{CD20}}$ \\\\\n$k_{\\mathrm{on},\\mathrm{CD3}}$ & 0.01 & 1/(nM·day) & CD3 association rate & Adapted from \\cite{ref19} and \\cite{ref20} & \\cite{ref19,ref20} \\\\\n$k_{\\mathrm{off},\\mathrm{CD3}}$ & 1.0 & 1/day & CD3 dis"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 85,
+    "keys": [
+      "ref19",
+      "ref20"
+    ],
+    "numbers": [
+      18,
+      19
+    ],
+    "context": "\\mathrm{CD20}}$ \\\\\n$k_{\\mathrm{on},\\mathrm{CD3}}$ & 0.01 & 1/(nM·day) & CD3 association rate & Adapted from \\cite{ref19} and \\cite{ref20} & \\cite{ref19,ref20} \\\\\n$k_{\\mathrm{off},\\mathrm{CD3}}$ & 1.0 & 1/day & CD3 dissociation rate (= $K_"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 111,
+    "keys": [
+      "ref21"
+    ],
+    "numbers": [
+      20
+    ],
+    "context": "\\bottomrule\n\\endlastfoot\n$CL$ & 0.602 & L/day & Linear clearance & Clinical - Population PK modeling & EAMS treatment protocol, section 5.2 \\cite{ref21} \\\\\n$V_c$ & 3.33 & L & Central volume of distribution & Clinical - Population PK"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 112,
+    "keys": [
+      "ref21"
+    ],
+    "numbers": [
+      20
+    ],
+    "context": "AMS treatment protocol, section 5.2 \\cite{ref21} \\\\\n$V_c$ & 3.33 & L & Central volume of distribution & Clinical - Population PK modeling & \\cite{ref21} \\\\\n$V_p$ & 2.18 & L & Peripheral volume of distribution & Clinical - Population"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 113,
+    "keys": [
+      "ref21"
+    ],
+    "numbers": [
+      20
+    ],
+    "context": "nical - Population PK modeling & \\cite{ref21} \\\\\n$V_p$ & 2.18 & L & Peripheral volume of distribution & Clinical - Population PK modeling & \\cite{ref21} \\\\\n$Q$ & 0.459 & L/day & Intercompartmental clearance & Project value; provenan"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 115,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": " unverified & Source of listed value not verified \\\\\n$\\mathrm{MW}$ & 197,000 & Da & Molecular weight & Drug Property & Glofitamab FDA label \\cite{ref22} \\\\\n$t_{1/2,\\mathrm{eff}}$ & \\textasciitilde{}6.5 & days & Effective half-life a"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 116,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "amab FDA label \\cite{ref22} \\\\\n$t_{1/2,\\mathrm{eff}}$ & \\textasciitilde{}6.5 & days & Effective half-life at steady state & Drug Property & \\cite{ref22} \\\\\n$CL_{\\mathrm{TMDD},0}$ & 0.396 & L/day & Initial TMDD clearance (CD20-mediat"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 117,
+    "keys": [
+      "ref21"
+    ],
+    "numbers": [
+      20
+    ],
+    "context": "y state & Drug Property & \\cite{ref22} \\\\\n$CL_{\\mathrm{TMDD},0}$ & 0.396 & L/day & Initial TMDD clearance (CD20-mediated) & Model-derived & \\cite{ref21} \\\\\n$\\tau_{\\mathrm{TMDD}}$ & 1.56 & days & TMDD clearance decay time constant & "
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 118,
+    "keys": [
+      "ref21"
+    ],
+    "numbers": [
+      20
+    ],
+    "context": "ref21} \\\\\n$\\tau_{\\mathrm{TMDD}}$ & 1.56 & days & TMDD clearance decay time constant & Project parameterization & Compare decay half-life in \\cite{ref21}; see note below \\\\\n\\end{longtable}\n\\par\\smallskip\\noindent\\textit{Source clarif"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 143,
+    "keys": [
+      "ref23"
+    ],
+    "numbers": [
+      22
+    ],
+    "context": "\\endlastfoot\nCD20/cell & 250,000 & molecules/\\allowbreak cell & CD20 on B cells (NHL) & Assumed - Literature standard & Glennie et al. 2007 \\cite{ref23} \\\\\nCD3/cell & 124,000 & molecules/\\allowbreak cell & CD3 on T cells & In vitro "
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 144,
+    "keys": [
+      "ref24"
+    ],
+    "numbers": [
+      23
+    ],
+    "context": "Glennie et al. 2007 \\cite{ref23} \\\\\nCD3/cell & 124,000 & molecules/\\allowbreak cell & CD3 on T cells & In vitro - Human & Haber et al. 2021 \\cite{ref24} \\\\\n$k_{\\mathrm{syn},\\mathrm{CD20}}$ & 5.0 & nM/day & CD20 synthesis rate & Comp"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 172,
+    "keys": [
+      "ref20"
+    ],
+    "numbers": [
+      19
+    ],
+    "context": "\\endlastfoot\n$k_{\\mathrm{int},\\mathrm{CD20}}$ & 0.15 & 1/day & Drug–CD20 dimer internalization & Project model assumption; TMDD framework & \\cite{ref20} (BsAb TMDD framework) \\\\\n$k_{\\mathrm{int},\\mathrm{CD3}}$ & 0.1 & 1/day & Drug–C"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 173,
+    "keys": [
+      "ref20"
+    ],
+    "numbers": [
+      19
+    ],
+    "context": "D framework) \\\\\n$k_{\\mathrm{int},\\mathrm{CD3}}$ & 0.1 & 1/day & Drug–CD3 dimer internalization & Project model assumption; TMDD framework & \\cite{ref20} \\\\\n$k_{\\mathrm{int},\\mathrm{RCAB}}$ & 0.3 & 1/day & Ternary complex internaliza"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 174,
+    "keys": [
+      "ref20"
+    ],
+    "numbers": [
+      19
+    ],
+    "context": "ite{ref20} \\\\\n$k_{\\mathrm{int},\\mathrm{RCAB}}$ & 0.3 & 1/day & Ternary complex internalization & Project model assumption; TMDD framework & \\cite{ref20} \\\\\n\\end{longtable}\n\\endgroup\n\\end{landscape}\n\\clearpage\n\\begin{landscape}\n\\begi"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 203,
+    "keys": [
+      "ref25"
+    ],
+    "numbers": [
+      24
+    ],
+    "context": "& IL-6 degradation ($t_{1/2}$ \\textasciitilde{} 2.8h) & Project model assumption & Project rate assumption; IL-6 background: Nishimoto 2006 \\cite{ref25} \\\\\n$E_{\\mathrm{max},\\mathrm{IL6}}$ & 500 & fold & Max IL-6 increase at full act"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 208,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "nge \\\\\n$\\beta_0$ & -0.5 & — & Logistic intercept & Computational - Model-calibrated to clinical incidence & Tuned to FDA label, section 5.1 \\cite{ref22} (\\textasciitilde{}56\\% CRS at dose 1) \\\\\n$\\beta_1$ & 1.8 & — & log($R_{\\mathrm{"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 210,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "-1.5 & — & Dose number coefficient (attenuation) & Computational - Model-calibrated to clinical incidence & Tuned to FDA label, section 5.1 \\cite{ref22} (56\\% → 2.8\\%) \\\\\n\\end{longtable}\n\\endgroup\n\\end{landscape}\n\\clearpage\n\\begin{l"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 239,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "& Tuned \\\\\nGrade 1 threshold & 0.3 & score units & Mild fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \\cite{ref22} (85\\% of cases) \\\\\nGrade 2 threshold & 2.0 & score units & Moderate fatigue cut"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 240,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "es) \\\\\nGrade 2 threshold & 2.0 & score units & Moderate fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \\cite{ref22} (14\\% of cases) \\\\\nGrade 3 threshold & 5.0 & score units & Severe fatigue cutof"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 241,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "ases) \\\\\nGrade 3 threshold & 5.0 & score units & Severe fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \\cite{ref22} (1.4\\% of cases) \\\\\n\\end{longtable}\n\\par\\smallskip\\noindent\\textit{Source clari"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 243,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "-specific distribution verified in the FDA label. The label reports fatigue in 20\\% of patients and grade 3--4 fatigue in 1.4\\% of patients \\cite{ref22}.\n\\endgroup\n\\end{landscape}\n\\clearpage\n\\begingroup\\small\\setlength{\\tabcolsep}{4"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 265,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "next page}\\\\\n\\endfoot\n\\bottomrule\n\\endlastfoot\n$C_{\\mathrm{max}}$ (2.5 mg) & 0.674 µg/mL & \\textasciitilde{}0.75 µg/mL & Clinical - Human & \\cite{ref22} \\\\\n$C_{\\mathrm{max}}$ (10 mg) & 2.34 µg/mL & \\textasciitilde{}3.0 µg/mL & Clini"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 266,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "{}0.75 µg/mL & Clinical - Human & \\cite{ref22} \\\\\n$C_{\\mathrm{max}}$ (10 mg) & 2.34 µg/mL & \\textasciitilde{}3.0 µg/mL & Clinical - Human & \\cite{ref22} \\\\\nCRS onset & \\textasciitilde{}14 hours & \\textasciitilde{}13.5 hours & Clinic"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 267,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "de{}3.0 µg/mL & Clinical - Human & \\cite{ref22} \\\\\nCRS onset & \\textasciitilde{}14 hours & \\textasciitilde{}13.5 hours & Clinical - Human & \\cite{ref22} \\\\\nCRS at dose 1 & 56\\% & \\textasciitilde{}38\\% & Clinical - Human & \\cite{ref2"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 268,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": " hours & \\textasciitilde{}13.5 hours & Clinical - Human & \\cite{ref22} \\\\\nCRS at dose 1 & 56\\% & \\textasciitilde{}38\\% & Clinical - Human & \\cite{ref22} \\\\\nCRS attenuation & 56\\% → 2.8\\% & 38\\% → 3\\% & Clinical - Human & \\cite{ref22"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 269,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": "dose 1 & 56\\% & \\textasciitilde{}38\\% & Clinical - Human & \\cite{ref22} \\\\\nCRS attenuation & 56\\% → 2.8\\% & 38\\% → 3\\% & Clinical - Human & \\cite{ref22} \\\\\nFatigue grade distribution & 85/14/1.4\\% (G1/G2/G3) & >95\\% Grade 1 & Clinic"
+  },
+  {
+    "file": "appendix_tables.tex",
+    "line": 270,
+    "keys": [
+      "ref22"
+    ],
+    "numbers": [
+      21
+    ],
+    "context": " & 38\\% → 3\\% & Clinical - Human & \\cite{ref22} \\\\\nFatigue grade distribution & 85/14/1.4\\% (G1/G2/G3) & >95\\% Grade 1 & Clinical - Human & \\cite{ref22} \\\\\n\\end{longtable}\n\\endgroup\n\\clearpage\n"
+  }
+]
