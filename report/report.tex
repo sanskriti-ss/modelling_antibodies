@@ -165,6 +165,9 @@ Cross-linking rate constants (kon*, koff*) carry units of (\#/cell)\textsuperscr
 
 \subsection{Extension to Glofitamab (2:1 Bispecific Architecture)}
 
+Current models in the literature suggest that higher receptor occupancy does not necessarily increase the amount of ternary complex formed. Ray et al. \cite{ref4}, using a mechanistic model informed by experimental binding data, predicted that excess BS1 can favor binary complexes over receptor cross-linking. Schropp et al. \cite{ref20} predicted a bell-shaped relationship between bispecific antibody concentration and ternary-complex concentration, which was consistent with published in vitro evidence they discussed in their paper. These earlier studies motivate distinguishing total binding from target bridging in our glofitamab model, without assuming that the same concentration dependence applies to its 2:1 architecture.
+\par\medskip
+
 The ODE framework was extended to Glofitamab, a 2:1 bispecific antibody with two obinutuzumab-derived CD20 arms and one CD3ε arm. This asymmetric architecture enables bivalent anchoring to tumor B-cells prior to T-cell recruitment — a mechanism absent from the 1:1 model and central to both Glofitamab’s efficacy and its improved CRS profile. The model was expanded from three to five binding states: (1) Monovalent B-Cell (CD20-Ab); (2) Bivalent B-Cell Anchor (CD20-Ab-CD20); (3) Monovalent T-Cell (CD3-Ab); (4) Monovalent Synapse (CD20-Ab-CD3); and (5) Fully Locked Synapse (CD20-Ab-CD20-CD3). The Ray et al. unit conversion factor α = 8.3 × 10\textsuperscript{−}\textsuperscript{7} nM/(\#/cell) was applied throughout. Parameters are given in \emph{Table~\ref{tab:glofitamab-binding}}.
 \par\medskip
 
@@ -376,11 +379,6 @@ Upon washout at 2 hours, the binary IL-8R complex decayed while the ternary comp
 \par\medskip
 
 
-
-\subsection{Dose-dependent Binding Behavior}
-
-Current models in the literature suggest that higher receptor occupancy does not necessarily increase the amount of ternary complex formed. Ray et al. \cite{ref4}, using a mechanistic model informed by experimental binding data, predicted that excess BS1 can favor binary complexes over receptor cross-linking. Schropp et al. \cite{ref20} predicted a bell-shaped relationship between bispecific antibody concentration and ternary-complex concentration, which was consistent with published in vitro evidence they discussed in their paper. These earlier studies motivate distinguishing total binding from target bridging in our glofitamab model, without assuming that the same concentration dependence applies to its 2:1 architecture.
-\par\medskip
 
 \subsection{Glofitamab Binding Dynamics (2:1 Architecture)}
 
