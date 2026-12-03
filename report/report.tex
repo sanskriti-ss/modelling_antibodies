@@ -69,7 +69,12 @@ Mechanistically, CRS is initiated as therapeutic agents promote the formation of
 \subsection{Modeling Frameworks for Antibody Therapy Dynamics}
 
 
-To address these challenges and better predict toxicity and therapeutic efficacy, a range of modeling frameworks have been developed to describe antibody therapy dynamics. There are three primary classes of models, each spanning different levels of mechanistic detail and computational complexity. The first classification consists of full kinetic mass-action ODE models, which explicitly represent cell-surface binding interactions. These models explicitly represent receptor-ligand association and dissociation, internalization, recycling, and turnover using coupled ODEs. For bispecific antibodies, this typically includes formation of binary complexes and ternary complexes. Because all kinetic steps are modeled directly, mass-action systems can capture transient behaviors such as time dependent target engagement, competition, and saturation.
+To address these challenges and better predict toxicity and therapeutic efficacy, we develop a range of modeling frameworks to describe antibody therapy dynamics. 
+There are three primary classes of models, each spanning different levels of mechanistic detail and computational complexity. 
+The first classification consists of full kinetic mass-action ODE models, which explicitly represent cell-surface binding interactions. 
+These models explicitly represent receptor-ligand association and dissociation, internalization, recycling, and turnover using coupled ODEs. 
+For bispecific antibodies, this typically includes formation of binary complexes and ternary complexes. 
+Because all kinetic steps are modeled directly, mass-action systems can capture transient behaviors such as time dependent target engagement, competition, and saturation.
 \par\medskip
 
 
@@ -88,7 +93,8 @@ Mass-action ODE models provide a detailed mechanistic framework for describing a
 \subsection{Multivalent Binding and Avidity Effects}
 
 
-A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. Rhoden et al. \cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell based receptor occupancy experiments to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity (sometimes by orders of magnitude).
+A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. 
+Rhoden et al. \cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell based receptor occupancy experiments to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity (sometimes by orders of magnitude).
 \par\medskip
 
 
@@ -112,10 +118,14 @@ Although IL-6 is commonly used as the primary biomarker for CRS, it does not alw
 \subsection{Summary and Research Gap}
 
 
-Together, these studies demonstrate that bispecific antibody behavior is governed not only by binding affinity, but also by multivalent interactions, structural geometry, and the separation of biological timescales. Mechanistic mass-action models provide detailed descriptions of binding dynamics at the receptor level, while QE-based approaches improve tractability by approximating fast binding processes. In parallel, PK/PD models work to capture system-level drug distribution and link exposure to downstream effects.
+Together, these studies demonstrate that bispecific antibody behavior is governed not only by binding affinity, but also by multivalent interactions, structural geometry, and the separation of biological timescales. 
+Mechanistic mass-action models provide detailed descriptions of binding dynamics at the receptor level, while QE-based approaches improve tractability by approximating fast binding processes. 
+In parallel, PK/PD models work to capture system-level drug distribution and link exposure to downstream effects.
 \par\medskip
 
-However, these models fail to capture the full cascade from molecular binding events to clinically relevant outcomes. In particular, existing models rarely include integrating multivalent binding, immune activation, and cytokine-mediated toxicity within a unified framework. As a result, the link between early binding dynamics and downstream clinical effects such as CRS remain insufficiently characterized.
+However, these models are not able to capture the full cascade, from molecular binding events, to clinically relevant outcomes. 
+In particular, existing models rarely include integrating multivalent binding, immune activation, and cytokine-mediated toxicity within a unified framework. 
+As a result, the link between early binding dynamics and downstream clinical effects such as CRS remain insufficiently characterized.
 \par\medskip
 
 This gap motivates the development of an integrated framework capable of connecting receptor-level interactions, pharmacokinetics, and immune-driven toxicity, enabling a more complete understanding of bispecific antibody therapies.
@@ -131,12 +141,15 @@ Our methodology is designed to be Python-heavy, reproducible, and directly usefu
 We then replicated the models in our literature review with a Python implementation. To formalize this process, we replicated representative mechanistic models from the literature and validated our implementations by reproducing published results. With these results in mind, we conducted further research and developed a best candidate model for Glofitamab that can mechanistically explain real world effects. Simulink was used to model and test the results of clinical side effects for this drug.
 \par\medskip
 
-Using the model, effects such as infusion reactions and cytokine disturbances can then be tested and simulated in vitro. Our research seeks to analyze and minimize the most common effects such as CRS and fatigue.
+Using the model, effects such as infusion reactions and cytokine disturbances can then be tested and simulated in vitro. 
+Our research seeks to analyze and minimize the most common effects such as CRS and fatigue.
 \par\medskip
 
 \subsection{Mass-Action Binding Model Replication}
 
-To validate the mass-action modeling framework, we replicated the BS1 bispecific antibody model from \cite{ref4}. All simulations were implemented in MATLAB Simulink using continuous-time ODE integration, with a Step block imposing antibody washout at t = 2 hours. The BS1 model describes a 1:1 bispecific antibody targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one receptor forms a binary complex, which then cross-links to the second to form a stable ternary complex. Three species are tracked: BS1-IL-6R, BS1-IL-8R, and IL-6R-BS1-IL-8R. They are modelled by:
+To validate the mass-action modeling framework, we replicated the BS1 bispecific antibody model from \cite{ref4}. 
+All simulations were implemented in MATLAB Simulink using continuous-time ODE integration, with a Step block imposing antibody washout at t = 2 hours. 
+The BS1 model describes a 1:1 bispecific antibody targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one receptor forms a binary complex, which then cross-links to the second to form a stable ternary complex. Three species are tracked: BS1-IL-6R, BS1-IL-8R, and IL-6R-BS1-IL-8R. They are modelled by:
 \par\medskip
 
 
@@ -261,7 +274,8 @@ From a modeling standpoint, CRS reflects the fact that different biological proc
 In Equation~\ref{eq:il6-response}, IL-6 represents the concentration of IL-6 in the bloodstream. The parameter k\textsubscript{prod} is the maximum rate at which activated immune cells produce IL-6, while $R_{TC}$ represents the concentration of the ternary complex responsible for activating T cells. The term EC\textsubscript{50} is the amount of ternary complex required to reach half of the maximum cytokine production rate, which introduces a nonlinear response. Finally, k\textsubscript{clear} represents the rate at which IL-6 is removed from circulation. Together, Equation~\ref{eq:il6-response} reflects how cytokine production increases with immune activation but eventually saturates, while clearance continuously reduces cytokine levels.
 \par\medskip
 
-To connect cytokine dynamics with drug behavior in the body, this model is coupled with pharmacokinetic equations \cite{ref20,ref21}. The drug concentration in the central compartment (blood plasma), denoted $D_c$, can be modeled as:
+To connect cytokine dynamics with drug behavior in the body, this model is coupled with pharmacokinetic equations \cite{ref20,ref21}. 
+The drug concentration in the central compartment (blood plasma), denoted $D_c$, can be modeled as:
 \par\medskip
 
 \begin{equation}
@@ -271,7 +285,9 @@ To connect cytokine dynamics with drug behavior in the body, this model is coupl
 \label{eq:central-pk}
 \end{equation}
 
-In Equation~\ref{eq:central-pk}, CL represents the clearance rate of the drug from the body, and Vc is the volume of the central compartment. The ratio CL/V\textsubscript{c  }determines how quickly the drug concentration decreases due to elimination. The terms k\textsubscript{21  }and k\textsubscript{12  }represent the rates of drug movement between the central compartment and the tissue compartment, with D\textsubscript{p} denoting the drug concentration in the tissue compartment. The term u(t) accounts for drug input from infusion or injection.
+In Equation~\ref{eq:central-pk}, CL represents the clearance rate of the drug from the body, and Vc is the volume of the central compartment. 
+The ratio CL/V\textsubscript{c  }determines how quickly the drug concentration decreases due to elimination. The terms k\textsubscript{21  }and k\textsubscript{12  }represent the rates of drug movement between the central compartment and the tissue compartment, with D\textsubscript{p} denoting the drug concentration in the tissue compartment. 
+The term u(t) accounts for drug input from infusion or injection.
 \par\medskip
 
 The tissue compartment is described by:
@@ -310,7 +326,9 @@ R_{TC}=\frac{D_c R T_a}{K_D}.
 Equation~\ref{eq:ternary-qe} models the ternary complex itself.
 \par\medskip
 
-In Equation~\ref{eq:ternary-qe}, $D_c$ is the drug concentration, $R$ is the concentration of T-cell receptors, and $T_a$ represents tumor antigen concentration. The parameter $K_D$ is the binding affinity constant, which determines how strongly the drug binds to its targets. This relationship reflects how ternary complex formation increases with drug, receptor, and tumor concentration, but is limited by binding affinity.
+In Equation~\ref{eq:ternary-qe}, $D_c$ is the drug concentration, $R$ is the concentration of T-cell receptors, and $T_a$ represents tumor antigen concentration. 
+The parameter $K_D$ is the binding affinity constant, which determines how strongly the drug binds to its targets. 
+This relationship reflects how ternary complex formation increases with drug, receptor, and tumor concentration, but is limited by binding affinity.
 \par\medskip
 
 Together, Equation~\ref{eq:il6-response} through Equation~\ref{eq:ternary-qe} form a mechanistic PK/PD framework that connects drug dosing, immune activation, cytokine release, and tumor response. Previous modeling studies of bispecific antibodies support this structure, showing that multivalent binding and ternary complex formation are central drivers of therapeutic effects.
@@ -318,15 +336,14 @@ Together, Equation~\ref{eq:il6-response} through Equation~\ref{eq:ternary-qe} fo
 
 \subsection{Modeling CRS and Hypothalamic Temperature Response}
 
-The modeling of hypothalamic temperature regulation during Glofitamab treatment follows a sequential cascade that bridges molecular immune activation with physical thermodynamic response. To accurately capture this process, we utilize a mechanistic PK/PD framework adapted from \cite{ref1}, which tracks the drug’s journey from blood infusion to the generation of a cytokine signal (\emph{Figure~\ref{fig:original-20})}. As Glofitamab bridges T-cells and target B-cells, it triggers the transition of naive T-cells into an activated state through a series of transit compartments. This activation eventually drives a massive burst of pyrogenic cytokines, specifically IL-6, which serves as the primary biological messenger to the central nervous system. In our model, Equation~\ref{eq:thermo-naive} and Equation~\ref{eq:thermo-il6} represent this drug-to-cytokine phase, ensuring we account for the critical transit delay observed in clinical fever onset.
+The modeling of hypothalamic temperature regulation during Glofitamab treatment follows a sequential cascade that bridges molecular immune activation with physical thermodynamic response. 
+To accurately capture this process, we utilize a mechanistic PK/PD framework adapted from \cite{ref1}, which tracks the drug’s journey from blood infusion to the generation of a cytokine signal. 
+As Glofitamab bridges T-cells and target B-cells, it triggers the transition of naive T-cells into an activated state through a series of transit compartments. 
+This activation eventually drives a massive burst of pyrogenic cytokines, specifically IL-6, which serves as the primary biological messenger to the central nervous system. 
+In our model, Equation~\ref{eq:thermo-naive} and Equation~\ref{eq:thermo-il6} represent this drug-to-cytokine phase, ensuring we account for the critical transit delay observed in clinical fever onset.
 \par\medskip
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_20.pdf}
-\caption{Graphical representation of the mechanistic PK/PD model. The model describes the T-cell engager plasma concentration and its impact on the transition from naive T-cells to activated T-cells, leading to cytokine release and tumor cell killing. Adapted from: Lefèvre et al. (2025), Figure 1, reference \cite{ref1}.}
-\label{fig:original-20}
-\end{figure}
+
 
 Since the original model in \cite{ref1} concludes at the cytokine level, we expanded the architecture to include a final temperature control compartment with the corresponding ODEs (\emph{Figure~\ref{fig:original-21}}).
 \par\medskip
@@ -371,22 +388,6 @@ Equation~\ref{eq:thermo-setpoint} defines the hypothalamic set-point ($T_{\mathr
 \par\medskip
 
 \section{Results}
-
-\subsection{Replication of Avidity Model}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/avidity_equilibrium.pdf}
-\caption{Local steady-state reimplementation of the avidity model in Rhoden et al. \cite{ref5}. Panels from left to right show EGFR:MET ratios of 1:1, 10:1, and 100:1. Bound antibody is normalized by its value at the highest sampled antibody concentration; free EGFR and MET are normalized by their own starting pools. Published baseline kinetic and geometric parameters are used. A closed antibody pool and an assumed cell density of $6.02214\times10^5$ cells/mL are used; this is not an exact reproduction of the published figure.}
-\label{fig:original-23}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/avidity_ode.pdf}
-\caption{Independent ODE verification of Figure~\ref{fig:original-23}. The six-state mass-action model is integrated from unbound initial conditions to stationary state for each antibody concentration, using the same parameters, normalization, and panel ordering. The curves are checked against the independent algebraic solution at every dose. Numerical relaxation time is not an experimental incubation time.}
-\label{fig:original-24}
-\end{figure}
 
 \subsection{Replication of BS1 Binding Model}
 
@@ -599,15 +600,10 @@ The final class consists of mechanistic PK/PD models for bispecifics. At the who
 
 \subsection{Mass-Action ODE Models for Bispecific Binding}
 \label{app:mass-action}
-A central contribution of the paper is a kinetic mass-action ODE model of cell-surface receptor–antibody binding, constructed to explicitly track the full set of interacting species over time.
+Ray et al. \cite{ref4} developed a kinetic mass-action ODE model of cell-surface receptor–antibody binding, which tracks each of the main interacting species over time. Unlike a monospecific antibody, a bispecific antibody can engage two different receptor targets. This allows it to form binary complexes and a receptor-antibody-receptor ternary complex.
 \par\medskip
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_01.pdf}
-\caption{Schematic representations of mono- and bispecific antibody binding interactions and reaction kinetics. (A) Structural representation of monoclonal antibodies targeting IL-6R or IL-8R and a bispecific antibody. (B) Reversible binding interactions between antibodies and receptors governed by rate constants. (C) Simplified binding pathways demonstrating interconversion between free receptors, binary complexes, and ternary complexes. Adapted from: Ray et al. (2024), reference \cite{ref4}.}
-\label{fig:original-01}
-\end{figure}
+
 
 The binding model is given by Equation~\ref{eq:binary-binding} and Equation~\ref{eq:ternary-binding}:
 \begin{equation}
@@ -722,21 +718,11 @@ The different ways biologics are able to bind constitute their pharmacokinetics 
 Madsen et al. \cite{ref7} review the key structural and engineering principles that govern the design of bispecific antibodies, emphasizing that their therapeutic advantages arise directly from their dual-binding capability. Bispecific antibodies enable “simultaneous targeting of antigens and synergetic binding effects beyond what can be obtained even with combinations of conventional monospecific antibodies \cite{ref7}”. However, this benefit comes with increased structural complexity compared to monospecific IgGs. The authors note that bispecific antibody development is frequently challenged by “decreased biophysical stability from fusion of exogenous antigen-binding domains” and “antibody chain mispairing [leads] to formation of antibody-related impurities that are very difficult to remove \cite{ref7}”. As a result, bispecific antibody construction requires careful molecular engineering to ensure correct chain pairing, structural integrity, and favorable drug-like properties. This highlights that therapeutic performance is inseparable from structural design and manufacturability.
 \par\medskip
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_05.pdf}
-\caption{``Obligate mechanisms of action for bsAbs. (A) \textit{In-trans} cell bridging established a physical link between different cells through the bsAb. This mechanism is especially relevant for T cell redirecting bsAbs where the physical connection helps target the cytotoxicity of the activated T cells. (B) \textit{In-cis} bridging of receptors causes agonistic crosslinking and associated activation of receptor signaling. (C) \textit{In-cis} antagonism blocks receptor association thus preventing signaling through the receptor complex. (D) Piggybacking bsAbs use one specificity for targeting a receptor that facilitates translocation across a barrier to an otherwise inaccessible compartment where the second specificity exerts its functionality. The lightning bolt indicates an activity mediated by binding of the antibody. (E) BsAbs can exert localization effects. An example is agonistic bsAbs that also contain a tumor-targeted specificity, which limits on-target, off-tumor effects by restricting the agonistic mechanism to sites where the tumor marker is present. (F) BsAbs acting as a co-factor mimetic by accurately positioning of enzyme and substrate.'' Adapted from: Madsen et al. (2024), Figure 1, reference \cite{ref7}.}
-\label{fig:original-05}
-\end{figure}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_06.pdf}
-\caption{``Schematic overview of the most common bsAb formats categorized according to molecular configuration. (A) Fragment-based bsAbs are formed by combining small antigen-binding fragments without a Fc domain. The building blocks are typically scFv fragments or sdAbs. (B) Symmetric Fc-containing bsAbs are expressed from one to two polypeptide chains often by fusing additional antigen-binding fragments onto an IgG scaffold. (C) Asymmetric Fc-containing bsAbs assembled from two to four polypeptide chains. Asymmetric bsAbs require measures to avoid chain mispairing. The small ``knob'' and ``hole'' in the schematics are used to generically illustrate places where a chain steering technology is needed to ensure HC:HC heterodimerization and/or proper HC:LC pairing.'' Adapted from: Madsen et al. (2024), Figure 2, reference \cite{ref7}.}
-\label{fig:original-06}
-\end{figure}
 
-A central part of the paper is the emphasis on mechanism of action and spatial configuration. The authors explain that for many bispecific antibodies, efficacy depends on a precise “spatiotemporal connection between the two binding events” meaning that “the two binding specificities must be engaged in a specific physical arrangement…and/or with a specific timing \cite{ref7}”. \emph{Figure~\ref{fig:original-05}} illustrates key obligate mechanisms, including in-trans cell bridging and in-cis receptor agonism or antagonism, demonstrating how geometry and target positioning directly influence biological outcomes. Additionally, \emph{Figure~\ref{fig:original-06}}\textbf{ }categorizes major molecular formats like symmetric Fc-containing and asymmetric Fc-containing constructors which affect stability, valency, and chain-pairing risk.
+
+
+A central part of the paper is the emphasis on mechanism of action and spatial configuration. The authors explain that for many bispecific antibodies, efficacy depends on a precise “spatiotemporal connection between the two binding events” meaning that “the two binding specificities must be engaged in a specific physical arrangement…and/or with a specific timing \cite{ref7}”. Madsen et al. \cite{ref7} discuss different mechanisms through which bispecific antibodies can interact, including bridging multiple cells and activating or blocking receptors on the same cell. Overall, receptor and antibody geometries affect the structure of the ODEs we need to use to accurately model these systems. Madsen et al. \cite{ref7} categorize major molecular formats like symmetric Fc-containing and asymmetric Fc-containing constructors which affect stability, valency, and chain-pairing risk.
 \par\medskip
 
 \subsection{Cytokine Dynamics and CRS Mechanisms}
