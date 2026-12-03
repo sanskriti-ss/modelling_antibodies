@@ -17,7 +17,7 @@
 \setlength{\emergencystretch}{3em}
 \title{Modelling Antibody Therapy Dynamics with Applications to Glofitamab: A Summary of Experiments :)}
 \author{}
-\date{June 8, 2026}
+\date{\today}
 \begin{document}
 \maketitle
 \section*{Abstract}
@@ -391,10 +391,10 @@ Current models in the literature suggest that higher receptor occupancy does not
 
 \subsection{Glofitamab Binding Dynamics (2:1 Architecture)}
 
-In Figure~\ref{fig:glofitamab-concentration}, during the binding phase (0–2 hours), the high-affinity CD20 arms drove rapid B-cell coating: the monovalent B-cell complex (yellow) peaked near 8.7 × 10\textsuperscript{4}, and the bivalent anchor (blue) stabilized near 4.8 × 10\textsuperscript{4} with notably flat kinetics once formed. The monovalent T-cell complex (orange) also accumulated given the 100 nM dose exceeding the CD3 K\_d, but these represent transient solution-phase contacts rather than productive synaptic events. Accordingly, the fully locked synapse (purple) remained low throughout the infusion, rising only gradually — reflecting the geometric constraint of physically bridging two cell types and constituting the key safety mechanism limiting acute T-cell hyperactivation.
+We used a simulated washout to ask whether CD20-bound glofitamab could continue forming bridges to CD3 after free antibody was removed. Free glofitamab was held at 100~nM for 2~hours and then set to zero. At the end of the binding phase, the model predicted approximately 87,000 singly CD20-bound antibodies and 48,600 bivalent CD20 anchors per cell. At the same time, approximately 11,600 complexes per cell bridged CD20 and CD3, counting both singly and doubly CD20-bound synapses (Figure~\ref{fig:glofitamab-concentration}). This shows that most CD20-bound antibody had still not engaged with CD3 at the washout time.
 \par\medskip
 
-Upon washout at 2 hours, the monovalent T-cell complex (orange) decayed sharply while the bivalent CD20 anchor (blue) remained almost entirely stable — a direct consequence of cooperative bivalent binding preventing full dissociation. Strikingly, both synapse species (green and purple) continued to increase post-washout: antibodies anchored to B-cells via both CD20 arms efficiently captured CD3 receptors freed by the decay of monovalent complexes, forming additional synapses without any free drug present. This post-washout synapse growth mirrors the avidity effect observed in the BS1 model and provides a mechanistic basis for Glofitamab’s sustained anti-tumor activity beyond its pharmacokinetic window.
+The fluxes in Figure~\ref{fig:glofitamab-flux} show how this balance changed. At washout, direct CD3 binding switched from net association to net dissociation. Over the next 2~hours, the CD3-only complex fell by 89\%, while the bivalent CD20-anchor population declined by only 2\%. Both synapse populations dipped briefly, then rose as CD3 recruitment by CD20-bound antibody became net positive. By 4~hours, the total number of bridges had increased from approximately 11,600 to 21,100 per cell. Under the assumed binding rates, antibody retained on B cells could therefore support further bridge formation after free drug was removed.
 \par\medskip
 
 \begin{figure}[H]
