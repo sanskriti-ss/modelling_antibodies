@@ -56,8 +56,8 @@ After the ternary complex forms, cytokine release happens quickly. IL-6 levels t
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_00.pdf}
-\caption{Simplified schematic of mechanistic PK/PD model linking drug pharmacokinetics, ternary complex formation, cytokine release, and tumor dynamics based on the simplified IL-6 model and separated ODE system}
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/proposed_framework.pdf}
+\caption{Our proposed framework for our mechanistic PK/PD model linking drug pharmacokinetics, ternary complex formation, cytokine release, normal and malignant B-cell dynamics, and tumor dynamics based on the simplified IL-6 model and separated ODE system.}
 \label{fig:original-00}
 \end{figure}
 
@@ -82,30 +82,11 @@ Because all kinetic steps are modeled directly, mass-action systems can capture 
 More detail on the accompanying literature review can be found in Appendix~\ref{app:modeling-frameworks}--\ref{app:weight-loss}.
 \par\medskip
 
-\subsection{Mass-Action ODE Models for Bispecific Binding}
+\subsection{Mechanistic Models of Bispecific and Multivalent Binding}
+\label{sec:mechanistic-binding}
 
-
-Mass-action ODE models provide a detailed mechanistic framework for describing antibody-receptor interactions at the cellular level. Ray et al. \cite{ref4} developed a mechanistic computational framework to compare monospecific antibodies with bispecific antibodies that can bind two distinct receptor targets simultaneously, focusing on a representative bispecific design (BS1) targeting IL-6 and IL-8 receptor systems. Using this setup, they argue that bispecific binding can produce more efficient functional engagement than monospecific approaches because a single molecule can coordinate interactions across two receptor types rather than acting independently on one target at a time.
+These include mass-action kinetics, avidity, and quasi-equilibrium approximations. Mass-action ODE models provide a detailed mechanistic framework for describing antibody-receptor interactions at the cellular level. Ray et al. \cite{ref4} developed a mechanistic computational framework to compare monospecific antibodies with bispecific antibodies that can bind two distinct receptor targets simultaneously, focusing on a representative bispecific design (BS1) targeting IL-6 and IL-8 receptor systems. Using this setup, they argue that bispecific binding can produce more efficient functional engagement than monospecific approaches because a single molecule can coordinate interactions across two receptor types rather than acting independently on one target at a time. A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. Rhoden et al. \cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell based receptor occupancy experiments to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity (sometimes by orders of magnitude). Ng and Bauer \cite{ref6} utilize a QE binding model which is implemented using DAEs instead of kinetic ODEs. The authors assume fast binding in kinetics equilibrates instantly in relation to the PK processes. The processes are then separated into two timescales, slow (in cases such as drug distribution, elimination, and receptor turnover) and fast (such as drug-receptor binding).
 \par\medskip
-
-
-
-\subsection{Multivalent Binding and Avidity Effects}
-
-
-A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. 
-Rhoden et al. \cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell based receptor occupancy experiments to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity (sometimes by orders of magnitude).
-\par\medskip
-
-
-
-\subsection{Quasi-Equilibrium Multivalent Binding Models}
-
-
-Ng and Bauer \cite{ref6} utilize a QE binding model which is implemented using DAEs instead of kinetic ODEs. The authors assume fast binding in kinetics equilibrates instantly in relation to the PK processes. The processes are then separated into two timescales, slow (in cases such as drug distribution, elimination, and receptor turnover) and fast (such as drug-receptor binding).
-\par\medskip
-
-
 
 \subsection{Cytokine Dynamics and CRS Mechanisms}
 
@@ -575,7 +556,11 @@ The second class comprises QE multivalent binding models formulated as DAE syste
 The final class consists of mechanistic PK/PD models for bispecifics. At the whole body scale, and within the context of this project, compartmental PK/PD frameworks describe antibody absorption, distribution between plasma and tissues, lymphatic transport, and elimination, while linking these processes to pharmacodynamic effects such as tumor killing and cytokine release. These models are well suited for dose and regimen exploration and translation across species and patient populations. However, they require careful assumptions about tissue structure, permeability, and target expression heterogeneity. Together, these three approaches underscore the need for integrated frameworks capable of capturing multivalent binding, immune activation, and clinically relevant outcomes, particularly those associated with CRS.
 \par\medskip
 
-\subsection{Mass-Action ODE Models for Bispecific Binding}
+\subsection{Mechanistic Models of Bispecific and Multivalent Binding}
+\label{app:mechanistic-binding}
+\begingroup
+\renewcommand{\thesubsubsection}{\thesubsection\alph{subsubsection}}
+\subsubsection{Mass-Action ODE Models for Bispecific Binding}
 \label{app:mass-action}
 Ray et al. \cite{ref4} developed a kinetic mass-action ODE model of cell-surface receptor–antibody binding, which tracks each of the main interacting species over time. Unlike a monospecific antibody, a bispecific antibody can engage two different receptor targets. This allows it to form binary complexes and a receptor-antibody-receptor ternary complex.
 \par\medskip
@@ -625,7 +610,7 @@ The binding model is given by Equation~\ref{eq:binary-binding} and Equation~\ref
 \label{fig:original-25}
 \end{figure}
 
-\subsection{Multivalent Binding and Avidity Effects}
+\subsubsection{Multivalent Binding and Avidity Effects}
 \label{app:avidity}
 The avidity model is given by Equation~\ref{eq:avidity-antibody} through Equation~\ref{eq:avidity-double}.
 \begin{equation}
@@ -701,10 +686,12 @@ B_{\mathrm{dbl}}.
 Equation~\ref{eq:avidity-antibody} through Equation~\ref{eq:avidity-double} describe antibody-antigen dynamics; Equation~\ref{eq:reaction-1} through Equation~\ref{eq:reaction-4} show the corresponding reversible binding reactions. \emph{\cite{ref5}}
 \par\medskip
 
-\subsection{Quasi-Equilibrium Multivalent Binding Models}
+\subsubsection{Quasi-Equilibrium Multivalent Binding Models}
 \label{app:qe}
 The different ways biologics are able to bind constitute their pharmacokinetics  and pharmacodynamics. Biologics refer to complex and different groups of molecules that have diverse binding kinetics to receptors such as IgG, bispecific antibodies, and antibodies, each with different capabilities as to how many different receptors they can bind to at a time. Previous models have been created that show how drug receptor binding occurs and models the drug binding kinetics’ effects on PK and PD behaviors. These models were created with ODEs with rates of dissociation between drugs and receptors. The rates of dissociation however are hard to estimate because binding can be quicker than elimination and distribution. Additionally there are previously constructed QE  models, but they have only taken into account drug-receptor interactions that can only bind one-to-one. Other such models have been created such as quasi-steady-state (QSS), yet each need intense mathematical derivations and cannot be generalized and applied in different instances without additional changes to the preexisting models. This study aims to construct a DAE based QE multivalent drug-receptor binding model to apply to different and complex drug receptor interactions of biologics with the goals of it being applicable across bispecific antibodies, IgG molecules, and anti-VEGF IgG monoclonal antibodies, in which each type can bind to different amounts of receptors.
 \par\medskip
+
+\endgroup
 
 \subsection{Structural Design and Mechanism of Action of Bispecific Antibodies}
 \label{app:structural-design}
