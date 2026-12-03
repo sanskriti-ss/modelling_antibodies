@@ -1,0 +1,38 @@
+id,site,reaction,proposed_flux,units,note
+P1,blood,IV -> D_C,u_G(t),nmol/day,"Finite infusion, not instantaneous bolus; protocol uses one day-based clock."
+P2,blood,D_C -> eliminated,CL_lin*D_C,nmol/day,Retain only non-target loss compatible with re-estimated PK; no automatic additive historical CL_T.
+P3,blood <-> normal tissue,D_C <-> D_N,Q_N*(D_C-D_N/K_N),nmol/day,"One signed flux; subtract from C and add to N. Q_N, K_N need fitting."
+P4,blood <-> tumor,D_C <-> D_M,Q_M*(D_C-D_M/K_M),nmol/day,Do not reuse historical Vp as tumor volume; use common amount bookkeeping.
+O1,blood,IV -> O_C,u_O(t),nmol/day,Obinutuzumab has its own exposure; transport and non-target elimination mirror P2--P4 with separate parameters.
+O2,each site,O + CD20 <-> O:CD20,"k_on,O*O*R20 - k_off,O*OR20",nM/day,Competes for free CD20 with glofitamab. Bivalent obinutuzumab occupancy needs its own validated approximation.
+O4,blood,O_C -> eliminated,CL_O*O_C,nmol/day,Separate obinutuzumab clearance; cannot borrow glofitamab clearance.
+O5,blood <-> normal tissue,O_C <-> O_N,"Q_O,N*(O_C-O_N/K_O,N)",nmol/day,Separate obinutuzumab exchange.
+O6,blood <-> tumor,O_C <-> O_M,"Q_O,M*(O_C-O_M/K_O,M)",nmol/day,Separate obinutuzumab exchange.
+O3,each site/population,B_normal / B_malignant -> dead,"h_O,j(occupancy)*B_j",cells/day,Separate depletion hazard by population; not T-cell-dependent. Bound antigen/drug removed consistently.
+R1,each site; j=normal or malignant,D + R20_j <-> X1_j,k1+*D*R20_j - k1-*X1_j,nM/day,Y and free R3 are shared across B-cell populations. Cis vs trans effective rates and multiplicity must be derived; identical-arm factors must obey cycle balance. Concentrations refer to common site reference volume.
+R2,each site; j=normal or malignant,X1_j + R20_j <-> X2_j,k2+*X1_j*R20_j - k2-*X2_j,nM/day,Y and free R3 are shared across B-cell populations. Cis vs trans effective rates and multiplicity must be derived; identical-arm factors must obey cycle balance. Concentrations refer to common site reference volume.
+R3,each site; j=normal or malignant,D + R3 <-> Y,k3+*D*R3 - k3-*Y,nM/day,Y and free R3 are shared across B-cell populations. Cis vs trans effective rates and multiplicity must be derived; identical-arm factors must obey cycle balance. Concentrations refer to common site reference volume.
+R4,each site; j=normal or malignant,X1_j + R3 <-> S_j,k4+*X1_j*R3 - k4-*S_j,nM/day,Y and free R3 are shared across B-cell populations. Cis vs trans effective rates and multiplicity must be derived; identical-arm factors must obey cycle balance. Concentrations refer to common site reference volume.
+R5,each site; j=normal or malignant,Y + R20_j <-> S_j,k5+*Y*R20_j - k5-*S_j,nM/day,Y and free R3 are shared across B-cell populations. Cis vs trans effective rates and multiplicity must be derived; identical-arm factors must obey cycle balance. Concentrations refer to common site reference volume.
+R6,each site; j=normal or malignant,X2_j + R3 <-> L_j,k6+*X2_j*R3 - k6-*L_j,nM/day,Y and free R3 are shared across B-cell populations. Cis vs trans effective rates and multiplicity must be derived; identical-arm factors must obey cycle balance. Concentrations refer to common site reference volume.
+R7,each site; j=normal or malignant,S_j + R20_j <-> L_j,k7+*S_j*R20_j - k7-*L_j,nM/day,Y and free R3 are shared across B-cell populations. Cis vs trans effective rates and multiplicity must be derived; identical-arm factors must obey cycle balance. Concentrations refer to common site reference volume.
+R8,each bound state,complex -> internalized/degraded,"k_int,state*complex",nmol/day,Multiply concentration rate by site volume. Restore only receptors that actually recycle; do not restore consumed cell targets.
+B1,marrow -> blood,"precursors -> B_normal,C",s_B(t),cells/day,"Lumped precursor supply, distinct from CD20 surface synthesis; CD20-negative precursors not targets."
+B2,normal tissue/blood,B_normal -> daughter cells,"r_homeo,j(B)*B_normal,j",cells/day,Homeostatic recovery chosen to reproduce baseline and recovery data; no malignant conversion.
+B3,normal tissue/blood,B_normal -> dead,d_B*B_normal,cells/day,"Physiological turnover, separate from drug-mediated killing."
+B4,blood <-> normal tissue,"B_normal,C <-> B_normal,N",k_CN*B_C - k_NC*B_N,cells/day,Trafficking conserves cell count; organ-specific volume/partition normalization required.
+B5,tumor,B_malignant -> daughter cells,r_M*B_malignant,cells/day,Baseline exponential model for review; logistic law only if supported by data.
+B6,each site/population,B_j -> dead by T cells,"h_G,j(S_j,L_j,E_A,E_P)*B_j",cells/day,Bridge-conditioned hazard; finite effector capacity. Same effector pool cannot independently kill unlimited normal and malignant cells.
+T1,each site,E_R -> E_A,a_i(bridges)*E_R,cells/day,Activation is a signaling transition; bridge not consumed by signaling.
+T2,each site,E_A -> E_P,d_AP*E_A,cells/day,Post-activated/desensitized state; killing competence must be specified and fitted separately from cytokine competence.
+T3,each site,E_P -> E_R,d_PR*E_P,cells/day,Recovery; slow process retained dynamically.
+T4,each site,E_A -> E_R,d_AR*E_A,cells/day,Direct deactivation branch; keep only if identifiable.
+T5,each site,source / proliferation / apoptosis,"s_E; r_E*E_A; d_E,state*E_state",cells/day,Separate birth/death from trafficking and antigen turnover.
+T6,blood <-> tissue/tumor,"E_state,C <-> E_state,N/M","k_out,state*E_C - k_return,state*E_site",cells/day,For each resting/activated/post-activated state; same count leaving one site enters the other.
+C1,each site,source -> IL6 / TNF,"p_cyt,i(E_A,bridges,available targets)",pg/day,Phenomenological local production including lumped myeloid amplification; IL6 and TNF require separate parameters.
+C2,tissue/tumor -> blood,cytokine tissue <-> blood,"Q_cyt,i*(cyt_i-cyt_C/K_cyt,i)",pg/day,"Use explicit transport or a justified rapid-mixing reduction, not both."
+C3,each cytokine pool,IL6 / TNF -> cleared,"k_cyt,i*A_cyt,i",pg/day,Clearance times are not the observed total cytokine-episode duration.
+H1,signal,blood IL6 -> hypothalamic setpoint,"T_set=T_base+alpha*ln(max(IL6/IL6_base,1))",degrees C,"Existing phenomenological relation, not established by Lefevre; requires validation."
+H2,thermal state,setpoint -> body temperature,dT_body/dt=k_track*(T_set-T_body)-k_relax*(T_body-T_base),degrees C/day,Baseline-preserving scalar thermal model; does not explicitly model T_room. Any environmental model needs heat capacity and basal heat production.
+C4,derived output,cytokine / clinical covariates -> CRS risk,calibrated probability mapping,probability,No ASTCT grade determined from temperature alone. Legacy peak-complex logistic model requires recalibration.
+F1,optional retained output,immune/cytokine burden -> fatigue -> recovery,"current phenomenological fatigue law, recalibrated",score/day,Downstream observation layer; not evidence of clinical fatigue mechanism. No feedback to binding assumed.

@@ -1,0 +1,205 @@
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: PK (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+CL & 0.602 & 0.602\newline Canonical: 0.602 & L/day & Human population-PK estimate\newline EAMS: section 5.2 & Historical coherent PK set; descriptive time-varying clearance is not a measured cell-depletion rate. \\
+Vc & 3.33 & 3.33\newline Canonical: 3.33 & L & Human population-PK estimate\newline EAMS: section 5.2 & Historical coherent PK set; descriptive time-varying clearance is not a measured cell-depletion rate. \\
+Vp & 2.18 & 2.18\newline Canonical: 2.18 & L & Human population-PK estimate\newline EAMS: section 5.2 & Historical coherent PK set; descriptive time-varying clearance is not a measured cell-depletion rate. \\
+CL\_\allowbreak{}timevarying\_\allowbreak{}initial & 0.396 & 0.396\newline Canonical: 0.396 & L/day & Human population-PK estimate\newline EAMS: section 5.2 & Historical coherent PK set; descriptive time-varying clearance is not a measured cell-depletion rate. \\
+k\_\allowbreak{}des & 1/1.56 = 0.641026 /day & 0.445 /day\newline Canonical: 0.445 & 1/day & Human population-PK estimate\newline EAMS: section 5.2 & Correct decay-rate interpretation after approval; tau=1/k\_\allowbreak{}des=2.24719 days; t\_\allowbreak{}half=1.55763 days. Do not double-count explicit target-mediated loss. \\
+Q & 0.459 L/day & Not verified in the historical PK source\newline Canonical: unresolved & L/day & Unresolved historical provenance\newline EAMS: section 5.2 & Do not attribute 0.459 to this source. New tissue exchange rates require fitting. \\
+molecular\_\allowbreak{}mass & 197000 & 197000\newline Canonical: 197000 & g/mol & Drug property\newline FDA: description / section 11 & Use nM = (ng/mL)/197; mg to nmol = mg*1e6/197000. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Alternative PK set (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+CL & not implemented & 0.633\newline Canonical: 0.633 & L/day & Human population-PK estimate; updated population\newline EMA25: Table 4 & Keep this coherent set separate from 2023 estimates; it includes combination-era data and covariates. \\
+Vc & not implemented & 3.34\newline Canonical: 3.34 & L & Human population-PK estimate; updated population\newline EMA25: Table 4 & Keep this coherent set separate from 2023 estimates; it includes combination-era data and covariates. \\
+Vp & not implemented & 2.35\newline Canonical: 2.35 & L & Human population-PK estimate; updated population\newline EMA25: Table 4 & Keep this coherent set separate from 2023 estimates; it includes combination-era data and covariates. \\
+Q & not implemented & 0.562\newline Canonical: 0.562 & L/day & Human population-PK estimate; updated population\newline EMA25: Table 4 & Keep this coherent set separate from 2023 estimates; it includes combination-era data and covariates. \\
+k\_\allowbreak{}des & not implemented & 1.50\newline Canonical: 1.50 & 1/day & Human population-PK estimate; updated population\newline EMA25: Table 4 & Keep this coherent set separate from 2023 estimates; it includes combination-era data and covariates. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Alternative QSP PK set (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+Vc & not implemented & 3.126\newline Canonical: 3.126 & L & Model-fitted glofitamab PK\newline L25: Supplementary Table 2 & Alternative published model, not directly interchangeable with regulatory two-compartment estimates. \\
+Vp & not implemented & 12.1\newline Canonical: 12.1 & L & Model-fitted glofitamab PK\newline L25: Supplementary Table 2 & Alternative published model, not directly interchangeable with regulatory two-compartment estimates. \\
+CL & not implemented & 0.240\newline Canonical: 0.240 & L/day & Model-fitted glofitamab PK\newline L25: Supplementary Table 2 & Alternative published model, not directly interchangeable with regulatory two-compartment estimates. \\
+Q & not implemented & 0.432\newline Canonical: 0.432 & L/day & Model-fitted glofitamab PK\newline L25: Supplementary Table 2 & Alternative published model, not directly interchangeable with regulatory two-compartment estimates. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Binding audit (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+k\_\allowbreak{}on\_\allowbreak{}CD20 & 1e-5 nM\textasciicircum{}-1 s\textasciicircum{}-1 & No matched glofitamab microscopic rate verified\newline Canonical: 0.864 & nM\textasciicircum{}-1 day\textasciicircum{}-1 & Project assumption / unresolved transfer\newline PROJECT: appendix tables and model sources & Project assumption; retain full kinetics until a supported range and slow-mode test exist. \\
+k\_\allowbreak{}off\_\allowbreak{}CD20 & 1e-5 s\textasciicircum{}-1 & No matched microscopic rate verified\newline Canonical: 0.864 & 1/day & Project assumption / unresolved transfer\newline PROJECT: appendix tables and model sources & Dissociation half-life 19.254 h; not automatically fast relative to CRS. \\
+k\_\allowbreak{}on\_\allowbreak{}CD3 & 1e-5 nM\textasciicircum{}-1 s\textasciicircum{}-1 & Project assumption\newline Canonical: 0.864 & nM\textasciicircum{}-1 day\textasciicircum{}-1 & Project assumption / unresolved transfer\newline PROJECT: appendix tables and model sources & Legacy detailed model; compare with assay-specific patent candidate below. \\
+k\_\allowbreak{}off\_\allowbreak{}CD3 & 3e-4 s\textasciicircum{}-1 & Project assumption\newline Canonical: 25.92 & 1/day & Project assumption / unresolved transfer\newline PROJECT: appendix tables and model sources & Legacy half-life 38.508 min, not a measured glofitamab rate. \\
+k\_\allowbreak{}on\_\allowbreak{}CD20\_\allowbreak{}second & 8.3e-9 (receptors/\allowbreak{}cell)\textasciicircum{}-1 s\textasciicircum{}-1 & Project multiplier 1000 times BS1 conversion factor\newline Canonical: 0.00071712 & (receptors/\allowbreak{}cell)\textasciicircum{}-1 day\textasciicircum{}-1 & Project assumption / unresolved transfer\newline PROJECT: appendix tables and model sources & Not transferable across normal B cells, tumors, or cell-cell contacts without geometry/contact calibration. \\
+k\_\allowbreak{}on\_\allowbreak{}CD3\_\allowbreak{}trans & 8.3e-10 (receptors/\allowbreak{}cell)\textasciicircum{}-1 s\textasciicircum{}-1 & Project multiplier 100 times BS1 conversion factor\newline Canonical: 0.000071712 & (receptors/\allowbreak{}cell)\textasciicircum{}-1 day\textasciicircum{}-1 & Project assumption / unresolved transfer\newline PROJECT: appendix tables and model sources & Cell-contact-dependent encounter rate, not a universal molecular on-rate. \\
+CD20\_\allowbreak{}per\_\allowbreak{}Bcell & 200000 detailed; 250000 other module & Cell-line/patient-specific measurement required\newline Canonical: unresolved & receptors/\allowbreak{}cell & Project assumption / unresolved transfer\newline PROJECT: appendix tables and model sources & Separate normal and malignant expression distributions; do not use receptor counts as B-cell counts. \\
+CD3\_\allowbreak{}per\_\allowbreak{}Tcell & 100000 detailed; 124000 other module & Assay/population-specific expression required\newline Canonical: unresolved & receptors/\allowbreak{}cell & Project assumption / unresolved transfer\newline PROJECT: appendix tables and model sources & Normalize CD3 per T cell and total T-cell abundance separately. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Binding evidence (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+CD20\_\allowbreak{}cell\_\allowbreak{}binding\_\allowbreak{}EC50 & 4.8 nM labeled KD & 4.8 nM on primary human B cells\newline Canonical: 4.8 & nM & Cell-binding EC50; not microscopic KD\newline BAC: cell-binding assay; original assay needed for kinetic fitting & Do not calculate koff from this EC50; bivalency, receptor density and assay conditions matter. \\
+CD3\_\allowbreak{}KD\_\allowbreak{}candidate & 30 nM detailed; 100 nM TMDD & 5 nM\newline Canonical: 5 & nM & Primary patent assay; not peer-reviewed\newline PAT: Example 7 Table 10; 25 C SPR, recombinant CD3 epsilon/delta & Candidate sensitivity case only; cannot silently replace legacy values or transfer to 37 C cell-cell synapses. \\
+CD3\_\allowbreak{}koff\_\allowbreak{}candidate & 3e-4 s\textasciicircum{}-1 detailed; 1 /day TMDD & t\_\allowbreak{}half=230 s\newline Canonical: 260.38225 & 1/day & Derived from patent dissociation half-life\newline PAT: Table 10; koff=ln(2)/230 & About 260.382 /day (3.833 min half-life); plausible fast CD3 branch, conditional on assay relevance. \\
+CD3\_\allowbreak{}kon\_\allowbreak{}candidate & 1e-5 nM\textasciicircum{}-1 s\textasciicircum{}-1 detailed & koff/KD\newline Canonical: 52.076449 & nM\textasciicircum{}-1 day\textasciicircum{}-1 & Derived jointly from same patent assay\newline PAT: Table 10; KD=5 nM and half-life=230 s & About 52.076 /nM/day; not inferred from EC50. Keep as candidate rather than accepted parameter. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Legacy TMDD binding (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+k\_\allowbreak{}on\_\allowbreak{}CD20 & 0.1 & No matching measured glofitamab kinetics verified\newline Canonical: 0.1 & nM\textasciicircum{}-1 day\textasciicircum{}-1 & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}pk\_\allowbreak{}tmdd.py & These differ from the detailed model; do not mix the two sets. \\
+k\_\allowbreak{}off\_\allowbreak{}CD20 & 0.48 & No matching measured glofitamab kinetics verified\newline Canonical: 0.48 & 1/day & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}pk\_\allowbreak{}tmdd.py & These differ from the detailed model; do not mix the two sets. \\
+k\_\allowbreak{}on\_\allowbreak{}CD3 & 0.01 & No matching measured glofitamab kinetics verified\newline Canonical: 0.01 & nM\textasciicircum{}-1 day\textasciicircum{}-1 & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}pk\_\allowbreak{}tmdd.py & These differ from the detailed model; do not mix the two sets. \\
+k\_\allowbreak{}off\_\allowbreak{}CD3 & 1 & No matching measured glofitamab kinetics verified\newline Canonical: 1 & 1/day & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}pk\_\allowbreak{}tmdd.py & These differ from the detailed model; do not mix the two sets. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Internalization (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+k\_\allowbreak{}int\_\allowbreak{}CD20 & 0.15 & No corresponding glofitamab rate verified\newline Canonical: 0.15 & 1/day & Project assumption\newline SCH: Framework only, not a source of these numeric values & Need arm/state-specific loss estimates or sensitivity ranges; internalization is not cell death. \\
+k\_\allowbreak{}int\_\allowbreak{}CD3 & 0.1 & No corresponding glofitamab rate verified\newline Canonical: 0.1 & 1/day & Project assumption\newline SCH: Framework only, not a source of these numeric values & Need arm/state-specific loss estimates or sensitivity ranges; internalization is not cell death. \\
+k\_\allowbreak{}int\_\allowbreak{}bridge & 0.3 & No corresponding glofitamab rate verified\newline Canonical: 0.3 & 1/day & Project assumption\newline SCH: Framework only, not a source of these numeric values & Need arm/state-specific loss estimates or sensitivity ranges; internalization is not cell death. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Cell dynamics candidates (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+k\_\allowbreak{}B\_\allowbreak{}apoptosis & not implemented & 0.02\newline Canonical: 0.02 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 25 & Literature-informed model estimate; normal B-cell half-life 34.66 days. \\
+k\_\allowbreak{}B\_\allowbreak{}kill\_\allowbreak{}max & not implemented & 275.189\newline Canonical: 275.189 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 26 & Estimated maximal coefficient; multiplied by drug, effector/target and compartment factors. Not the observed population depletion rate. \\
+f\_\allowbreak{}B\_\allowbreak{}kill\_\allowbreak{}tissue & not implemented & 0.1\newline Canonical: 0.1 & dimensionless & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 27 & Dimensionless tissue multiplier, estimated range 0.005--0.4. \\
+k\_\allowbreak{}B\_\allowbreak{}homeostatic\_\allowbreak{}proliferation & not implemented & 0.05\newline Canonical: 0.05 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 28 & Estimated 0.01--0.06 /day; recovery law and marrow supply must be specified. \\
+k\_\allowbreak{}T\_\allowbreak{}transition & not implemented & 9.828\newline Canonical: 9.828 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 31 & Estimated 5--10 /day; activation is gated, so this is not a standalone activation time. \\
+f\_\allowbreak{}T\_\allowbreak{}deactivation & not implemented & 0.005\newline Canonical: 0.005 & dimensionless & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 32 & Dimensionless modifier; preserve original equation rather than treating as a rate. \\
+k\_\allowbreak{}T\_\allowbreak{}activated\_\allowbreak{}apoptosis & not implemented & 0.061\newline Canonical: 0.061 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 34 & Estimated 0.0203--0.183 /day. \\
+k\_\allowbreak{}T\_\allowbreak{}activated\_\allowbreak{}proliferation & not implemented & 2.106\newline Canonical: 2.106 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 35 & Estimated 0.702--6.318 /day; do not use without original proliferation/splitting law. \\
+k\_\allowbreak{}T\_\allowbreak{}resting\_\allowbreak{}traffic & not implemented & 0.045\newline Canonical: 0.045 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 37 & Estimated 0.01--0.09 /day; tissue return requires partition and volume factors. \\
+k\_\allowbreak{}T\_\allowbreak{}activated\_\allowbreak{}traffic & not implemented & 0.123\newline Canonical: 0.123 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 30 & Estimated 0.1--0.369 /day. \\
+k\_\allowbreak{}T\_\allowbreak{}postactivated\_\allowbreak{}recovery & not implemented & 0.001\newline Canonical: 0.001 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 41 & Estimated 0.001--0.1 /day; weakly identified, sensitivity required. \\
+r\_\allowbreak{}malignant & not implemented & 0.025\newline Canonical: 0.025 & 1/day & Published model estimate; transfer needs validation\newline H20: Supplementary Table 2 row 76 & DLBCL model growth rate; doubling time 27.73 days. Patient-specific fitting needed. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Cell / cytokine candidates (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+B\_\allowbreak{}blood\_\allowbreak{}baseline & not implemented & 500\newline Canonical: 500 & cells/uL & Published model assumption / estimate\newline H20: Supplementary Table 2 row45, DLBCL=500000 cells/mL & Reference virtual patient, not a measured baseline for our subject; blood volume 5 L is physiological blood, not Vc. \\
+T\_\allowbreak{}blood\_\allowbreak{}baseline & not implemented & 500\newline Canonical: 500 & cells/uL & Published model assumption / estimate\newline H20: Supplementary Table 2 row44, DLBCL=500000 cells/mL & Resting CD8 cells, not all CD3-positive T cells; do not equate without a fraction/mapping. \\
+B\_\allowbreak{}tumor\_\allowbreak{}density & not implemented & 3.25e9\newline Canonical: 3.25e9 & cells/mL & Published model assumption / estimate\newline H20: Supplementary Table 2 row71 & Model-specific tumor packing density, not a universal measured value. \\
+tumor\_\allowbreak{}volume\_\allowbreak{}initial & not implemented & 49.6\newline Canonical: 49.6 & mL & Published model assumption / estimate\newline H20: Supplementary Table 2 row72 & Virtual patient estimate; patient-specific tumor burden should replace it. \\
+IL6\_\allowbreak{}half\_\allowbreak{}life & not implemented & 20\newline Canonical: 20 & min & Published model assumption / estimate\newline H20: Supplementary Table 2 row79 & Fixed in published model; effective cytokine decline also depends on ongoing production. \\
+IL6\_\allowbreak{}clearance\_\allowbreak{}rate & not implemented & 49.90659700031606\newline Canonical: 49.90659700031606 & 1/day & Published model assumption / estimate\newline H20: Supplementary Table 2 row79, derived & Derived ln(2)/(20/1440)=49.9066 /day; candidate rather than a measured human glofitamab elimination rate. \\
+k\_\allowbreak{}IL6\_\allowbreak{}production & not implemented & 14\newline Canonical: 14 & pg/day & Published model assumption / estimate\newline H20: Supplementary Table 2 row77, DLBCL column & Preserve original activated-cell and volume normalization; not directly the existing pg/mL/day baseline source. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Glofitamab QSP comparators (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+B\_\allowbreak{}to\_\allowbreak{}T\_\allowbreak{}activation\_\allowbreak{}EC50 & not implemented & 0.98\newline Canonical: 0.98 & dimensionless & Glofitamab model fit / scenario\newline L25: Supplementary Table 1 & Fitted to in vitro cytotoxicity; not directly a bridge EC50. \\
+drug\_\allowbreak{}activation\_\allowbreak{}EC50 & not implemented & 0.41/197\newline Canonical: 0.0020812183 & nM & Glofitamab model fit / scenario\newline L25: Supplementary Table 1; 0.41 ng/mL & Converted value 0.00208122 nM. Functional concentration EC50, not KD. \\
+drug\_\allowbreak{}killing\_\allowbreak{}EC50 & not implemented & 0.0001/197\newline Canonical: 5.0761421e-07 & nM & Glofitamab model fit / scenario\newline L25: Supplementary Table 1; 0.0001 ng/mL & Converted value 5.07614e-7 nM. Highly model-dependent fitted potency; do not substitute into microscopic binding. \\
+tumor\_\allowbreak{}growth\_\allowbreak{}scenario & not implemented & 0.03\newline Canonical: 0.03 & 1/day & Glofitamab model fit / scenario\newline L25: Figure 1 / Methods & Prototypical 23-day doubling time; distinct from Hosseini 0.025 /day. \\
+tumor\_\allowbreak{}growth\_\allowbreak{}sensitivity & not implemented & 0.00001--0.15\newline Canonical: 0.00001--0.15 & 1/day & Glofitamab model fit / scenario\newline L25: Supplementary Table 6 & Explored virtual cohort range, not a confidence interval for one patient. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Cytokine comparator (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+k\_\allowbreak{}IL6\_\allowbreak{}clearance & 6 /day & 0.41 /hour\newline Canonical: 9.84 & 1/day & Preclinical model rate; species/context differ\newline LEF: Table 1 & Half-life 1.69 h. Compare to 20-min QSP assumption; no single human glofitamab rate established here. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Downstream legacy audit (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+k\_\allowbreak{}activation & 3 & No independently verified fitted value\newline Canonical: 3 & 1/day & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}crs\_\allowbreak{}model.py / glofitamab\_\allowbreak{}thermoregulation.py & Project choice; no independently documented fit found. Refit using the new bridge driver. \\
+k\_\allowbreak{}deactivation & 1.5 & No independently verified fitted value\newline Canonical: 1.5 & 1/day & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}crs\_\allowbreak{}model.py / glofitamab\_\allowbreak{}thermoregulation.py & Project choice; retain explicit time dynamics. \\
+k\_\allowbreak{}IL6\_\allowbreak{}clearance & 6 & No independently verified fitted value\newline Canonical: 6 & 1/day & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}crs\_\allowbreak{}model.py / glofitamab\_\allowbreak{}thermoregulation.py & Project assumption; half-life 2.773 h, not independently verified human measurement. \\
+k\_\allowbreak{}TNF\_\allowbreak{}clearance & 8 & No independently verified fitted value\newline Canonical: 8 & 1/day & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}crs\_\allowbreak{}model.py / glofitamab\_\allowbreak{}thermoregulation.py & Project assumption; half-life 2.079 h. \\
+k\_\allowbreak{}temperature\_\allowbreak{}tracking & 4 & No independently verified fitted value\newline Canonical: 4 & 1/day & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}crs\_\allowbreak{}model.py / glofitamab\_\allowbreak{}thermoregulation.py & Project phenomenological rate; no verified direct source in Lefevre or Stolwijk for this scalar value. \\
+k\_\allowbreak{}temperature\_\allowbreak{}relaxation & 0.5 & No independently verified fitted value\newline Canonical: 0.5 & 1/day & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}crs\_\allowbreak{}model.py / glofitamab\_\allowbreak{}thermoregulation.py & Project phenomenological rate; combined thermal time constant=1/(4+0.5)=5.333 h. \\
+alpha\_\allowbreak{}temperature\_\allowbreak{}IL6 & 0.35 & No independently verified fitted value\newline Canonical: 0.35 & degrees C & Project assumption\newline PROJECT: glofitamab\_\allowbreak{}crs\_\allowbreak{}model.py / glofitamab\_\allowbreak{}thermoregulation.py & Project phenomenological sensitivity; calibrate fever traces. Lefevre does not supply this temperature equation. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begin{landscape}\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.12\linewidth}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.09\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}}
+\caption{Parameter evidence audit: Required unresolved parameters (review; model implementation unchanged)}\\
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endfirsthead
+\toprule Parameter & Current code & Published / candidate & Common units & Evidence / source & Interpretation \\\midrule
+\endhead
+\bottomrule\endfoot
+normal\_\allowbreak{}B\_\allowbreak{}marrow\_\allowbreak{}supply & absent / proxy only & unresolved\newline Canonical: unresolved & cells/day & Needs identification / fitting\newline H20: integration design & Fit supply and maturation/recovery together; do not copy CD20 synthesis as cell production. \\
+obinutuzumab\_\allowbreak{}kill\_\allowbreak{}normal\_\allowbreak{}and\_\allowbreak{}malignant & absent / proxy only & unresolved\newline Canonical: unresolved & 1/day & Needs identification / fitting\newline BAC: integration design & Need separate drug exposure/occupancy and population-specific depletion. Current 90 percent CD20 reduction is not a measured universal cell loss. \\
+Q\_\allowbreak{}normal\_\allowbreak{}tissue\_\allowbreak{}and\_\allowbreak{}Q\_\allowbreak{}tumor & absent / proxy only & unresolved\newline Canonical: unresolved & L/day & Needs identification / fitting\newline EAMS: integration design & Unknown in expanded physical model. Do not allocate historical Q arbitrarily or reuse Vp as anatomical tissue volume. \\
+CD20\_\allowbreak{}and\_\allowbreak{}CD3\_\allowbreak{}surface\_\allowbreak{}turnover & absent / proxy only & unresolved\newline Canonical: unresolved & 1/day & Needs identification / fitting\newline PROJECT: integration design & Distinguish per-cell antigen turnover from whole-cell death; current synthesis/degradation values are project assumptions. \\
+bridge\_\allowbreak{}activation\_\allowbreak{}and\_\allowbreak{}killing\_\allowbreak{}thresholds & absent / proxy only & unresolved\newline Canonical: unresolved & bridges/cell or nM & Needs identification / fitting\newline JIANG: integration design & Fit after choosing bridge normalization; drug-concentration EC50 values are comparators only. \\
+cytokine\_\allowbreak{}release\_\allowbreak{}per\_\allowbreak{}active\_\allowbreak{}cell & absent / proxy only & unresolved\newline Canonical: unresolved & pg/cell/day & Needs identification / fitting\newline H20: integration design & Local blood, normal-tissue and tumor contributions must be fitted/normalized; primary T-cell/myeloid amplification can be lumped initially. \\
+CRS\_\allowbreak{}probability\_\allowbreak{}mapping & absent / proxy only & unresolved\newline Canonical: unresolved & dimensionless & Needs identification / fitting\newline FDA: integration design & Recalibrate to clinical incidence after coupling; fever alone cannot determine ASTCT grade. \\
+\end{longtable}\endgroup\end{landscape}
+\clearpage\begingroup\small\begin{longtable}{p{.12\linewidth}p{.80\linewidth}}\caption{Sources for the parameter evidence audit}\\\toprule ID & Source \\\midrule\endhead
+EAMS & Roche/MHRA EAMS v3 (2023), section 5.2, p.15\newline\url{https://assets.publishing.service.gov.uk/media/64a528c2c531eb001364fe6d/Treatment_Protocol_for_HCPs_Glofitamab.pdf} \\
+EMA25 & EMA Columvi II-0005 assessment (2025), Table 4, p.23\newline\url{https://www.ema.europa.eu/en/documents/variation-report/columvi-epar-h-c-005751-ii-0005-assessment-report-variation_en.pdf} \\
+FDA & FDA COLUMVI label (June 2023), sections 2, 5.1, 12.2--12.3\newline\url{https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761309s000lbl.pdf} \\
+H20 & Hosseini et al. (2020), Supplementary Table 2; Human/DLBCL column\newline\url{https://doi.org/10.1038/s41540-020-00145-7} \\
+L25 & Li et al. (2025), Supplementary Tables 1--2 and Methods\newline\url{https://doi.org/10.1038/s41540-025-00544-8} \\
+LEF & Lefevre et al. (2025), Table 1; preclinical anti-HER2 TCE\newline\url{https://doi.org/10.3389/fimmu.2024.1463915} \\
+PAT & Roche US20260347471A1 (2026), Example 7, Table 10; SPR methods\newline\url{https://patents.justia.com/patent/20260347471} \\
+BAC & Bacac et al. (2018), primary cell-binding and pretreatment experiments\newline\url{https://doi.org/10.1158/1078-0432.CCR-18-0455} \\
+SCH & Schropp et al. (2019), QE approximation and full TMDD model\newline\url{https://doi.org/10.1002/psp4.12369} \\
+RAY & Ray et al. (2024), cell-surface BS1 model\newline\url{https://doi.org/10.1371/journal.pcbi.1012157} \\
+JIANG & Jiang et al. (2018), TBE complex-based target-cell killing model\newline\url{https://doi.org/10.1080/19420862.2018.1480299} \\
+PROJECT & Current project source; no independently verified fitted rate \\
+\bottomrule\end{longtable}\endgroup

@@ -401,35 +401,12 @@ The binary IL-6R complex (BS1-IL-6R, yellow) remained near zero throughout, as a
 Upon washout at 2 hours, the binary IL-8R complex decayed while the ternary complex exhibited a brief upward inflection before plateauing — a direct manifestation of the avidity effect, wherein dissociating binary complexes release free receptors that tethered antibodies exploit to complete cross-linking. The result is sustained ternary occupancy in the complete absence of free drug, with implications for therapeutic activity beyond the pharmacokinetic window.
 \par\medskip
 
-\begin{figure}[H]
-\centering
-\begin{subfigure}[t]{.49\linewidth}
-\centering
-\includegraphics[width=\linewidth]{figures/bs1_concentration.pdf}
-\caption{Complex concentrations}
-\label{fig:bs1-concentration}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{.49\linewidth}
-\centering
-\includegraphics[width=\linewidth]{figures/bs1_flux.pdf}
-\caption{Net reaction fluxes}
-\label{fig:bs1-flux}
-\end{subfigure}
-\caption{BS1 binding dynamics with 100 nM free antibody before washout at 2 hours. Panel (a) shows complex amounts; panel (b) shows the four net binding-reaction fluxes. Kinetic parameters follow Table~\ref{tab:bs1-kinetics}; the BS1 dose is inferred from the original curves. Each net flux equals forward association minus reverse dissociation: positive values indicate forward binding, and negative values indicate net unbinding. Flux axes use a symmetric-log scale, linear between $-0.1$ and $0.1$ complexes/cell/s. Dashed vertical lines mark washout.}
-\label{fig:original-25}
-\end{figure}
+
 
 \subsection{Dose-dependent Binding Behavior}
 
-To extend the BS1 replication beyond the four-hour time-course shown in \emph{Figure~\ref{fig:bs1-concentration}}, we analyzed how initial BS1 concentration affected final receptor occupancy and ternary complex formation under a fixed receptor condition of IL-6R = 50 and IL-8R = 50. The simulations showed that total bound receptor increased monotonically with BS1 dose and approached saturation near the total available receptor pool, while ternary complex formation followed a bell-shaped dose-response, reaching a maximum at an intermediate concentration and declining at higher doses. This indicates that greater overall receptor occupancy does not necessarily correspond to greater productive bispecific binding. Instead, the linked two-receptor state is maximized within an intermediate dose window, while very high BS1 concentrations increasingly favor one-sided binary binding over ternary complex formation. These dose-response results complement the original BS1 time-course replication by showing that, in addition to avidity and post-washout persistence, concentration strongly shapes the balance between total target engagement and the functionally important bispecific complex. This is directly relevant to the broader Glofitamab framework, where the analogous functional objective is not simply more binding, but formation of the productive bridged state between target B-cells and effector T-cells.
+Current models in the literature suggest that higher receptor occupancy does not necessarily increase the amount of ternary complex formed. Ray et al. \cite{ref4}, using a mechanistic model informed by experimental binding data, predicted that excess BS1 can favor binary complexes over receptor cross-linking. Schropp et al. \cite{ref20} predicted a bell-shaped relationship between bispecific antibody concentration and ternary-complex concentration, which was consistent with published in vitro evidence they discussed in their paper. These earlier studies motivate distinguishing total binding from target bridging in our glofitamab model, without assuming that the same concentration dependence applies to its 2:1 architecture.
 \par\medskip
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/bs1_dose_response_combined.pdf}
-\caption{Reconstructed BS1 dose response for initial IL-6R and IL-8R pools of 50 each. Left: final ternary complex normalized by its maximum over the dose grid. Right: total occupied receptors (binary complexes plus twice the ternary complex) and absolute ternary complex. Each dose is integrated for an assumed 14,400 seconds without washout. Rate constants are recovered from the available Simulink binding block, which labels them Glofitamab estimates; the original sweep settings are unavailable. These calculations reproduce the qualitative binding pattern, not the numerical values in the original screenshots.}
-\label{fig:bs1-dose-response-combined}
-\end{figure}
 
 \subsection{Glofitamab Binding Dynamics (2:1 Architecture)}
 
@@ -629,6 +606,24 @@ The binding model is given by Equation~\ref{eq:binary-binding} and Equation~\ref
 
 \emph{Equation~\ref{eq:binary-binding} and Equation~\ref{eq:ternary-binding} describe sequential antibody binding, where initial receptor engagement forms a binary complex followed by cross-linking to a second receptor to form a ternary complex \cite{ref4}.}
 \par\medskip
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/bs1_concentration.pdf}
+\caption{Complex concentrations}
+\label{fig:bs1-concentration}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/bs1_flux.pdf}
+\caption{Net reaction fluxes}
+\label{fig:bs1-flux}
+\end{subfigure}
+\caption{BS1 binding dynamics with 100 nM free antibody before washout at 2 hours. Panel (a) shows complex amounts; panel (b) shows the four net binding-reaction fluxes. Kinetic parameters follow Table~\ref{tab:bs1-kinetics}; the BS1 dose is inferred from the original curves. Each net flux equals forward association minus reverse dissociation: positive values indicate forward binding, and negative values indicate net unbinding. Flux axes use a symmetric-log scale, linear between $-0.1$ and $0.1$ complexes/cell/s. Dashed vertical lines mark washout.}
+\label{fig:original-25}
+\end{figure}
 
 \subsection{Multivalent Binding and Avidity Effects}
 \label{app:avidity}

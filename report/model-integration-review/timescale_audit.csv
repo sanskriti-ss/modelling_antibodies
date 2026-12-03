@@ -1,0 +1,12 @@
+process,rate_per_day,half_life_or_doubling_hours,time_constant_hours,evidence
+Legacy detailed CD20 off,0.864,19.254088348887368,27.77777777777778,project assumption
+Legacy detailed CD3 off,25.92,0.6418029449629123,0.9259259259259258,project assumption
+Patent CD3 off,260.3822452190403,0.06388888888888888,0.092172183167906,"assay candidate, 25 C"
+Legacy TMDD CD20 off,0.48,34.657359027997266,50.0,project assumption
+Legacy TMDD CD3 off,1.0,16.635532333438686,24.0,project assumption
+"IL6 clearance, Hosseini",49.90659700031606,0.3333333333333333,0.48089834696298783,published fixed assumption
+"IL6 clearance, Lefevre",9.84,1.690602879414501,2.4390243902439024,preclinical comparator
+"IL6 clearance, project",6.0,2.772588722239781,4.0,project assumption
+Normal B apoptosis,0.02,831.7766166719343,1200.0,QSP estimated
+"Tumor growth, Hosseini",0.025,665.4212933375475,960.0,QSP scenario; doubling time
+Temperature linear relaxation,4.5,3.696784962986375,5.333333333333333,project effective rate; time constant also relevant

@@ -1,0 +1,50 @@
+{
+  "EAMS": [
+    "Roche/MHRA EAMS v3 (2023), section 5.2, p.15",
+    "https://assets.publishing.service.gov.uk/media/64a528c2c531eb001364fe6d/Treatment_Protocol_for_HCPs_Glofitamab.pdf"
+  ],
+  "EMA25": [
+    "EMA Columvi II-0005 assessment (2025), Table 4, p.23",
+    "https://www.ema.europa.eu/en/documents/variation-report/columvi-epar-h-c-005751-ii-0005-assessment-report-variation_en.pdf"
+  ],
+  "FDA": [
+    "FDA COLUMVI label (June 2023), sections 2, 5.1, 12.2--12.3",
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/761309s000lbl.pdf"
+  ],
+  "H20": [
+    "Hosseini et al. (2020), Supplementary Table 2; Human/DLBCL column",
+    "https://doi.org/10.1038/s41540-020-00145-7"
+  ],
+  "L25": [
+    "Li et al. (2025), Supplementary Tables 1--2 and Methods",
+    "https://doi.org/10.1038/s41540-025-00544-8"
+  ],
+  "LEF": [
+    "Lefevre et al. (2025), Table 1; preclinical anti-HER2 TCE",
+    "https://doi.org/10.3389/fimmu.2024.1463915"
+  ],
+  "PAT": [
+    "Roche US20260347471A1 (2026), Example 7, Table 10; SPR methods",
+    "https://patents.justia.com/patent/20260347471"
+  ],
+  "BAC": [
+    "Bacac et al. (2018), primary cell-binding and pretreatment experiments",
+    "https://doi.org/10.1158/1078-0432.CCR-18-0455"
+  ],
+  "SCH": [
+    "Schropp et al. (2019), QE approximation and full TMDD model",
+    "https://doi.org/10.1002/psp4.12369"
+  ],
+  "RAY": [
+    "Ray et al. (2024), cell-surface BS1 model",
+    "https://doi.org/10.1371/journal.pcbi.1012157"
+  ],
+  "JIANG": [
+    "Jiang et al. (2018), TBE complex-based target-cell killing model",
+    "https://doi.org/10.1080/19420862.2018.1480299"
+  ],
+  "PROJECT": [
+    "Current project source; no independently verified fitted rate",
+    ""
+  ]
+}
