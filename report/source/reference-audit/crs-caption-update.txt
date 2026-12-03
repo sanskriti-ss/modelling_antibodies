@@ -1,0 +1,1 @@
+Figures 11–13 expanded using their plotting scripts: panel definitions, actual dosing schedules, normalization, and model-prediction status. Lee et al. (2019), DOI 10.1016/j.bbmt.2018.12.758 added as reference 27. ASTCT terminology distinguishes exact grade 2 from cumulative grade ≥2. No simulation code or plotted data changed.

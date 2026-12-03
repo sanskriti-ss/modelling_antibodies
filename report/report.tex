@@ -22,20 +22,28 @@
 \maketitle
 \section*{Abstract}
 
-Bispecific antibody therapies enable a powerful targeted immune activation against tumor cells, but are frequently limited by severe toxicities arising from poorly understood links between drug exposure, immune activation, and downstream cytokine dynamics. We replicated and built on models from many papers, using a mechanistic and computational framework to study bispecific antibody behavior, with a focus on Glofitamab, a CD20CD3 T-cell engaging therapy used in lymphoma treatment. 
+Bispecific antibody therapies enable a strongly targeted immune activation against tumor cells, but are often limited by severe toxicities arising from poorly understood links between drug exposure, immune activation, and downstream cytokine dynamics. 
+We replicated and built on models from multiple papers, using a mechanistic and computational framework to study bispecific antibody behavior, with a focus on Glofitamab, a CD20CD3 T-cell engaging therapy used in lymphoma treatment. 
 \par\medskip
 
 We first conduct a comprehensive literature review spanning three modeling paradigms: full kinetic mass-action ordinary differential equation (ODE) models, quasi-equilibrium (QE) differential algebraic equation (DAE) models, and pharmacokinetic/pharmacodynamic (PK/PD) frameworks. Building on these foundations, we replicate key models using Python and MATLAB/Simulink and construct extended models that capture multivalent binding, ternary complex formation, and downstream immune side effects. 
 \par\medskip
 
-Our simulations demonstrate that avidity-driven interactions enable sustained target engagement, while engineered affinity asymmetry limits systemic T-cell activation. We further demonstrate that cytokine release syndrome (CRS) severity is driven primarily by peak ternary complex formation rather than total drug exposure, highlighting the importance of early binding dynamics. In addition, we propose an IL-6 centered weight loss mechanism in which treatment associated inflammatory signaling contributes to both fat loss and lean mass loss through anorexia, adipose lipolysis/browning, and skeletal muscle catabolism, distinguishing short term cytokine driven appetite suppression from longer term cachexia like tissue wasting, providing a basis for future modeling and experimental validation. Overall, this work establishes a reproducible and mechanistic framework for analyzing bispecific antibody therapies and offers quantitative insights for optimizing Glofitamab dosing strategies to balance efficacy and toxicity.
+Our simulations demonstrate that avidity-driven interactions enable sustained target engagement, while engineered affinity asymmetry limits systemic T-cell activation. 
+We further demonstrate that cytokine release syndrome (CRS) severity is primarily driven by peak ternary complex formation rather than total drug exposure.
+This finding highlights the importance of understanding early binding dynamics. 
+In addition, we propose an IL-6 centered weight loss mechanism in which treatment associated inflammatory signaling contributes to both fat loss and lean mass loss through anorexia, adipose lipolysis/browning, and skeletal muscle catabolism, distinguishing short term cytokine driven appetite suppression from longer term cachexia like tissue wasting, providing a basis for future modeling and experimental validation. 
+Overall, this work establishes a reproducible and mechanistic framework for analyzing bispecific antibody therapies and offers quantitative insights for optimizing Glofitamab dosing strategies to balance efficacy and toxicity.
+
 \par\medskip
 
 \section{Background}
 
 \subsection{Bispecific Antibodies and Glofitamab Mechanism}
 
-Bispecific antibodies, such as Glofitamab, represent a rapidly advancing class of targeted therapeutics that simultaneously bind two distinct targets and enable interaction between immune effector cells and tumor cells. Glofitamab is a 2:1 bispecific monoclonal antibody commonly used to treat types of B-cell lymphomas, a class of cancers originating in B lymphocytes that can affect lymph nodes, blood, bone marrow, the central nervous system, bones, and other tissues. It functions by simultaneously binding CD20 on B cells and CD3 on T-cells, bringing them into close proximity and creating a ternary complex. This interaction creates a physical link between tumor cells and T-cells, leading to targeted T-cell-mediated cytotoxicity. However, once formed, this structure also forces abnormal T-cell activation that bypasses normal mechanisms of immune regulation, triggering a rapid release of inflammatory cytokines and putting the patient at risk of CRS.
+Bispecific antibodies, such as Glofitamab, represent a rapidly advancing class of targeted therapeutics that simultaneously bind two distinct targets and enable interaction between immune effector cells and tumor cells. 
+Glofitamab is a 2:1 bispecific monoclonal antibody commonly used to treat types of B-cell lymphomas, a class of cancers originating in B lymphocytes that can affect lymph nodes, blood, bone marrow, the central nervous system, bones, and other tissues. It functions by simultaneously binding CD20 on B cells and CD3 on T-cells, bringing them into close proximity and creating a ternary complex. 
+This interaction creates a physical link between tumor cells and T-cells, leading to targeted T-cell-mediated cytotoxicity. However, once formed, this structure also forces abnormal T-cell activation that bypasses normal mechanisms of immune regulation, triggering a rapid release of inflammatory cytokines and putting the patient at risk of CRS.
 \par\medskip
 
 \subsection{Clinical Limitation: Cytokine Release Syndrome}
@@ -128,7 +136,7 @@ Using the model, effects such as infusion reactions and cytokine disturbances ca
 
 \subsection{Mass-Action Binding Model Replication}
 
-To validate the mass-action modeling framework, we replicated the BS1 bispecific antibody model from \cite{ref4}. All simulations were implemented in MATLAB Simulink using continuous-time ODE integration, with a Step block imposing antibody washout at t = 2 hours. The BS1 model describes a 1:1 bispecific antibody targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one receptor forms a binary complex, which then cross-links to the second to form a stable ternary complex. Three species are tracked — BS1-IL-6R, BS1-IL-8R, and IL-6R-BS1-IL-8R — governed by:
+To validate the mass-action modeling framework, we replicated the BS1 bispecific antibody model from \cite{ref4}. All simulations were implemented in MATLAB Simulink using continuous-time ODE integration, with a Step block imposing antibody washout at t = 2 hours. The BS1 model describes a 1:1 bispecific antibody targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one receptor forms a binary complex, which then cross-links to the second to form a stable ternary complex. Three species are tracked: BS1-IL-6R, BS1-IL-8R, and IL-6R-BS1-IL-8R. They are modelled by:
 \par\medskip
 
 
@@ -209,7 +217,7 @@ The ODE framework was extended to Glofitamab, a 2:1 bispecific antibody with two
 \emph{Equation~\ref{eq:glofit-binary-b} through Equation~\ref{eq:glofit-locked} extend the binding model to a 2:1 bispecific antibody, capturing sequential binding to CD20 and CD3 receptors and formation of higher-order synapse complexes}
 \par\medskip
 
-A key design choice is the asymmetric affinity: K\_d,CD20 = 1.0 nM vs. K\_d,CD3 = 30.0 nM. The weak CD3 affinity is intentional — it ensures T-cell engagement is restricted to contexts where the antibody is already anchored to a tumor cell, reducing systemic T-cell stimulation. This constraint is directly encoded in the model parameters and visible in the simulation output.
+A key choice in the model is the asymmetric affinity: K\_d,CD20 = 1.0 nM vs. K\_d,CD3 = 30.0 nM. The weak CD3 affinity ensures that T-cell engagement is restricted to contexts where the antibody is already anchored to a tumor cell, reducing systemic T-cell stimulation. Given the importance, this constraint is directly encoded in the model parameters and visible in the simulation output.
 \par\medskip
 
 \subsection{Integration of PK/PD and QE Binding Frameworks}
@@ -382,7 +390,11 @@ Equation~\ref{eq:thermo-setpoint} defines the hypothalamic set-point ($T_{\mathr
 
 \subsection{Replication of BS1 Binding Model}
 
-In Figure~\ref{fig:bs1-concentration}, during the binding phase (0–2 hours), the ternary complex (IL-6R-BS1-IL-8R, orange) saturated near 3.1 × 10\textsuperscript{5} complexes/cell, mirroring the IL-6R ceiling of 3.16 × 10\textsuperscript{5} \#/cell, which confirmed IL-6R as the limiting receptor. The binary IL-8R complex (BS1-IL-8R, blue) accumulated steadily thereafter as excess antibodies engaged the more abundant IL-8R pool. The binary IL-6R complex (BS1-IL-6R, yellow) remained near zero throughout, as any IL-6R-bound antibody rapidly completed cross-linking before a stable binary species could accumulate.
+In Figure~\ref{fig:bs1-concentration}, during the binding phase (which is 0–2 hours), the ternary complex (IL-6R-BS1-IL-8R, orange) saturated near 3.1 × 10\textsuperscript{5} complexes/cell. 
+This aligns with the IL-6R ceiling of 3.16 × 10\textsuperscript{5} \#/cell. 
+From these results, we can confirm that IL-6R is the limiting receptor. 
+The binary IL-8R complex (BS1-IL-8R, blue) accumulated steadily thereafter as excess antibodies engaged the more abundant IL-8R pool. 
+The binary IL-6R complex (BS1-IL-6R, yellow) remained near zero throughout, as any IL-6R-bound antibody rapidly completed cross-linking before a stable binary species could accumulate.
 \par\medskip
 
 Upon washout at 2 hours, the binary IL-8R complex decayed while the ternary complex exhibited a brief upward inflection before plateauing — a direct manifestation of the avidity effect, wherein dissociating binary complexes release free receptors that tethered antibodies exploit to complete cross-linking. The result is sustained ternary occupancy in the complete absence of free drug, with implications for therapeutic activity beyond the pharmacokinetic window.
@@ -449,42 +461,55 @@ Upon washout at 2 hours, the monovalent T-cell complex (orange) decayed sharply 
 Both models converge on the same core finding: avidity-driven complex stabilization allows therapeutic bridging activity to outlast free drug availability, with the highest-order complexes increasing post-washout as weaker monovalent species break apart and donate free receptors.
 \par\medskip
 
-The 2:1 Glofitamab architecture adds two clinically meaningful refinements. First, bivalent CD20 anchoring pre-positions the antibody at the tumor site before any T-cell contact, creating a B-cell sink that concentrates activity where it is needed. Second, weak CD3 affinity gates T-cell activation on tumor co-engagement, substantially reducing systemic cytokine risk. These properties are encoded directly in the model parameters and their mechanistic consequences — sustained synapse formation and CRS mitigation — are observable in the simulation dynamics and will be explored further in the Discussion.
+The 2:1 Glofitamab architecture adds two clinically meaningful improvements. 
+First, bivalent CD20 anchoring pre-positions the antibody at the tumor site before any T-cell contact, creating a B-cell sink that concentrates activity where it is needed. 
+Second, weak CD3 affinity gates T-cell activation on tumor co-engagement, substantially reducing systemic cytokine risk. 
+These properties are encoded directly in the model parameters. Their mechanistic consequences — sustained synapse formation and CRS mitigation — are also observed in the simulation dynamics. 
+We will explore these in more detail in the Discussion.
+
 \par\medskip
 
 \subsection{CRS and Dose-Dependent Dynamics}
 
-To further investigate CRS dynamics, multiple ODE-based models were integrated, including the CRS framework and hypothalamic regulation components described earlier. The results of these simulations are presented below, with full parameter tables provided.
+To further investigate CRS dynamics, we integrated multiple ODE-based models, including the CRS framework and hypothalamic regulation components described earlier. 
+The results of these simulations are presented below, with full parameter tables provided.
+\par\medskip
+
+Here, any-grade CRS denotes grades 1--4, and grade $\geq 2$ denotes grades 2--4. 
+Under ASTCT criteria, grade 2 involves fever $\geq 38\,^{\circ}\mathrm{C}$ with hypotension (not requiring vasopressors and/or hypoxia requiring low-flow nasal oxygen ($\leq 6$ L/min) or blow-by), without features requiring a higher grade. 
+Findings must be attributable to CRS; after antipyretic or anticytokine treatment, persistent fever is not required for subsequent grading \cite{lee2019}. 
+The model predicts probabilities for these severity categories from peak ternary-complex concentration alone; it does not directly simulate the blood-pressure or oxygen-support criteria used for clinical grading.
 \par\medskip
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig1_first_dose_sweet_spot.pdf}
-\caption{CRS probability plotted against first dose size. This figure shows the effect of the first-dose on CRS risk and efficacy in a system. Lower initial doses reduces the chance of CRS and preserves efficacy as well (RCAB AUC).}
+\caption{Model-predicted first-dose CRS risk and ternary-complex exposure as the initial glofitamab dose varies from 0.25 to 30 mg. The left axis shows any-grade CRS (grades 1--4), grade $\geq 2$ (grades 2--4), and grade $\geq 3$ (grades 3--4) probabilities; clinical grading follows Lee et al. \cite{lee2019}. The right axis shows cumulative ternary-complex (RCAB) AUC, normalized to the maximum across the simulated regimens, as an efficacy proxy rather than measured tumor killing. The comparison varies the first dose on day 7 while retaining 10 mg on day 14 and ten 30 mg maintenance doses every 21 days from day 28, with the same modeled obinutuzumab pretreatment. Vertical markers identify the 2.5 mg reference and proposed 1.0 mg first doses. Lower first doses reduce predicted CRS risk while retaining much of the modeled RCAB exposure; these are simulation results, not observed patient outcomes.}
 \label{fig:fig1-first-dose-sweet-spot}
 \end{figure}
 
- Lowering the initial dose significantly reduces the probability of CRS, including both moderate (grade 2) and severe (grade 3) cases, as well as overall incidence. This supports the idea that early immune activation is highly sensitive to initial dosing conditions.
+Lowering the initial dose significantly reduces the probability of CRS, including both moderate (grade 2) and severe (grade 3) cases, as well as overall incidence. 
+This supports the hypothesis that early immune activation is highly sensitive to initial dosing conditions.
 \par\medskip
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig2_current_vs_optimized.pdf}
-\caption{Complex formation, T-Cell activation, IL-6 cytokine release, and CRS risk for a smaller first dose. Figures above show the comparison of current and optimized first doses (2.5 mg and 1.0 mg respectively) to represent the reduced values of ternary complex formation, T-cell activation, IL-6 release, and significantly lower CRS risk with the optimized first dose in comparison to the current regimen. Obinutuzumab pretreatment and the maintenance schedule are identical in both regimens.}
+\caption{Model predictions during the first 168 hours after a 2.5 mg reference first dose versus a proposed 1.0 mg first dose, using identical PK/PD parameters and the same modeled obinutuzumab pretreatment. Top left: ternary-complex (RCAB) concentration, with peak values marked. Top right: T-cell activation on a 0--1 scale; dotted vertical lines indicate the time to half of each simulated activation peak. Bottom left: IL-6 concentration and baseline, with the predicted reduction in peak IL-6 indicated. Bottom right: probabilities of any-grade CRS (grades 1--4), grade 1 alone, grade $\geq 2$ (grades 2--4), and grade $\geq 3$ (grades 3--4); cumulative categories overlap and should not be added. Clinical severity terminology follows Lee et al. \cite{lee2019}. The smaller first dose produces lower predicted complex formation, activation, IL-6 release, and CRS probabilities. Only the first-dose week is simulated here; later maintenance doses are outside this comparison.}
 \label{fig:fig2-current-vs-optimized}
 \end{figure}
 
-Reducing the initial dose leads to a lower peak in ternary complex formation, which in turn limits downstream T-cell activation and cytokine release. This demonstrates that controlling early binding dynamics is an effective strategy for reducing CRS risk.
+By reducing the initial dose, there is a lower peak in ternary complex formation, which then limits downstream T-cell activation and cytokine release. This demonstrates that controlling early binding dynamics is an effective strategy for reducing CRS risk.
 \par\medskip
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig3_ramp_comparison.pdf}
-\caption{Step up ramp design affecting severe CRS probability, along with comparison for efficacy retained}
+\caption{Model-predicted outcomes for six glofitamab dosing ramps, shown in the same row order across all panels. Left: any-grade CRS probability (grades 1--4). Center: grade $\geq 2$ CRS probability (grades 2--4), using the severity terminology of Lee et al. \cite{lee2019}. Right: cumulative RCAB AUC, normalized to the highest value across the six regimens; the dotted line marks 95\% of that maximum. RCAB AUC is an efficacy proxy, not a prediction of tumor-cell depletion. Row labels give successive doses in mg. The reference ramp is 2.5 mg on day 7 and 10 mg on day 14, followed by 30 mg maintenance. The flat and aggressive regimens start with 30 or 10 mg on day 7; gentler and slower ramps use priming doses on days 7, 14, and 21, while the ultra-slow ramp adds a day-10 dose. Every regimen receives ten 30 mg maintenance doses every 21 days, starting 14 days after its last priming dose, with the same modeled obinutuzumab pretreatment. Lower starting doses reduce predicted first-dose CRS risk while retaining high relative RCAB exposure. All bars represent model predictions.}
 \label{fig:fig3-ramp-comparison}
 \end{figure}
 
-Gentler step-up dosing schedules maintain high therapeutic efficacy while significantly reducing the probability of severe CRS. Extremely slow ramping strategies provide additional reductions in CRS risk, though with diminishing returns in efficacy.
+A more gradual step-up dosing schedule maintains high therapeutic efficacy while significantly reducing the probability of severe CRS. Extremely slow ramping strategies provide additional reductions in CRS risk, though with diminishing returns in efficacy.
 \par\medskip
 
 \begin{figure}[H]
@@ -494,7 +519,7 @@ Gentler step-up dosing schedules maintain high therapeutic efficacy while signif
 \label{fig:fig4-fatigue-insensitivity}
 \end{figure}
 
-Fatigue remains unchanged despite variations in dose size and dosing interval, indicating a dose-insensitive response.
+Fatigue remains constant despite variations in dose size and dosing interval, indicating a dose-insensitive response at the values we measured.
 \par\medskip
 
 \begin{figure}[H]
