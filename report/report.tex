@@ -130,37 +130,7 @@ Our research seeks to analyze and minimize the most common effects such as CRS a
 
 To validate the mass-action modeling framework, we replicated the BS1 bispecific antibody model from \cite{ref4}. 
 All simulations were implemented in MATLAB Simulink using continuous-time ODE integration, with a Step block imposing antibody washout at t = 2 hours. 
-The BS1 model describes a 1:1 bispecific antibody targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one receptor forms a binary complex, which then cross-links to the second to form a stable ternary complex. Three species are tracked: BS1-IL-6R, BS1-IL-8R, and IL-6R-BS1-IL-8R. They are modelled by:
-\par\medskip
-
-
-\begin{equation}
-\begin{aligned}
-\frac{d[R_1\cdot Ab]}{dt} &= k_{\mathrm{on},R_1}[R_1][Ab]+k_{\mathrm{off},R_2^{*}}[R_1\cdot Ab\cdot R_2]\\ &\quad-k_{\mathrm{on},R_2^{*}}[R_2][R_1\cdot Ab]-k_{\mathrm{off},R_1}[R_1\cdot Ab].
-\end{aligned}
-\label{eq:bs1-r1}
-\end{equation}
-
-
-\begin{equation}
-\begin{aligned}
-\frac{d[R_2\cdot Ab]}{dt} &= k_{\mathrm{on},R_2}[R_2][Ab]+k_{\mathrm{off},R_1^{*}}[R_1\cdot Ab\cdot R_2]\\ &\quad-k_{\mathrm{on},R_1^{*}}[R_1][R_2\cdot Ab]-k_{\mathrm{off},R_2}[R_2\cdot Ab].
-\end{aligned}
-\label{eq:bs1-r2}
-\end{equation}
-
-
-\begin{equation}
-\begin{aligned}
-\frac{d[R_1\cdot Ab\cdot R_2]}{dt} &= k_{\mathrm{on},R_1^{*}}[R_1][R_2\cdot Ab]+k_{\mathrm{on},R_2^{*}}[R_2][R_1\cdot Ab]\\ &\quad-\left(k_{\mathrm{off},R_1^{*}}+k_{\mathrm{off},R_2^{*}}\right)[R_1\cdot Ab\cdot R_2].
-\end{aligned}
-\label{eq:bs1-ternary}
-\end{equation}
-
-\emph{Equation~\ref{eq:bs1-r1} through Equation~\ref{eq:bs1-ternary} describe sequential antibody binding, with binary complex formation followed by cross-linking to a ternary complex under mass-action kinetics \cite{ref4}}
-\par\medskip
-
-Cross-linking rate constants (kon*, koff*) carry units of (\#/cell)\textsuperscript{−}\textsuperscript{1}s\textsuperscript{−}\textsuperscript{1}, reflecting the geometrically constrained intramolecular second-binding step. Initial receptor concentrations were [IL-6R]\textsubscript{0} = 3.16 × 10\textsuperscript{5} and [IL-8R]\textsubscript{0} = 6.18 × 10\textsuperscript{5} \#/cell; all complex species were initialized to zero. Best-fit parameters are given in \emph{Table~\ref{tab:bs1-kinetics}}.
+The BS1 model describes a 1:1 bispecific antibody targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one receptor forms a binary complex, which then cross-links to the second to form a stable ternary complex.
 \par\medskip
 
 \subsection{Extension to Glofitamab (2:1 Bispecific Architecture)}
@@ -262,11 +232,6 @@ The drug concentration in the central compartment (blood plasma), denoted $D_c$,
 \label{eq:central-pk}
 \end{equation}
 
-In Equation~\ref{eq:central-pk}, CL represents the clearance rate of the drug from the body, and Vc is the volume of the central compartment. 
-The ratio CL/V\textsubscript{c  }determines how quickly the drug concentration decreases due to elimination. The terms k\textsubscript{21  }and k\textsubscript{12  }represent the rates of drug movement between the central compartment and the tissue compartment, with D\textsubscript{p} denoting the drug concentration in the tissue compartment. 
-The term u(t) accounts for drug input from infusion or injection.
-\par\medskip
-
 The tissue compartment is described by:
 \par\medskip
 
@@ -276,9 +241,6 @@ The tissue compartment is described by:
 \end{aligned}
 \label{eq:peripheral-pk}
 \end{equation}
-
-Equation~\ref{eq:peripheral-pk} captures the exchange of drugs between blood and tissue, where k\textsubscript{12  }moves drugs into tissues and k\textsubscript{21} returns it to circulation.
-\par\medskip
 
 Tumor dynamics are also included to reflect how the therapy affects cancer cells:
 \par\medskip
@@ -325,12 +287,7 @@ In our model, Equation~\ref{eq:thermo-naive} and Equation~\ref{eq:thermo-il6} re
 Since the original model in \cite{ref1} concludes at the cytokine level, we expanded the architecture to include a final temperature control compartment with the corresponding ODEs (\emph{Figure~\ref{fig:original-21}}).
 \par\medskip
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_21.pdf}
-\caption{Compartmental model of temperature regulation. Schematic representation of how glofitamab inputs trigger different factors such as T-cell activation and cytokine production that will then signal the hypothalamic controller to internally control the system’s temperature.}
-\label{fig:original-21}
-\end{figure}
+
 
 
 \begin{equation}
@@ -365,20 +322,6 @@ Equation~\ref{eq:thermo-setpoint} defines the hypothalamic set-point ($T_{\mathr
 \par\medskip
 
 \section{Results}
-
-\subsection{Replication of BS1 Binding Model}
-
-In Figure~\ref{fig:bs1-concentration}, during the binding phase (which is 0–2 hours), the ternary complex (IL-6R-BS1-IL-8R, orange) saturated near 3.1 × 10\textsuperscript{5} complexes/cell. 
-This aligns with the IL-6R ceiling of 3.16 × 10\textsuperscript{5} \#/cell. 
-From these results, we can confirm that IL-6R is the limiting receptor. 
-The binary IL-8R complex (BS1-IL-8R, blue) accumulated steadily thereafter as excess antibodies engaged the more abundant IL-8R pool. 
-The binary IL-6R complex (BS1-IL-6R, yellow) remained near zero throughout, as any IL-6R-bound antibody rapidly completed cross-linking before a stable binary species could accumulate.
-\par\medskip
-
-Upon washout at 2 hours, the binary IL-8R complex decayed while the ternary complex exhibited a brief upward inflection before plateauing — a direct manifestation of the avidity effect, wherein dissociating binary complexes release free receptors that tethered antibodies exploit to complete cross-linking. The result is sustained ternary occupancy in the complete absence of free drug, with implications for therapeutic activity beyond the pharmacokinetic window.
-\par\medskip
-
-
 
 \subsection{Glofitamab Binding Dynamics (2:1 Architecture)}
 
@@ -547,6 +490,14 @@ The second class comprises QE multivalent binding models formulated as DAE syste
 The final class consists of mechanistic PK/PD models for bispecifics. At the whole body scale, and within the context of this project, compartmental PK/PD frameworks describe antibody absorption, distribution between plasma and tissues, lymphatic transport, and elimination, while linking these processes to pharmacodynamic effects such as tumor killing and cytokine release. These models are well suited for dose and regimen exploration and translation across species and patient populations. However, they require careful assumptions about tissue structure, permeability, and target expression heterogeneity. Together, these three approaches underscore the need for integrated frameworks capable of capturing multivalent binding, immune activation, and clinically relevant outcomes, particularly those associated with CRS.
 \par\medskip
 
+In Equation~\ref{eq:central-pk}, CL represents the clearance rate of the drug from the body, and Vc is the volume of the central compartment. 
+The ratio CL/V\textsubscript{c  }determines how quickly the drug concentration decreases due to elimination. The terms k\textsubscript{21  }and k\textsubscript{12  }represent the rates of drug movement between the central compartment and the tissue compartment, with D\textsubscript{p} denoting the drug concentration in the tissue compartment. 
+The term u(t) accounts for drug input from infusion or injection.
+\par\medskip
+
+Equation~\ref{eq:peripheral-pk} captures the exchange of drugs between blood and tissue, where k\textsubscript{12  }moves drugs into tissues and k\textsubscript{21} returns it to circulation.
+\par\medskip
+
 \subsection{Mechanistic Models of Bispecific and Multivalent Binding}
 \label{app:mechanistic-binding}
 \begingroup
@@ -558,29 +509,41 @@ Ray et al. \cite{ref4} developed a kinetic mass-action ODE model of cell-surface
 
 
 
-The binding model is given by Equation~\ref{eq:binary-binding} and Equation~\ref{eq:ternary-binding}:
+The binding model is given by Equation~\ref{eq:bs1-r1} and Equation~\ref{eq:bs1-ternary}:
+Three species are tracked: BS1-IL-6R, BS1-IL-8R, and IL-6R-BS1-IL-8R. They are modelled by:
+\par\medskip
+
+
 \begin{equation}
 \begin{aligned}
-\frac{d[R_1\cdot Ab]}{dt}
-&= k_{\mathrm{on},R_1}[R_1][Ab]
- + k_{\mathrm{off},R_2^{*}}[R_1\cdot Ab\cdot R_2] \\
-&\quad - k_{\mathrm{on},R_2^{*}}[R_2][R_1\cdot Ab]
- - k_{\mathrm{off},R_1}[R_1\cdot Ab].
+\frac{d[R_1\cdot Ab]}{dt} &= k_{\mathrm{on},R_1}[R_1][Ab]+k_{\mathrm{off},R_2^{*}}[R_1\cdot Ab\cdot R_2]\\ &\quad-k_{\mathrm{on},R_2^{*}}[R_2][R_1\cdot Ab]-k_{\mathrm{off},R_1}[R_1\cdot Ab].
 \end{aligned}
-\label{eq:binary-binding}
-\end{equation}
-\begin{equation}
-\begin{aligned}
-\frac{d[R_1\cdot Ab\cdot R_2]}{dt}
-&= k_{\mathrm{on},R_1^{*}}[R_1][R_2\cdot Ab]
- + k_{\mathrm{on},R_2^{*}}[R_2][R_1\cdot Ab] \\
-&\quad - k_{\mathrm{off},R_1^{*}}[R_1\cdot Ab\cdot R_2]
- - k_{\mathrm{off},R_2^{*}}[R_1\cdot Ab\cdot R_2].
-\end{aligned}
-\label{eq:ternary-binding}
+\label{eq:bs1-r1}
 \end{equation}
 
-\emph{Equation~\ref{eq:binary-binding} and Equation~\ref{eq:ternary-binding} describe sequential antibody binding, where initial receptor engagement forms a binary complex followed by cross-linking to a second receptor to form a ternary complex \cite{ref4}.}
+
+\begin{equation}
+\begin{aligned}
+\frac{d[R_2\cdot Ab]}{dt} &= k_{\mathrm{on},R_2}[R_2][Ab]+k_{\mathrm{off},R_1^{*}}[R_1\cdot Ab\cdot R_2]\\ &\quad-k_{\mathrm{on},R_1^{*}}[R_1][R_2\cdot Ab]-k_{\mathrm{off},R_2}[R_2\cdot Ab].
+\end{aligned}
+\label{eq:bs1-r2}
+\end{equation}
+
+
+\begin{equation}
+\begin{aligned}
+\frac{d[R_1\cdot Ab\cdot R_2]}{dt} &= k_{\mathrm{on},R_1^{*}}[R_1][R_2\cdot Ab]+k_{\mathrm{on},R_2^{*}}[R_2][R_1\cdot Ab]\\ &\quad-\left(k_{\mathrm{off},R_1^{*}}+k_{\mathrm{off},R_2^{*}}\right)[R_1\cdot Ab\cdot R_2].
+\end{aligned}
+\label{eq:bs1-ternary}
+\end{equation}
+
+\emph{Equation~\ref{eq:bs1-r1} through Equation~\ref{eq:bs1-ternary} describe sequential antibody binding, with binary complex formation followed by cross-linking to a ternary complex under mass-action kinetics \cite{ref4}}
+\par\medskip
+
+Cross-linking rate constants (kon*, koff*) carry units of (\#/cell)\textsuperscript{−}\textsuperscript{1}s\textsuperscript{−}\textsuperscript{1}, reflecting the geometrically constrained intramolecular second-binding step. Initial receptor concentrations were [IL-6R]\textsubscript{0} = 3.16 × 10\textsuperscript{5} and [IL-8R]\textsubscript{0} = 6.18 × 10\textsuperscript{5} \#/cell; all complex species were initialized to zero. Best-fit parameters are given in \emph{Table~\ref{tab:bs1-kinetics}}.
+\par\medskip
+
+\emph{Equation~\ref{eq:bs1-r1} and Equation~\ref{eq:bs1-ternary} describe sequential antibody binding, where initial receptor engagement forms a binary complex followed by cross-linking to a second receptor to form a ternary complex \cite{ref4}.}
 \par\medskip
 
 \begin{figure}[H]
@@ -600,6 +563,16 @@ The binding model is given by Equation~\ref{eq:binary-binding} and Equation~\ref
 \caption{BS1 binding dynamics with 100 nM free antibody before washout at 2 hours. Panel (a) shows complex amounts; panel (b) shows the four net binding-reaction fluxes. Kinetic parameters follow Table~\ref{tab:bs1-kinetics}; the BS1 dose is inferred from the original curves. Each net flux equals forward association minus reverse dissociation: positive values indicate forward binding, and negative values indicate net unbinding. Flux axes use a symmetric-log scale, linear between $-0.1$ and $0.1$ complexes/cell/s. Dashed vertical lines mark washout.}
 \label{fig:original-25}
 \end{figure}
+
+In Figure~\ref{fig:bs1-concentration}, during the binding phase (which is 0–2 hours), the ternary complex (IL-6R-BS1-IL-8R, orange) saturated near 3.1 × 10\textsuperscript{5} complexes/cell. 
+This aligns with the IL-6R ceiling of 3.16 × 10\textsuperscript{5} \#/cell. 
+From these results, we can confirm that IL-6R is the limiting receptor. 
+The binary IL-8R complex (BS1-IL-8R, blue) accumulated steadily thereafter as excess antibodies engaged the more abundant IL-8R pool. 
+The binary IL-6R complex (BS1-IL-6R, yellow) remained near zero throughout, as any IL-6R-bound antibody rapidly completed cross-linking before a stable binary species could accumulate.
+\par\medskip
+
+Upon washout at 2 hours, the binary IL-8R complex decayed while the ternary complex exhibited a brief upward inflection before plateauing — a direct manifestation of the avidity effect, wherein dissociating binary complexes release free receptors that tethered antibodies exploit to complete cross-linking. The result is sustained ternary occupancy in the complete absence of free drug, with implications for therapeutic activity beyond the pharmacokinetic window.
+\par\medskip
 
 \subsubsection{Multivalent Binding and Avidity Effects}
 \label{app:avidity}
@@ -714,6 +687,13 @@ In addition to its role in cytokine signaling, IL-10 also affects immune cell be
 
 Based on these findings, a more complete CRS model should include both positive and negative mechanisms. IFN-γ contributes to early immune activation and amplification of cytokine release, while IL-10 provides delayed negative feedback that helps control and resolve inflammation. Incorporating both cytokines allows the model to better reproduce the characteristic rise-and-fall behavior of cytokine levels during CRS. However, these additions still require calibration using clinical data, particularly for Glofitamab, in order to accurately match observed cytokine levels and CRS grading.
 \par\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/original_21.pdf}
+\caption{Compartmental model of temperature regulation. Schematic representation of how glofitamab inputs trigger different factors such as T-cell activation and cytokine production that will then signal the hypothalamic controller to internally control the system’s temperature.}
+\label{fig:original-21}
+\end{figure}
 
 \subsection{Weight Loss Mechanisms}
 \label{app:weight-loss}
