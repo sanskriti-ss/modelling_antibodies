@@ -26,18 +26,12 @@ Bispecific antibody therapies enable a strongly targeted immune activation again
 We replicated and built on models from multiple papers, using a mechanistic and computational framework to study bispecific antibody behavior, with a focus on Glofitamab, a CD20CD3 T-cell engaging therapy used in lymphoma treatment. 
 \par\medskip
 
-We first conduct a comprehensive literature review spanning three modeling paradigms: full kinetic mass-action ordinary differential equation (ODE) models, quasi-equilibrium (QE) differential algebraic equation (DAE) models, and pharmacokinetic/pharmacodynamic (PK/PD) frameworks. Building on these foundations, we replicate key models using Python and MATLAB/Simulink and construct extended models that capture multivalent binding, ternary complex formation, and downstream immune side effects. 
-\par\medskip
-
-Our simulations demonstrate that avidity-driven interactions enable sustained target engagement, while engineered affinity asymmetry limits systemic T-cell activation. 
-We further demonstrate that cytokine release syndrome (CRS) severity is primarily driven by peak ternary complex formation rather than total drug exposure.
-This finding highlights the importance of understanding early binding dynamics. 
-In addition, we propose an IL-6 centered weight loss mechanism in which treatment associated inflammatory signaling contributes to both fat loss and lean mass loss through anorexia, adipose lipolysis/browning, and skeletal muscle catabolism, distinguishing short term cytokine driven appetite suppression from longer term cachexia like tissue wasting, providing a basis for future modeling and experimental validation. 
-Overall, this work establishes a reproducible and mechanistic framework for analyzing bispecific antibody therapies and offers quantitative insights for optimizing Glofitamab dosing strategies to balance efficacy and toxicity.
+Our simulations demonstrate that CD20-bound antibody persists and bridged complexes continue to accumulate after free antibody is removed at two hours, while varying the dose limits systemic T-cell activation. The modeled step-up regimen lowered predicted first-dose CRS risk while retaining the majority of the cumulative complex exposure. In addition, we propose an IL-6 centered weight loss mechanism in which treatment associated inflammatory signaling contributes to both fat loss and lean mass loss through anorexia, adipose lipolysis/browning, and skeletal muscle catabolism, distinguishing short term cytokine driven appetite suppression from longer term cachexia like tissue wasting, providing a basis for future modeling and experimental validation. 
+Overall, this work establishes a reproducible and mechanistic framework for analyzing bispecific antibody therapies and offers quantitative insights for optimizing Glofitamab dosing strategies to balance efficacy (calculated by using a well-supported proxy) and toxicity.
 
 \par\medskip
 
-\section{Background}
+\section{Introduction}
 
 \subsection{Bispecific Antibodies and Glofitamab Mechanism}
 
@@ -48,44 +42,13 @@ This interaction creates a physical link between tumor cells and T-cells, leadin
 
 \subsection{Clinical Limitation: Cytokine Release Syndrome}
 
-As a result, CRS represents a major clinical limitation of T-cell-engaging bispecific antibodies, motivating the need for predictive and mechanistic modeling approaches. CRS is a systemic inflammatory response which commonly follows immune-based therapies such as bispecific antibodies. This response arises from rapid and unregulated immune activation, leading to the release of pro-inflammatory cytokines. Interleuking-6 (IL-6) often serves as a key clinical biomarker of CRS severity. Previous studies have shown that cytokine release in CD3 T-cell engager therapies is directly tied to immune activation mechanisms rather than just drug concentration \cite{ref1}. Similarly, CAR T-cell modeling work shows that cytokine production depends on activated immune cell populations and their interactions \cite{ref2}.
+As a result, CRS represents a major clinical limitation of T-cell-engaging bispecific antibodies, motivating the need for predictive and mechanistic modeling approaches. CRS is a systemic inflammatory response which commonly follows immune-based therapies such as bispecific antibodies. Interleuking-6 (IL-6) often serves as a key clinical biomarker of CRS severity. Previous studies have shown that cytokine release in CD3 T-cell engager therapies is directly tied to immune activation mechanisms rather than just drug concentration \cite{ref1}. Similarly, CAR T-cell modeling work shows that cytokine production depends on activated immune cell populations and their interactions \cite{ref2}.
 \par\medskip
 
-After the ternary complex forms, cytokine release happens quickly. IL-6 levels typically rise sharply and then decrease as the cytokine is cleared from the bloodstream. The peak level of IL-6 is especially important, since it is closely linked to the severity of CRS. Clinical evidence supports this, noting that “real-time interleukin-6 (IL-6) kinetics predict cytokine release syndrome (CRS) \cite{ref3}”. Importantly, CRS severity is more strongly related to the peak level of immune activation (i.e., ternary complex concentration) rather than the total amount of drug given.
+IL-6 levels typically rise sharply and then decrease as the cytokine is cleared from the bloodstream. The peak level of IL-6 is especially important, since it is closely linked to the severity of CRS. Clinical evidence supports this, noting that “real-time interleukin-6 (IL-6) kinetics predict cytokine release syndrome (CRS) \cite{ref3}”. Importantly, CRS severity is more strongly related to the peak level of immune activation (i.e., ternary complex concentration) rather than the total amount of drug given.
 \par\medskip
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/proposed_framework.pdf}
-\caption{Our proposed framework for our mechanistic PK/PD model linking drug pharmacokinetics, ternary complex formation, cytokine release, normal and malignant B-cell dynamics, and tumor dynamics based on the simplified IL-6 model and separated ODE system.}
-\label{fig:original-00}
-\end{figure}
 
 Mechanistically, CRS is initiated as therapeutic agents promote the formation of complexes bridging T-cells and target cells, resulting in T-cell activation, cytokine secretion, and cytotoxic activity. While important for anti-tumor efficacy, these processes can result in significant toxicity when dysregulated. As such, understanding and predicting cytokine dynamics is critical for optimizing therapeutic dosing strategies that balance efficacy and side effect risk mitigation.
-\par\medskip
-
-\section{Literature Review}
-
-\subsection{Modeling Frameworks for Antibody Therapy Dynamics}
-
-
-To address these challenges and better predict toxicity and therapeutic efficacy, we develop a range of modeling frameworks to describe antibody therapy dynamics. 
-There are three primary classes of models, each spanning different levels of mechanistic detail and computational complexity. 
-The first classification consists of full kinetic mass-action ODE models, which explicitly represent cell-surface binding interactions. 
-These models explicitly represent receptor-ligand association and dissociation, internalization, recycling, and turnover using coupled ODEs. 
-For bispecific antibodies, this typically includes formation of binary complexes and ternary complexes. 
-Because all kinetic steps are modeled directly, mass-action systems can capture transient behaviors such as time dependent target engagement, competition, and saturation.
-\par\medskip
-
-
-
-More detail on the accompanying literature review can be found in Appendix~\ref{app:modeling-frameworks}--\ref{app:weight-loss}.
-\par\medskip
-
-\subsection{Mechanistic Models of Bispecific and Multivalent Binding}
-\label{sec:mechanistic-binding}
-
-These include mass-action kinetics, avidity, and quasi-equilibrium approximations. Mass-action ODE models provide a detailed mechanistic framework for describing antibody-receptor interactions at the cellular level. Ray et al. \cite{ref4} developed a mechanistic computational framework to compare monospecific antibodies with bispecific antibodies that can bind two distinct receptor targets simultaneously, focusing on a representative bispecific design (BS1) targeting IL-6 and IL-8 receptor systems. Using this setup, they argue that bispecific binding can produce more efficient functional engagement than monospecific approaches because a single molecule can coordinate interactions across two receptor types rather than acting independently on one target at a time. A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. Rhoden et al. \cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell based receptor occupancy experiments to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity (sometimes by orders of magnitude). Ng and Bauer \cite{ref6} utilize a QE binding model which is implemented using DAEs instead of kinetic ODEs. The authors assume fast binding in kinetics equilibrates instantly in relation to the PK processes. The processes are then separated into two timescales, slow (in cases such as drug distribution, elimination, and receptor turnover) and fast (such as drug-receptor binding).
 \par\medskip
 
 \subsection{Cytokine Dynamics and CRS Mechanisms}
@@ -95,6 +58,15 @@ Although IL-6 is commonly used as the primary biomarker for CRS, it does not alw
 \par\medskip
 
 
+
+\subsection{Mechanistic Models of Bispecific and Multivalent Binding}
+\label{sec:mechanistic-binding}
+
+Mechanistic models of bispecific and multivalent binding are necessary in order for us to construct realistic ODEs. These include mass-action kinetics, avidity, and quasi-equilibrium approximations. Mass-action ODE models provide a detailed mechanistic framework for describing antibody-receptor interactions at the cellular level. Ray et al. \cite{ref4} developed a mechanistic computational framework to compare monospecific antibodies with bispecific antibodies that can bind two distinct receptor targets simultaneously, focusing on a representative bispecific design (BS1) targeting IL-6 and IL-8 receptor systems. Using this setup, they argue that bispecific binding can produce more efficient functional engagement than monospecific approaches because a single molecule can coordinate interactions across two receptor types rather than acting independently on one target at a time. A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. Rhoden et al. \cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell based receptor occupancy experiments to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity (sometimes by orders of magnitude). Ng and Bauer \cite{ref6} utilize a QE binding model which is implemented using DAEs instead of kinetic ODEs. The authors assume fast binding in kinetics equilibrates instantly in relation to the PK processes. The processes are then separated into two timescales, slow (in cases such as drug distribution, elimination, and receptor turnover) and fast (such as drug-receptor binding).
+\par\medskip
+
+More detail on the accompanying literature review can be found in Appendix~\ref{app:modeling-frameworks}--\ref{app:weight-loss}.
+\par\medskip
 
 \subsection{Summary and Research Gap}
 
@@ -111,6 +83,13 @@ As a result, the link between early binding dynamics and downstream clinical eff
 
 This gap motivates the development of an integrated framework capable of connecting receptor-level interactions, pharmacokinetics, and immune-driven toxicity, enabling a more complete understanding of bispecific antibody therapies.
 \par\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/proposed_framework.pdf}
+\caption{Our proposed framework for our mechanistic PK/PD model linking drug pharmacokinetics, ternary complex formation, cytokine release, normal and malignant B-cell dynamics, and tumor dynamics based on the simplified IL-6 model and separated ODE system.}
+\label{fig:original-00}
+\end{figure}
 
 \section{Methodology}
 
@@ -377,7 +356,7 @@ The model predicts probabilities for these severity categories from peak ternary
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig1_first_dose_sweet_spot.pdf}
-\caption{Model-predicted first-dose CRS risk and ternary-complex exposure as the initial glofitamab dose varies from 0.25 to 30 mg. The left axis shows any-grade CRS (grades 1--4), grade $\geq 2$ (grades 2--4), and grade $\geq 3$ (grades 3--4) probabilities; clinical grading follows Lee et al. \cite{lee2019}. The right axis shows cumulative ternary-complex (RCAB) AUC, normalized to the maximum across the simulated regimens, as an efficacy proxy rather than measured tumor killing. The comparison varies the first dose on day 7 while retaining 10 mg on day 14 and ten 30 mg maintenance doses every 21 days from day 28, with the same modeled obinutuzumab pretreatment. Vertical markers identify the 2.5 mg reference and proposed 1.0 mg first doses. Lower first doses reduce predicted CRS risk while retaining much of the modeled RCAB exposure; these are simulation results, not observed patient outcomes.}
+\caption{Model-predicted first-dose CRS risk and ternary-complex exposure as the initial glofitamab dose varies from 0.25 to 30 mg. The left axis shows any-grade CRS (defined as grades 1--4), grade $\geq 2$, and grade $\geq 3$) probabilities; clinical grading used are industry standard, as used by Lee et al.~\cite{lee2019}. The right axis shows cumulative ternary-complex (RCAB) AUC, which is normalized to the maximum across each simulated scenario, as an efficacy proxy rather than directly measured tumor killing. For the comparison, we vary the first dose on day 7 while keeping future doses identical: 10 mg on day 14 and ten 30 mg maintenance doses every 21 days from day 28, with the same modeled obinutuzumab pretreatment. Vertical markers identify the 2.5 mg reference and proposed 1.0 mg first doses. Lower first doses reduce predicted CRS risk while retaining much of the modeled RCAB exposure.}
 \label{fig:fig1-first-dose-sweet-spot}
 \end{figure}
 
@@ -393,6 +372,19 @@ This supports the hypothesis that early immune activation is highly sensitive to
 \end{figure}
 
 By reducing the initial dose, there is a lower peak in ternary complex formation, which then limits downstream T-cell activation and cytokine release. This demonstrates that controlling early binding dynamics is an effective strategy for reducing CRS risk.
+\par\medskip
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/plot10_dose_temperature.pdf}
+\caption{Dose-dependent hypothalamic temperature response in the coupled Lef\`evre--Stolwijk model \cite{ref1,stolwijk1971}. From left to right: temperature trajectories, peak fever, and fever duration for 1.0, 2.5, 10.0, and 30.0 mg. Dashed reference lines indicate the fever thresholds.}
+\label{fig:plot10-dose-temperature}
+\end{figure}
+
+The simulation results demonstrate that the integrated Lefèvre-Stolwijk model successfully captures the dose-dependent kinetics of hypothalamic temperature dysregulation following Glofitamab administration. As shown in the “Temperature vs Dose Level” profiles, the body temperature exhibits a characteristic sigmoidal rise, reaching a plateau that correlates with the escalating dose levels. Notably, even at the lowest simulated dose of 1.0 mg, the model predicts a peak temperature of 38.7°C, crossing the clinical threshold for Grade 1 CRS. As the dose increases to 30.0 mg, the peak fever stabilizes at approximately 38.8°C. This plateau suggests a saturation effect in the cytokine-to-hypothalamic signaling pathway, likely due to the logarithmic nature of the set-point equation, which mimics the physiological saturation of human pyrogenic receptors.
+\par\medskip
+
+Furthermore, the model reveals a significant relationship between drug dosage and fever duration, with the recovery period extending from 101 hours at 1.0 mg to 110 hours at 30.0 mg. This prolonged elevation highlights the “thermal inertia” inherent in the Stolwijk passive system; as higher drug concentrations maintain elevated IL-6 levels for longer periods, the hypothalamic set-point remains high, delaying the transition to the cooling phase governed by Newton’s Law of Cooling. These findings underscore the importance of the initial “priming” dose in clinical settings. By predicting the onset and duration of these thermal spikes, this model provides a mechanistic basis for timing prophylactic interventions, such as antipyretics or tocilizumab, particularly in patients identified as high-risk by their baseline tumor burden and LDH levels.
 \par\medskip
 
 \begin{figure}[H]
@@ -413,19 +405,6 @@ A more gradual step-up dosing schedule maintains high therapeutic efficacy while
 \end{figure}
 
 Fatigue remains constant despite variations in dose size and dosing interval, indicating a dose-insensitive response at the values we measured.
-\par\medskip
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/plot10_dose_temperature.pdf}
-\caption{Dose-dependent hypothalamic temperature response in the coupled Lef\`evre--Stolwijk model \cite{ref1,stolwijk1971}. From left to right: temperature trajectories, peak fever, and fever duration for 1.0, 2.5, 10.0, and 30.0 mg. Dashed reference lines indicate the fever thresholds.}
-\label{fig:plot10-dose-temperature}
-\end{figure}
-
-The simulation results demonstrate that the integrated Lefèvre-Stolwijk model successfully captures the dose-dependent kinetics of hypothalamic temperature dysregulation following Glofitamab administration. As shown in the “Temperature vs Dose Level” profiles, the body temperature exhibits a characteristic sigmoidal rise, reaching a plateau that correlates with the escalating dose levels. Notably, even at the lowest simulated dose of 1.0 mg, the model predicts a peak temperature of 38.7°C, crossing the clinical threshold for Grade 1 CRS. As the dose increases to 30.0 mg, the peak fever stabilizes at approximately 38.8°C. This plateau suggests a saturation effect in the cytokine-to-hypothalamic signaling pathway, likely due to the logarithmic nature of the set-point equation, which mimics the physiological saturation of human pyrogenic receptors.
-\par\medskip
-
-Furthermore, the model reveals a significant relationship between drug dosage and fever duration, with the recovery period extending from 101 hours at 1.0 mg to 110 hours at 30.0 mg. This prolonged elevation highlights the “thermal inertia” inherent in the Stolwijk passive system; as higher drug concentrations maintain elevated IL-6 levels for longer periods, the hypothalamic set-point remains high, delaying the transition to the cooling phase governed by Newton’s Law of Cooling. These findings underscore the importance of the initial “priming” dose in clinical settings. By predicting the onset and duration of these thermal spikes, this model provides a mechanistic basis for timing prophylactic interventions, such as antipyretics or tocilizumab, particularly in patients identified as high-risk by their baseline tumor burden and LDH levels.
 \par\medskip
 
 \section{Discussion}
@@ -484,6 +463,14 @@ Finally, the model could also be further tested with validation oriented simulat
 
 \subsection{Modeling Frameworks for Antibody Therapy Dynamics}
 \label{app:modeling-frameworks}
+To address these challenges and better predict toxicity and therapeutic efficacy, we develop a range of modeling frameworks to describe antibody therapy dynamics. 
+There are three primary classes of models, each spanning different levels of mechanistic detail and computational complexity. 
+The first classification consists of full kinetic mass-action ODE models, which explicitly represent cell-surface binding interactions. 
+These models explicitly represent receptor-ligand association and dissociation, internalization, recycling, and turnover using coupled ODEs. 
+For bispecific antibodies, this typically includes formation of binary complexes and ternary complexes. 
+Because all kinetic steps are modeled directly, mass-action systems can capture transient behaviors such as time dependent target engagement, competition, and saturation.
+\par\medskip
+
 The second class comprises QE multivalent binding models formulated as DAE systems, which approximate fast binding dynamics using equilibrium relationships. When binding is fast relative to distribution, internalization, and turnover, we can approximate binding as relatively instantaneous. This replaces the fastest ODE dynamics with algebraic equilibrium relationships, producing DAEs. These formulations can dramatically reduce stiffness and parameter sensitivity while still retaining key nonlinearities.
 \par\medskip
 

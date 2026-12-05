@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  4 DEC 2026 21:22
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  4 DEC 2026 21:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -627,10 +627,10 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 (RS)
 ) [1
 
-]
+] [2]
 File: figures/proposed_framework.pdf Graphic file (type pdf)
 <use figures/proposed_framework.pdf>
-[2] [3] [4] [5]
+[3] [4] [5]
 File: figures/glofitamab_mechanism_of_action.pdf Graphic file (type pdf)
 <use figures/glofitamab_mechanism_of_action.pdf>
 [6] [7]
@@ -645,14 +645,14 @@ File: figures/fig1_first_dose_sweet_spot.pdf Graphic file (type pdf)
 File: figures/fig2_current_vs_optimized.pdf Graphic file (type pdf)
 <use figures/fig2_current_vs_optimized.pdf>
 [10]
-File: figures/fig3_ramp_comparison.pdf Graphic file (type pdf)
-<use figures/fig3_ramp_comparison.pdf>
-[11]
-File: figures/fig4_fatigue_insensitivity.pdf Graphic file (type pdf)
-<use figures/fig4_fatigue_insensitivity.pdf>
-[12]
 File: figures/plot10_dose_temperature.pdf Graphic file (type pdf)
 <use figures/plot10_dose_temperature.pdf>
+[11]
+File: figures/fig3_ramp_comparison.pdf Graphic file (type pdf)
+<use figures/fig3_ramp_comparison.pdf>
+[12]
+File: figures/fig4_fatigue_insensitivity.pdf Graphic file (type pdf)
+<use figures/fig4_fatigue_insensitivity.pdf>
 [13] [14] [15] [16
 
 ]
@@ -661,7 +661,7 @@ File: figures/bs1_concentration.pdf Graphic file (type pdf)
 File: figures/bs1_flux.pdf Graphic file (type pdf)
 <use figures/bs1_flux.pdf>
 [17] [18]
-Underfull \hbox (badness 10000) in paragraph at lines 676--677
+Underfull \hbox (badness 10000) in paragraph at lines 663--664
 
  []
 
@@ -739,15 +739,15 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 779B062C308A7568F3AE77816AE72D15;8664.
+(rerunfilecheck)             Checksum: CD0554E6BCA6E6B9842844D41567E889;8224.
  ) 
 Here is how much of TeX's memory you used:
- 16779 strings out of 469709
- 325292 string characters out of 5466024
- 834666 words of memory out of 5000000
- 45165 multiletter control sequences out of 15000+600000
+ 16778 strings out of 469709
+ 325281 string characters out of 5466024
+ 834193 words of memory out of 5000000
+ 45164 multiletter control sequences out of 15000+600000
  636293 words of font info for 113 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 73i,10n,93p,1660b,689s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,10n,93p,1776b,689s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on report.pdf (34 pages).
