@@ -15,7 +15,7 @@
 \captionsetup{font=small,labelfont=bf}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{3em}
-\title{Modelling Antibody Therapy Dynamics with Applications to Glofitamab: A Summary of Experiments :)}
+\title{Modelling glofitamab antibody therapy dynamics to reduce CRS risk}
 \author{}
 \date{\today}
 \begin{document}
@@ -40,19 +40,16 @@ Glofitamab is a 2:1 bispecific monoclonal antibody commonly used to treat types 
 This interaction creates a physical link between tumor cells and T-cells, leading to targeted T-cell-mediated cytotoxicity. However, once formed, this structure also forces abnormal T-cell activation that bypasses normal mechanisms of immune regulation, triggering a rapid release of inflammatory cytokines and putting the patient at risk of CRS.
 \par\medskip
 
-\subsection{Clinical Limitation: Cytokine Release Syndrome}
+\subsection{Cytokine Release Syndrome and Cytokine Dynamics}
 
-As a result, CRS represents a major clinical limitation of T-cell-engaging bispecific antibodies, motivating the need for predictive and mechanistic modeling approaches. CRS is a systemic inflammatory response which commonly follows immune-based therapies such as bispecific antibodies. Interleuking-6 (IL-6) often serves as a key clinical biomarker of CRS severity. Previous studies have shown that cytokine release in CD3 T-cell engager therapies is directly tied to immune activation mechanisms rather than just drug concentration \cite{ref1}. Similarly, CAR T-cell modeling work shows that cytokine production depends on activated immune cell populations and their interactions \cite{ref2}.
+CRS is a systemic inflammatory response which commonly follows immune-based therapies such as bispecific antibodies. As a result, CRS represents a major clinical limitation, motivating the need for predictive and mechanistic modeling approaches. Interleuking-6 (IL-6) often serves as a key clinical biomarker of CRS severity. Previous studies have shown that cytokine release in CD3 T-cell engager therapies is directly tied to immune activation mechanisms rather than just drug concentration \cite{ref1}. Similarly, CAR T-cell modeling work shows that cytokine production depends on activated immune cell populations and their interactions \cite{ref2}.
 \par\medskip
 
 IL-6 levels typically rise sharply and then decrease as the cytokine is cleared from the bloodstream. The peak level of IL-6 is especially important, since it is closely linked to the severity of CRS. Clinical evidence supports this, noting that “real-time interleukin-6 (IL-6) kinetics predict cytokine release syndrome (CRS) \cite{ref3}”. Importantly, CRS severity is more strongly related to the peak level of immune activation (i.e., ternary complex concentration) rather than the total amount of drug given.
 \par\medskip
 
-Mechanistically, CRS is initiated as therapeutic agents promote the formation of complexes bridging T-cells and target cells, resulting in T-cell activation, cytokine secretion, and cytotoxic activity. While important for anti-tumor efficacy, these processes can result in significant toxicity when dysregulated. As such, understanding and predicting cytokine dynamics is critical for optimizing therapeutic dosing strategies that balance efficacy and side effect risk mitigation.
+While important for anti-tumor efficacy, these processes can result in significant toxicity when dysregulated. As such, understanding and predicting cytokine dynamics is critical for optimizing therapeutic dosing strategies that balance efficacy and side effect risk mitigation.
 \par\medskip
-
-\subsection{Cytokine Dynamics and CRS Mechanisms}
-
 
 Although IL-6 is commonly used as the primary biomarker for CRS, it does not always fully capture the severity of the immune response. More recent studies suggest that other cytokines, particularly IL-10 and interferon-gamma (IFN-γ), may be better indicators depending on the therapy being used. For example, one paper states that “IL-6 trended with CRS for mosunetuzumab tebentafusp and tarlatamab, but IL-10 and IFN-γ better trended with CRS for glofitamab and elranatamab \cite{ref8}”. Mechanistically, Glofitamab induces a rapid pharmacodynamic response that is characterized by early T-cell activation and cytokine release, with IFN-γ and IL-10 appearing to be the cytokines most closely aligned with CRS onset. In a phase 1 study, Glofitamab caused dose-dependent induction of inflammatory cytokines right after the first infusion with IFN-γ peaking at the end of infusion, whereas IL-6 peaks later at approximately six hours after infusion. IL-10 was also rapidly induced alongside these early cytokines, indicating that it participates in the initial immune activation phase rather than only a delayed regulatory response. This supports the conclusion that IFN-γ and IL-10 are a better fit for modeling glofitamab-driven CRS, since these cytokines more directly reflect early T-cell activation phases rather than the later downstream signal of the macrophage-amplified inflammatory cascade \cite{ref8}. This shows that CRS should not be treated as a single-cytokine problem, but rather as a system involving multiple interacting cytokines. 
 \par\medskip

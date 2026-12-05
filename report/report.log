@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  4 DEC 2026 21:56
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.1)  4 DEC 2026 22:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -630,10 +630,10 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 ] [2]
 File: figures/proposed_framework.pdf Graphic file (type pdf)
 <use figures/proposed_framework.pdf>
-[3] [4] [5]
+[3] [4]
 File: figures/glofitamab_mechanism_of_action.pdf Graphic file (type pdf)
 <use figures/glofitamab_mechanism_of_action.pdf>
-[6] [7]
+[5] [6] [7]
 File: figures/glofitamab_concentration.pdf Graphic file (type pdf)
 <use figures/glofitamab_concentration.pdf>
 File: figures/glofitamab_flux.pdf Graphic file (type pdf)
@@ -661,7 +661,7 @@ File: figures/bs1_concentration.pdf Graphic file (type pdf)
 File: figures/bs1_flux.pdf Graphic file (type pdf)
 <use figures/bs1_flux.pdf>
 [17] [18]
-Underfull \hbox (badness 10000) in paragraph at lines 663--664
+Underfull \hbox (badness 10000) in paragraph at lines 660--661
 
  []
 
@@ -739,12 +739,12 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: CD0554E6BCA6E6B9842844D41567E889;8224.
+(rerunfilecheck)             Checksum: 1609DAB6F5176D18965BB9816726EF0B;7982.
  ) 
 Here is how much of TeX's memory you used:
  16778 strings out of 469709
  325281 string characters out of 5466024
- 834193 words of memory out of 5000000
+ 834909 words of memory out of 5000000
  45164 multiletter control sequences out of 15000+600000
  636293 words of font info for 113 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
