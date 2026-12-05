@@ -1,0 +1,275 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-8\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2\tablecontentwidth}>{\raggedright\arraybackslash}p{0.43\tablecontentwidth}>{\raggedright\arraybackslash}p{0.17\tablecontentwidth}>{\raggedright\arraybackslash}p{0.2\tablecontentwidth}}
+\caption{Kinetic parameters for the BS1 bispecific antibody model \cite{ref4}}\label{tab:bs1-kinetics}\\
+\toprule
+\textbf{Parameter} & \textbf{Description} & \textbf{Best-Fit Value} & \textbf{Units} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Parameter} & \textbf{Description} & \textbf{Best-Fit Value} & \textbf{Units} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$k_{\mathrm{on},\mathrm{6R}}$ & Association rate to IL-6R (1st arm) & 5.92 × 10\textsuperscript{-6} & nM\textsuperscript{-1}s\textsuperscript{-1} \\
+$k_{\mathrm{on},\mathrm{8R}}$ & Association rate to IL-8R (1st arm) & 9.03 × 10\textsuperscript{-6} & nM\textsuperscript{-1}s\textsuperscript{-1} \\
+$k_{\mathrm{on},\mathrm{6R}^{*}}$ & Association rate to IL-6R (2nd arm / cross-link) & 8.11 × 10\textsuperscript{-8} & (\#/cell)\textsuperscript{-1}s\textsuperscript{-1} \\
+$k_{\mathrm{on},\mathrm{8R}^{*}}$ & Association rate to IL-8R (2nd arm / cross-link) & 1.24 × 10\textsuperscript{-7} & (\#/cell)\textsuperscript{-1}s\textsuperscript{-1} \\
+$k_{\mathrm{off},\mathrm{6R}}$ & Dissociation rate from IL-6R & 5.61 × 10\textsuperscript{-5} & s\textsuperscript{-1} \\
+$k_{\mathrm{off},\mathrm{8R}}$ & Dissociation rate from IL-8R & 6.38 × 10\textsuperscript{-5} & s\textsuperscript{-1} \\
+\end{longtable}
+\endgroup
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-10\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\tablecontentwidth}>{\raggedright\arraybackslash}p{0.28\tablecontentwidth}>{\raggedright\arraybackslash}p{0.11\tablecontentwidth}>{\raggedright\arraybackslash}p{0.17\tablecontentwidth}>{\raggedright\arraybackslash}p{0.27\tablecontentwidth}}
+\caption{Parameters for the Glofitamab 2:1 extended binding model}\label{tab:glofitamab-binding}\\
+\toprule
+\textbf{Parameter} & \textbf{Description} & \textbf{Value} & \textbf{Units} & \textbf{Source / Justification} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Parameter} & \textbf{Description} & \textbf{Value} & \textbf{Units} & \textbf{Source / Justification} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$K_{d,\mathrm{CD20}}$ & Equilibrium dissociation constant for CD20 & 1.0 & nM & Project assumption; no matched microscopic measurement verified \\
+$k_{\mathrm{on},\mathrm{CD20}}$ & Initial association rate to CD20 (B-cell) & 1.0 × 10\textsuperscript{-5} & nM\textsuperscript{-1}s\textsuperscript{-1} & Project assumption; generic association rate \\
+$k_{\mathrm{off},\mathrm{CD20}}$ & Dissociation rate from monovalent CD20 & 1.0 × 10\textsuperscript{-5} & s\textsuperscript{-1} & Calculated ($K_d$ × $k_{\mathrm{on}}$) \\
+$K_{d,\mathrm{CD3}}$ & Equilibrium dissociation constant for CD3 & 30.0 & nM & Project assumption; not a verified glofitamab microscopic affinity \\
+$k_{\mathrm{on},\mathrm{CD3}}$ & Initial association rate to CD3 (T-cell) & 1.0 × 10\textsuperscript{-5} & nM\textsuperscript{-1}s\textsuperscript{-1} & Project assumption; generic association rate \\
+$k_{\mathrm{off},\mathrm{CD3}}$ & Dissociation rate from monovalent CD3 & 3.0 × 10\textsuperscript{-4} & s\textsuperscript{-1} & Calculated ($K_d$ × $k_{\mathrm{on}}$) \\
+$\alpha$ & Volume-to-surface unit conversion factor & 8.3 × 10\textsuperscript{-7} & nM/(\#/cell) & \cite{ref4} \\
+$k_{\mathrm{on},\mathrm{CD20}^{*}}$ & Cross-linking rate to 2nd CD20 (bivalent anchor) & 8.3 × 10\textsuperscript{-9} & (\#/cell)\textsuperscript{-1}s\textsuperscript{-1} & $k_{\mathrm{on},\mathrm{CD20}}$ × 1000 × $\alpha$ \\
+$k_{\mathrm{off},\mathrm{CD20}^{*}}$ & Dissociation rate from bivalent CD20 anchor & 1.0 × 10\textsuperscript{-5} & s\textsuperscript{-1} & Assumed similar to 1st arm \\
+$k_{\mathrm{on},\mathrm{CD3}_{\mathrm{syn}}}$ & Association rate for 2:1 immunological synapse & 8.3 × 10\textsuperscript{-10} & (\#/cell)\textsuperscript{-1}s\textsuperscript{-1} & $k_{\mathrm{on},\mathrm{CD3}}$ × 100 × $\alpha$ (restricted trans-binding) \\
+$k_{\mathrm{off},\mathrm{CD3}_{\mathrm{syn}}}$ & Dissociation rate from immunological synapse & 3.0 × 10\textsuperscript{-4} & s\textsuperscript{-1} & Assumed similar to monovalent CD3 \\
+$B_{\mathrm{total}}$ & Total CD20 receptors per B-cell & 2.0 × 10\textsuperscript{5} & \#/cell & Project assumption; cell-specific expression required \\
+$T_{\mathrm{total}}$ & Total CD3 receptors per T-cell & 1.0 × 10\textsuperscript{5} & \#/cell & Project assumption; cell-specific expression required \\
+\end{longtable}
+\endgroup
+\clearpage
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-12\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\tablecontentwidth}>{\raggedright\arraybackslash}p{0.07\tablecontentwidth}>{\raggedright\arraybackslash}p{0.09\tablecontentwidth}>{\raggedright\arraybackslash}p{0.22\tablecontentwidth}>{\raggedright\arraybackslash}p{0.27\tablecontentwidth}>{\raggedright\arraybackslash}p{0.23\tablecontentwidth}}
+\caption{Binding affinities and kinetic parameters for CD20 and CD3 interactions}\label{tab:binding-affinities}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$EC_{50,\mathrm{CD20\ binding}}$ & 4.8 & nM & Cell-binding potency on primary human B cells & Cell-binding EC50; not microscopic $K_D$ & Bacac et al., Clin Cancer Res 2018 \cite{ref19} \\
+$K_{D,\mathrm{CD3}}$ & 100 & nM & CD3 binding affinity (intentionally weak) & Project assumption; numeric affinity not verified in cited paper & \cite{ref19} (context only) \\
+$k_{\mathrm{on},\mathrm{CD20}}$ & 0.1 & 1/(nM·day) & CD20 association rate & Project assumption; cited papers provide framework/context & \cite{ref19}, Schropp et al. 2019 \cite{ref20} \\
+$k_{\mathrm{off},\mathrm{CD20}}$ & 0.48 & 1/day & CD20 dissociation rate (= $K_D$ × $k_{\mathrm{on}}$) & Derived & Derived from assumed affinity and on-rate; 4.8 nM cell-binding EC50 is not a microscopic $K_D$ \\
+$k_{\mathrm{on},\mathrm{CD3}}$ & 0.01 & 1/(nM·day) & CD3 association rate & Project assumption; cited papers provide framework/context & \cite{ref19,ref20} \\
+$k_{\mathrm{off},\mathrm{CD3}}$ & 1.0 & 1/day & CD3 dissociation rate (= $K_D$ × $k_{\mathrm{on}}$) & Derived & Derived from assumed affinity and on-rate \\
+$\alpha$ & 1.0 & — & Cooperativity factor & Assumed & Default (tunable) \\
+\end{longtable}
+\endgroup
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-12\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\tablecontentwidth}>{\raggedright\arraybackslash}p{0.07\tablecontentwidth}>{\raggedright\arraybackslash}p{0.09\tablecontentwidth}>{\raggedright\arraybackslash}p{0.22\tablecontentwidth}>{\raggedright\arraybackslash}p{0.27\tablecontentwidth}>{\raggedright\arraybackslash}p{0.23\tablecontentwidth}}
+\caption{Pharmacokinetic parameters used in TMDD model}\label{tab:pk-parameters}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$CL$ & 0.602 & L/day & Linear clearance & Human population-PK estimate & EAMS treatment protocol, section 5.2 \cite{ref21} \\
+$V_c$ & 3.33 & L & Central volume of distribution & Human population-PK estimate & \cite{ref21} \\
+$V_p$ & 2.18 & L & Peripheral volume of distribution & Human population-PK estimate & \cite{ref21} \\
+$Q$ & 0.459 & L/day & Intercompartmental clearance & Project value; provenance unverified & Source of listed value not verified \\
+$\mathrm{MW}$ & 197,000 & Da & Molecular weight & Drug Property & Glofitamab FDA label \cite{ref22} \\
+$t_{1/2,\mathrm{eff}}$ & \textasciitilde{}6.5 & days & Effective half-life at steady state & Drug Property & \cite{ref22} \\
+$CL_{\mathrm{TMDD},0}$ & 0.396 & L/day & Initial empirical time-varying clearance & Model-derived & \cite{ref21} \\
+$\tau_{\mathrm{TMDD}}$ & 1.56 & days & TMDD clearance decay time constant & Project parameterization & Current code value; source reports $k_{\mathrm{des}}\simeq0.445$ day$^{-1}$, $t_{1/2}=1.56$ days \cite{ref21} \\
+\end{longtable}
+\par\smallskip\noindent\textit{Source clarification:} The EAMS protocol supports the listed $CL$, $V_c$, $V_p$, and initial time-varying clearance. It reports 1.56 days as a clearance-decay \emph{half-life}, not an exponential time constant. The project uses 1.56 days as $\tau_{\mathrm{TMDD}}$; the source supports $k_{\mathrm{des}}\simeq0.445$ day$^{-1}$ and a time constant of approximately 2.247 days. The historical code value and $Q=0.459$ L/day are unchanged; the source of $Q$ remains unverified.
+\endgroup
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-12\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\tablecontentwidth}>{\raggedright\arraybackslash}p{0.07\tablecontentwidth}>{\raggedright\arraybackslash}p{0.09\tablecontentwidth}>{\raggedright\arraybackslash}p{0.22\tablecontentwidth}>{\raggedright\arraybackslash}p{0.27\tablecontentwidth}>{\raggedright\arraybackslash}p{0.23\tablecontentwidth}}
+\caption{Receptor densities and turnover parameters for CD20 and CD3}\label{tab:receptor-turnover}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+CD20/cell & 250,000 & molecules/\allowbreak cell & CD20 on B cells (NHL) & Project assumption; expression varies by B-cell type & Glennie et al. 2007 \cite{ref23} \\
+CD3/cell & 124,000 & molecules/\allowbreak cell & CD3 on T cells & Literature context; numeric match not verified & Haber et al. 2021 \cite{ref24} \\
+$k_{\mathrm{syn},\mathrm{CD20}}$ & 5.0 & nM/day & CD20 synthesis rate & Computational - Derived from steady state assumption & Estimated (SS = $k_{\mathrm{syn}}$/$k_{\mathrm{deg}}$) \\
+$k_{\mathrm{deg},\mathrm{CD20}}$ & 0.1 & 1/day & CD20 degradation ($t_{1/2}$ \textasciitilde{} 7 days) & Estimated - Literature-informed & Estimated \\
+$k_{\mathrm{syn},\mathrm{CD3}}$ & 10.0 & nM/day & CD3 synthesis rate & Estimated - Literature-informed & Estimated \\
+$k_{\mathrm{deg},\mathrm{CD3}}$ & 0.2 & 1/day & CD3 degradation ($t_{1/2}$ \textasciitilde{} 3.5 days) & Estimated - Literature-informed & Estimated \\
+\end{longtable}
+\endgroup
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-12\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\tablecontentwidth}>{\raggedright\arraybackslash}p{0.07\tablecontentwidth}>{\raggedright\arraybackslash}p{0.09\tablecontentwidth}>{\raggedright\arraybackslash}p{0.22\tablecontentwidth}>{\raggedright\arraybackslash}p{0.27\tablecontentwidth}>{\raggedright\arraybackslash}p{0.23\tablecontentwidth}}
+\caption{Internalization rate constants for receptor-antibody complexes}\label{tab:internalization}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$k_{\mathrm{int},\mathrm{CD20}}$ & 0.15 & 1/day & Drug–CD20 dimer internalization & Project model assumption; TMDD framework & \cite{ref20} (BsAb TMDD framework) \\
+$k_{\mathrm{int},\mathrm{CD3}}$ & 0.1 & 1/day & Drug–CD3 dimer internalization & Project model assumption; TMDD framework & \cite{ref20} \\
+$k_{\mathrm{int},\mathrm{RCAB}}$ & 0.3 & 1/day & Ternary complex internalization & Project model assumption; TMDD framework & \cite{ref20} \\
+\end{longtable}
+\endgroup
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-12\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\tablecontentwidth}>{\raggedright\arraybackslash}p{0.07\tablecontentwidth}>{\raggedright\arraybackslash}p{0.09\tablecontentwidth}>{\raggedright\arraybackslash}p{0.22\tablecontentwidth}>{\raggedright\arraybackslash}p{0.27\tablecontentwidth}>{\raggedright\arraybackslash}p{0.23\tablecontentwidth}}
+\caption{CRS model parameters}\label{tab:crs-parameters}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$k_{\mathrm{act}}$ & 3.0 & 1/day & T-cell activation rate & Project tuning; independent fit not documented & Project timing target: clinical CRS onset (\textasciitilde{}14h) \\
+$k_{\mathrm{deact}}$ & 1.5 & 1/day & T-cell deactivation rate & Project tuning; independent fit not documented & Tuned \\
+$EC_{50,\mathrm{act}}$ & 0.3 & nM & RCAB EC50 for activation & Project tuning; independent fit not documented & Tuned \\
+$n_{\mathrm{hill}}$ & 2.0 & — & Hill coefficient & Project assumption; empirical Hill shape & Not a measured cooperativity coefficient \\
+$k_{\mathrm{syn},\mathrm{IL6}}$ & 10.0 & pg/mL/day & Baseline IL-6 synthesis & Assumed - Physiologically informed & Physiological range \\
+$k_{\mathrm{deg},\mathrm{IL6}}$ & 6.0 & 1/day & IL-6 degradation ($t_{1/2}$ \textasciitilde{} 2.8h) & Project model assumption & Project rate assumption; IL-6 background: Nishimoto 2006 \cite{ref25} \\
+$E_{\mathrm{max},\mathrm{IL6}}$ & 500 & fold & Max IL-6 increase at full activation & Project tuning; fitted dataset not documented & Project amplitude choice; no matched fit documented \\
+$k_{\mathrm{syn},\mathrm{TNF}}$ & 5.0 & pg/mL/day & Baseline TNF-$\alpha$ synthesis & Assumed - Physiologically informed & Physiological range \\
+$k_{\mathrm{deg},\mathrm{TNF}}$ & 8.0 & 1/day & TNF-$\alpha$ degradation ($t_{1/2}$ \textasciitilde{} 2h) & Assumed - Physiologically informed & Physiological range \\
+$E_{\mathrm{max},\mathrm{TNF}}$ & 200 & fold & Max TNF-$\alpha$ increase & Project tuning; fitted dataset not documented & Project amplitude choice; no matched fit documented \\
+$\beta_0$ & -0.5 & — & Logistic intercept & Project tuning; independent fit not documented & Tuned to FDA label, section 5.1 \cite{ref22} (\textasciitilde{}56\% CRS at dose 1) \\
+$\beta_1$ & 1.8 & — & log($R_{\mathrm{CAB,peak}}$) coefficient & Project tuning; independent fit not documented & Tuned \\
+$\beta_2$ & -1.5 & — & Dose number coefficient (attenuation) & Project tuning; independent fit not documented & Tuned to FDA label, section 5.1 \cite{ref22} (56\% → 2.8\%) \\
+\end{longtable}
+\endgroup
+\end{landscape}
+\clearpage
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-12\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\tablecontentwidth}>{\raggedright\arraybackslash}p{0.07\tablecontentwidth}>{\raggedright\arraybackslash}p{0.09\tablecontentwidth}>{\raggedright\arraybackslash}p{0.22\tablecontentwidth}>{\raggedright\arraybackslash}p{0.27\tablecontentwidth}>{\raggedright\arraybackslash}p{0.23\tablecontentwidth}}
+\caption{Fatigue model parameters}\label{tab:fatigue-parameters}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Unit} & \textbf{Description} & \textbf{Method} & \textbf{Source} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$k_{\mathrm{in}}$ & 0.12 & 1/day & Fatigue accumulation rate & Project tuning; independent fit not documented & Tuned to \textasciitilde{}20\% incidence \\
+$k_{\mathrm{out}}$ & 0.1 & 1/day & Fatigue resolution rate ($t_{1/2}$ \textasciitilde{} 7 days) & Project tuning; independent fit not documented & Tuned \\
+$EC_{50,\mathrm{fatigue}}$ & 10.0 & burden units & Immune burden EC50 & Project tuning; independent fit not documented & Tuned \\
+$w_{\mathrm{cyt}}$ & 0.6 & — & Cytokine burden weight & Computational - Assumed weighting parameter & Tuned \\
+$w_{\mathrm{act}}$ & 0.4 & — & T-cell activation burden weight & Computational - Assumed weighting parameter & Tuned \\
+Grade 1 threshold & 0.3 & score units & Mild fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \cite{ref22} (85\% of cases) \\
+Grade 2 threshold & 2.0 & score units & Moderate fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \cite{ref22} (14\% of cases) \\
+Grade 3 threshold & 5.0 & score units & Severe fatigue cutoff & Project assumption; FDA label provides clinical context & Tuned to \cite{ref22} (1.4\% of cases) \\
+\end{longtable}
+\par\smallskip\noindent\textit{Source clarification:} The fatigue thresholds and 85/14/1.4\% grade distribution are project assumptions, not a grade-specific distribution verified in the FDA label. The label reports fatigue in 20\% of patients and grade 3--4 fatigue in 1.4\% of patients \cite{ref22}.
+\endgroup
+\end{landscape}
+\clearpage
+\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-10\tabcolsep\relax}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.21\tablecontentwidth}>{\raggedright\arraybackslash}p{0.24\tablecontentwidth}>{\raggedright\arraybackslash}p{0.23\tablecontentwidth}>{\raggedright\arraybackslash}p{0.17\tablecontentwidth}>{\raggedright\arraybackslash}p{0.15\tablecontentwidth}}
+\caption{Clinical validation targets and model predictions}\label{tab:validation-targets}\\
+\toprule
+\textbf{Endpoint} & \textbf{Clinical Data} & \textbf{Model Output} & \textbf{Type of Data} & \textbf{Source} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Endpoint} & \textbf{Clinical Data} & \textbf{Model Output} & \textbf{Type of Data} & \textbf{Source} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+$C_{\mathrm{max}}$ (2.5 mg) & 0.674 µg/mL & \textasciitilde{}0.75 µg/mL & Clinical - Human & \cite{ref22} \\
+$C_{\mathrm{max}}$ (10 mg) & 2.34 µg/mL & \textasciitilde{}3.0 µg/mL & Clinical - Human & \cite{ref22} \\
+CRS onset & \textasciitilde{}14 hours & \textasciitilde{}13.5 hours & Clinical - Human & \cite{ref22} \\
+CRS at dose 1 & 56\% & \textasciitilde{}38\% & Clinical - Human & \cite{ref22} \\
+CRS attenuation & 56\% → 2.8\% & 38\% → 3\% & Clinical - Human & \cite{ref22} \\
+Fatigue incidence / severe fatigue & 20\% overall; 1.4\% grade 3--4 & Previous grade-distribution comparison not independently validated & Human clinical label & \cite{ref22} \\
+\end{longtable}
+\endgroup
+\clearpage
+
+% Extended proposed-model parameter audit is a separate review document until approval.
