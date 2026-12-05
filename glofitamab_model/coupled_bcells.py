@@ -64,10 +64,9 @@ def _exchange(dy, concentrations, index, flow, partition, volumes):
     dy[1:, index] += flux / volumes[1:]
 
 
-def _rhs(t, state, p, infusion):
-    y = state[:-1].reshape(3, len(LOCAL))
+def _local_reactions(t, y, p, vol, normal_supply):
+    """Apply the same volumetric reactions in well-mixed sites or tumor grid cells."""
     dy = np.zeros_like(y)
-    vol = np.asarray(p.volumes)
     for site, row in enumerate(y):
         d = dy[site]
         d[:len(STATES)] = binding_rhs(t, row, p.binding)
@@ -82,7 +81,7 @@ def _rhs(t, state, p, infusion):
         d[I["post"]] = p.desensitization * active - recover
         for j, pop in enumerate(POPULATIONS):
             count = row[I[pop]]
-            births = p.normal_supply[site] if j == 0 else p.malignant_growth * count
+            births = normal_supply[site] if j == 0 else p.malignant_growth * count
             # Each population draws on the same finite active-effector capacity.
             kills = p.kill_capacity * active * bridges[j] / denominator
             hazard = (kills / count if count > 0 else 0.) + (p.normal_turnover if j == 0 else 0.)
@@ -99,12 +98,26 @@ def _rhs(t, state, p, infusion):
         for j, name in enumerate(("IL6_excess", "TNF_excess")):
             d[I[name]] = (p.cytokine_yield[j] * active * signal / (1000 * vol[site])
                           - p.cytokine_decay[j] * row[I[name]])
+    return dy
+
+
+def _rhs(t, state, p, infusion, grid, absent):
+    y = state[:-1].reshape(-1, len(LOCAL)).copy()
+    # A population with no initial cells, supply, or migration is an invariant
+    # zero. Keep numerical Jacobian probes off these physically absent states.
+    y[absent] = 0.
+    vol = np.asarray(p.volumes) if grid is None else grid.volumes
+    supply = p.normal_supply if grid is None else grid.normal_supply
+    dy = _local_reactions(t, y, p, vol, supply)
     eliminated = p.clearance * y[0, I["D"]]
     dy[0, I["D"]] += (infusion - eliminated) / vol[0]
     dy[0, I["drug_lost"]] += eliminated
-    _exchange(dy, y[:, I["D"]], I["D"], p.flow, p.partition, vol)
-    for j, name in enumerate(("IL6_excess", "TNF_excess")):
-        _exchange(dy, y[:, I[name]], I[name], p.cytokine_flow[j], (1., 1.), vol)
+    if grid is None:
+        _exchange(dy, y[:, I["D"]], I["D"], p.flow, p.partition, vol)
+        for j, name in enumerate(("IL6_excess", "TNF_excess")):
+            _exchange(dy, y[:, I[name]], I[name], p.cytokine_flow[j], (1., 1.), vol)
+    else:
+        grid.transport(dy, y, p)
     rise = p.temperature_gain * np.log1p(max(0., y[0, I["IL6_excess"]]) / p.il6_baseline)
     delta = state[-1] - p.temperature_baseline
     return np.r_[dy.ravel(), p.tracking * (rise - delta) - p.relaxation * delta]
@@ -117,11 +130,15 @@ def simulate(p, times, normal, malignant, resting, infusions=(), crs_mapping=Non
     simulated interval. Optional calibrated crs_mapping receives the output dict
     and returns study-specific risk(s) for the supplied trajectory.
     """
+    return _simulate(p, times, normal, malignant, resting, infusions, crs_mapping, None)
+
+
+def _simulate(p, times, normal, malignant, resting, infusions, crs_mapping, grid):
     times = np.asarray(times, dtype=float)
     if times.ndim != 1 or len(times) < 2 or not np.isfinite(times).all() or np.any(np.diff(times) <= 0):
         raise ValueError("Supply increasing finite sample times")
-    vol = np.asarray(p.volumes)
-    y = np.zeros((3, len(LOCAL)))
+    vol = np.asarray(p.volumes) if grid is None else grid.volumes
+    y = np.zeros((len(vol), len(LOCAL)))
     for name, counts, density, receptor in (
         ("normal", normal, p.cd20[0], "R20_normal"),
         ("malignant", malignant, p.cd20[1], "R20_malignant"),
@@ -130,8 +147,18 @@ def simulate(p, times, normal, malignant, resting, infusions=(), crs_mapping=Non
         counts = np.asarray(counts, dtype=float)
         if counts.shape != (3,) or not np.isfinite(counts).all() or (counts < 0).any():
             raise ValueError(f"Invalid initial {name} counts")
+        if grid is not None:
+            counts = grid.split_extensive(counts)
         y[:, I[name]] = counts
         y[:, INDEX[receptor]] = counts * density / (MOLECULES_PER_NMOL * vol)
+    absent = np.zeros_like(y, dtype=bool)
+    supply = np.asarray(p.normal_supply) if grid is None else grid.normal_supply
+    for pop in POPULATIONS:
+        missing = y[:, I[pop]] == 0
+        if pop == "normal":
+            missing &= supply == 0
+        indices = [I[pop], *(I[f"{name}_{pop}"] for name in ("R20", "X1", "X2", "S", "L"))]
+        absent[np.ix_(missing, indices)] = True
     segments = {times[0], times[-1]}
     schedule = []
     for start, duration, amount in infusions:
@@ -149,19 +176,25 @@ def simulate(p, times, normal, malignant, resting, infusions=(), crs_mapping=Non
         rate = sum(rate for a, b, rate in schedule if a <= start < b)
         mask = (times > start) & (times <= end)
         sample = np.union1d(times[mask], [end])
-        sol = solve_ivp(_rhs, (start, end), state, args=(p, rate), method="BDF",
+        sol = solve_ivp(_rhs, (start, end), state, args=(p, rate, grid, absent), method="BDF",
+                        jac_sparsity=None if grid is None else grid.sparsity,
                         t_eval=sample, rtol=1e-7, atol=1e-11)
         if not sol.success:
             raise RuntimeError(sol.message)
         data[mask] = sol.y[:, :mask.sum()].T
         state = sol.y[:, -1]
-    sites = data[:, :-1].reshape(len(times), 3, len(LOCAL))
+    local = data[:, :-1].reshape(len(times), len(vol), len(LOCAL))
+    sites = local if grid is None else grid.aggregate(local)
     out = {name: sites[:, :, i] for name, i in I.items()}
     out.update(days=times, temperature=data[:, -1], blood_IL6=p.il6_baseline + out["IL6_excess"][:, 0],
                total_B=(out["normal"] + out["malignant"]).sum(axis=1),
                tumor_load=out["malignant"].sum(axis=1))
     for pop in POPULATIONS:
         out[f"bridges_{pop}"] = out[f"S_{pop}"] + out[f"L_{pop}"]
+    if grid is not None:
+        out.update(tumor_x_mm=grid.x, tumor_normal=local[:, 2:, I["normal"]],
+                   tumor_malignant=local[:, 2:, I["malignant"]],
+                   tumor_free_drug=local[:, 2:, I["D"]])
     if crs_mapping is not None:
         risk = np.asarray(crs_mapping(out), dtype=float)
         if not np.isfinite(risk).all() or ((risk < 0) | (risk > 1)).any():
