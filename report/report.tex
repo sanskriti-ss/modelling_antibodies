@@ -15,51 +15,46 @@
 \captionsetup{font=small,labelfont=bf}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{3em}
-\title{Modelling glofitamab antibody therapy dynamics to reduce CRS risk}
+\title{Modeling glofitamab bispecific antibody therapy dynamics for minimizing toxicity and other side effects while maintaining efficacy}
 \author{}
 \date{\today}
 \begin{document}
 \maketitle
 \section*{Abstract}
 
-Bispecific antibody therapies enable a strongly targeted immune activation against tumor cells, but are often limited by severe toxicities arising from poorly understood links between drug exposure, immune activation, and downstream cytokine dynamics. 
-We replicated and built on models from multiple papers, using a mechanistic and computational framework to study bispecific antibody behavior, with a focus on Glofitamab, a CD20CD3 T-cell engaging therapy used in lymphoma treatment. 
+Bispecific antibody therapies enable a strongly targeted immune system activation against tumor cells, but dosing protocols are often limited by severe toxicities (CRS -- cytokine storm, fever and chills) and other side effects (weight loss, fatigue) arising primarily from poorly understood links between drug exposure, immune activation, and downstream cytokine dynamics. Building on previously published models, we developed a new mechanistic model and simulation framework for studying bispecific antibody mode of action and its deleterious side effects. Our focus is on Glofitamab, a CD20-CD3 T-cell engaging therapy used in DLBCL lymphoma treatment.
 \par\medskip
 
-Our simulations demonstrate that CD20-bound antibody persists and bridged complexes continue to accumulate after free antibody is removed at two hours, while varying the dose limits systemic T-cell activation. The modeled step-up regimen lowered predicted first-dose CRS risk while retaining the majority of the cumulative complex exposure. In addition, we propose an IL-6 centered weight loss mechanism in which treatment associated inflammatory signaling contributes to both fat loss and lean mass loss through anorexia, adipose lipolysis/browning, and skeletal muscle catabolism, distinguishing short term cytokine driven appetite suppression from longer term cachexia like tissue wasting, providing a basis for future modeling and experimental validation. 
-Overall, this work establishes a reproducible and mechanistic framework for analyzing bispecific antibody therapies and offers quantitative insights for optimizing Glofitamab dosing strategies to balance efficacy (calculated by using a well-supported proxy) and toxicity.
-
+Our simulations demonstrate that \ensuremath{\sim}2 hours after infusion initiation free antibody is removed, but CD20-bound antibody persists and bridged complexes with CD3 continue to accumulate. Decreasing the first glofitamab dose from 2.5 mg to 1.0 mg lowered the T-cell activation predicted by our model. This first-dose reduction lowered predicted first-dose CRS (cytokine storm) risk while retaining the majority of the cumulative complex exposure. For depicting weight loss, we propose an IL-6 centered mechanism in which treatment associated inflammatory signaling contributes to both fat loss and lean mass loss through anorexia, adipose lipolysis/browning, and skeletal muscle catabolism. This is distinguished from short term cytokine driven appetite suppression due to longer term cachexia like tissue wasting. Overall, this work establishes a reproducible and mechanistic framework for analyzing a variety of bispecific antibody therapies, as well as optimizing Glofitamab dosing strategies that balance efficacy (calculated by using a well-supported proxy) and toxicity.
 \par\medskip
 
 \section{Introduction}
 
-\subsection{Bispecific Antibodies and Glofitamab Mechanism}
+\subsection{Bispecific Antibodies and Glofitamab Mechanisms}
 
-Bispecific antibodies, such as Glofitamab, represent a rapidly advancing class of targeted therapeutics that simultaneously bind two distinct targets and enable interaction between immune effector cells and tumor cells. 
-Glofitamab is a 2:1 bispecific monoclonal antibody commonly used to treat types of B-cell lymphomas, a class of cancers originating in B lymphocytes that can affect lymph nodes, blood, bone marrow, the central nervous system, bones, and other tissues. It functions by simultaneously binding CD20 on B cells and CD3 on T-cells, bringing them into close proximity and creating a ternary complex. 
-This interaction creates a physical link between tumor cells and T-cells, leading to targeted T-cell-mediated cytotoxicity. However, once formed, this structure also forces abnormal T-cell activation that bypasses normal mechanisms of immune regulation, triggering a rapid release of inflammatory cytokines and putting the patient at risk of CRS.
+Bispecific antibodies represent a rapidly advancing class of targeted therapeutics that simultaneously bind two distinct targets and enable interaction between immune effector (killing) and tumor cells. Glofitamab is a 2:1 bispecific monoclonal antibody commonly used to treat diffuse large B cell lymphoma (DLBCL), an aggressive blood cancer originating in B lymphocytes that grow abnormally in lymph nodes and otherwise deleteriously affect blood, bones, bone marrow, the CNS, and other tissues. It functions by simultaneously binding CD20 on B cells and CD3 on T-cells, bringing them into close proximity and creating a ternary complex. This interaction creates a physical link between tumor cells and T-cells, leading to targeted T-cell-mediated cytotoxicity. However, once formed, this structure also forces abnormal T-cell activation that bypasses normal mechanisms of immune regulation, triggering a rapid release of inflammatory cytokines and putting the patient at risk of cytokine release syndrome (CRS) and other side effects.
 \par\medskip
 
-\subsection{Cytokine Release Syndrome and Cytokine Dynamics}
+\subsection{CRS and Cytokine Dynamics}
 
-CRS is a systemic inflammatory response which commonly follows immune-based therapies such as bispecific antibodies. As a result, CRS represents a major clinical limitation, motivating the need for predictive and mechanistic modeling approaches. Interleuking-6 (IL-6) often serves as a key clinical biomarker of CRS severity. Previous studies have shown that cytokine release in CD3 T-cell engager therapies is directly tied to immune activation mechanisms rather than just drug concentration \cite{ref1}. Similarly, CAR T-cell modeling work shows that cytokine production depends on activated immune cell populations and their interactions \cite{ref2}.
+CRS is a dynamical systemic inflammatory (cytokine storm) response which commonly follows immune-based therapies such as with mono- and bispecific antibodies. To study these severe treatment responses, several groups have proposed predictive mechanistic pharmacokinetic (PK) and/or pharmacodynamic (PD) kinetic modeling approaches \cite{ref1,ref2}. Kinetic modeling studies have shown that cytokine release in CD3 T-cell engager therapies is directly tied to immune activation mechanisms rather than just drug concentration \cite{ref1}. Similarly, CAR T-cell modeling shows that cytokine production depends on activated immune cell populations and their interactions \cite{ref2}.
 \par\medskip
 
-IL-6 levels typically rise sharply and then decrease as the cytokine is cleared from the bloodstream. The peak level of IL-6 is especially important, since it is closely linked to the severity of CRS. Clinical evidence supports this, noting that “real-time interleukin-6 (IL-6) kinetics predict cytokine release syndrome (CRS) \cite{ref3}”. Importantly, CRS severity is more strongly related to the peak level of immune activation (i.e., ternary complex concentration) rather than the total amount of drug given.
+Interleuking-6 (IL-6) often serves as a key clinical biomarker of CRS severity. IL-6 levels typically rise sharply and then decrease as the cytokine is cleared from the bloodstream. The peak level of IL-6 is especially important, since it is closely linked to the severity of CRS. Clinical evidence supports this, noting that “real-time interleukin-6 (IL-6) kinetics predict cytokine release syndrome (CRS) \cite{ref3}”. Importantly, CRS severity is more strongly related to the peak level of immune activation (i.e., ternary complex concentration) than total drug given.
 \par\medskip
 
-While important for anti-tumor efficacy, these processes can result in significant toxicity when dysregulated. As such, understanding and predicting cytokine dynamics is critical for optimizing therapeutic dosing strategies that balance efficacy and side effect risk mitigation.
+While important for anti-tumor efficacy, these processes can result in significant toxicity when dysregulated. As such, understanding and accurately predicting cytokine dynamics is critical for optimizing therapeutic dosing strategies that balance efficacy and side effect risk mitigation.
 \par\medskip
 
-Although IL-6 is commonly used as the primary biomarker for CRS, it does not always fully capture the severity of the immune response. More recent studies suggest that other cytokines, particularly IL-10 and interferon-gamma (IFN-γ), may be better indicators depending on the therapy being used. For example, one paper states that “IL-6 trended with CRS for mosunetuzumab tebentafusp and tarlatamab, but IL-10 and IFN-γ better trended with CRS for glofitamab and elranatamab \cite{ref8}”. Mechanistically, Glofitamab induces a rapid pharmacodynamic response that is characterized by early T-cell activation and cytokine release, with IFN-γ and IL-10 appearing to be the cytokines most closely aligned with CRS onset. In a phase 1 study, Glofitamab caused dose-dependent induction of inflammatory cytokines right after the first infusion with IFN-γ peaking at the end of infusion, whereas IL-6 peaks later at approximately six hours after infusion. IL-10 was also rapidly induced alongside these early cytokines, indicating that it participates in the initial immune activation phase rather than only a delayed regulatory response. This supports the conclusion that IFN-γ and IL-10 are a better fit for modeling glofitamab-driven CRS, since these cytokines more directly reflect early T-cell activation phases rather than the later downstream signal of the macrophage-amplified inflammatory cascade \cite{ref8}. This shows that CRS should not be treated as a single-cytokine problem, but rather as a system involving multiple interacting cytokines. 
+Although IL-6 is commonly used as the primary biomarker for CRS, it does not always fully capture the severity of the immune response. More recent studies suggest that other cytokines, particularly IL-10 and interferon-gamma (IFN-γ), may be better indicators depending on the antibody therapy being used. For example, one study reports that “IL-6 trended with CRS for mosunetuzumab tebentafusp and tarlatamab, but IL-10 and IFN-γ better trended with CRS for glofitamab and elranatamab \cite{ref8}”. Mechanistically, Glofitamab induces a rapid PD response characterized by early T-cell activation and cytokine release, with IFN-γ and IL-10 appearing to be most closely aligned with CRS onset. In a phase 1 study, Glofitamab caused dose-dependent induction of inflammatory cytokines soon after beginning the first infusion, with IFN-γ peaking at the end of the infusion. In contrast, IL-6 peaks \ensuremath{\sim}6 hours after infusion. IL-10 was also rapidly induced alongside these early cytokines, indicating that it participates in the initial immune activation phase rather than only a delayed regulatory response. This supports IFN-γ and IL-10 as important components for modeling glofitamab-driven CRS. These cytokines more directly reflect early T-cell activation phases rather than later downstream signaling of the macrophage-amplified inflammatory cascade \cite{ref8}, suggesting that CRS should not be treated as a single-cytokine problem, but rather as a subsystem of multiple interacting cytokines.
 \par\medskip
 
 
 
-\subsection{Mechanistic Models of Bispecific and Multivalent Binding}
+\subsection{Mechanistic Submodels of Bispecific and Multivalent Binding}
 \label{sec:mechanistic-binding}
 
-Mechanistic models of bispecific and multivalent binding are necessary in order for us to construct realistic ODEs. These include mass-action kinetics, avidity, and quasi-equilibrium approximations. Mass-action ODE models provide a detailed mechanistic framework for describing antibody-receptor interactions at the cellular level. Ray et al. \cite{ref4} developed a mechanistic computational framework to compare monospecific antibodies with bispecific antibodies that can bind two distinct receptor targets simultaneously, focusing on a representative bispecific design (BS1) targeting IL-6 and IL-8 receptor systems. Using this setup, they argue that bispecific binding can produce more efficient functional engagement than monospecific approaches because a single molecule can coordinate interactions across two receptor types rather than acting independently on one target at a time. A key extension of mass-action frameworks is the incorporation of multivalent binding and avidity effects. Rhoden et al. \cite{ref5} combine a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell based receptor occupancy experiments to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity (sometimes by orders of magnitude). Ng and Bauer \cite{ref6} utilize a QE binding model which is implemented using DAEs instead of kinetic ODEs. The authors assume fast binding in kinetics equilibrates instantly in relation to the PK processes. The processes are then separated into two timescales, slow (in cases such as drug distribution, elimination, and receptor turnover) and fast (such as drug-receptor binding).
+Ray et al. \cite{ref4} developed a model for simultaneous binding of monospecific with bispecific antibodies for two distinct receptor targets, focusing on a representative bispecific design (designated BS1) targeting IL-6 and IL-8. Using this setup, they argue that bispecific binding can produce more efficient functional engagement than monospecific approaches because a single molecule can coordinate interactions across two receptor types, rather than acting independently on one target at a time. Rhoden et al. \cite{ref5} combined a mechanistic mass action ODE model of multivalent/bispecific binding with quantitative cell-based receptor occupancy incorporating multivalent binding and avidity effects. This model was used to explain how antigen density and the expression ratio of two targets on the same cell can make “effective binding” differ dramatically from 1:1 monovalent affinity, sometimes by orders of magnitude. Ng and Bauer \cite{ref6} utilized a mixed time-scales model implemented using the Michaelis-Menten quasi-steady state assumption (QSSA) [DiStefano 2023], where fast binding kinetics equilibrates instantly in relation to much slower PK processes, the latter representing drug distribution, elimination, and receptor turnover. This model type captures overall system-level drug distribution and links exposure to downstream effects.
 \par\medskip
 
 More detail on the accompanying literature review can be found in Appendix~\ref{app:modeling-frameworks}--\ref{app:weight-loss}.
@@ -68,59 +63,44 @@ More detail on the accompanying literature review can be found in Appendix~\ref{
 \subsection{Summary and Research Gap}
 
 
-Together, these studies demonstrate that bispecific antibody behavior is governed not only by binding affinity, but also by multivalent interactions, structural geometry, and the separation of biological timescales. 
-Mechanistic mass-action models provide detailed descriptions of binding dynamics at the receptor level, while QE-based approaches improve tractability by approximating fast binding processes. 
-In parallel, PK/PD models work to capture system-level drug distribution and link exposure to downstream effects.
+Together, these studies demonstrate that bispecific antibody dynamics are governed not only by binding affinity, and by multivalent interactions, structural geometry – modeled as PD effects; in parallel with much slower PK dynamics downstream, by separation of biological timescales for effective modeling.
 \par\medskip
 
-However, these models are not able to capture the full cascade, from molecular binding events, to clinically relevant outcomes. 
-In particular, existing models rarely include integrating multivalent binding, immune activation, and cytokine-mediated toxicity within a unified framework. 
-As a result, the link between early binding dynamics and downstream clinical effects such as CRS remain insufficiently characterized.
+These models do not fully capture the dynamics of all major clinically relevant outcomes. The connections to downstream clinical effects like CRS, fatigue and weight gain remain insufficiently characterized, our goal in this work.
 \par\medskip
 
-This gap motivates the development of an integrated framework capable of connecting receptor-level interactions, pharmacokinetics, and immune-driven toxicity, enabling a more complete understanding of bispecific antibody therapies.
-\par\medskip
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/proposed_framework.pdf}
-\caption{Our proposed framework for our mechanistic PK/PD model linking drug pharmacokinetics, ternary complex formation, cytokine release, normal and malignant B-cell dynamics, and tumor dynamics based on the simplified IL-6 model and separated ODE system.}
+\caption{Our proposed compartmental model for our mechanistic PK/PD model linking drug pharmacokinetics, ternary complex formation, cytokine release, normal and malignant B-cell dynamics, and tumor dynamics based on the simplified IL-6 model and separated ODE system.}
 \label{fig:original-00}
 \end{figure}
 
-\section{Methodology}
+\section{Modeling Methodology}
 
-\subsection{Model Selection and Framework}
+\subsection{New Model Development Extended from Literature Models}
 
-Our methodology is designed to be Python-heavy, reproducible, and directly useful for building and analyzing candidate models for Glofitamab. We collected peer reviewed literature covering the three types of models described in the introduction, and from each selected work we analyzed and replicated the mechanistic models including state variables, processes, parameters, and assumptions.
-\par\medskip
-
-We then replicated the models in our literature review with a Python implementation. To formalize this process, we replicated representative mechanistic models from the literature and validated our implementations by reproducing published results. With these results in mind, we conducted further research and developed a best candidate model for Glofitamab that can mechanistically explain real world effects. Simulink was used to model and test the results of clinical side effects for this drug.
-\par\medskip
-
-Using the model, effects such as infusion reactions and cytokine disturbances can then be tested and simulated in vitro. 
-Our research seeks to analyze and minimize the most common effects such as CRS and fatigue.
+Fig.~\ref{fig:original-00} consolidates the essential features of these candidate models, extended to implement additional connectivity for mechanistically explain real world drug side effects. Matlab-Simulink was used to implement the Fig.~\ref{fig:original-00} model and thereby explore glofitamab and its downstream effects dynamics for maintenance drug efficacy and minimizing side effects. Fig.~\ref{fig:original-00} model development follows below.
 \par\medskip
 
 \subsection{Mass-Action Binding Model Replication}
 
-To validate the mass-action modeling framework, we replicated the BS1 bispecific antibody model from \cite{ref4}. 
-All simulations were implemented in MATLAB Simulink using continuous-time ODE integration, with a Step block imposing antibody washout at t = 2 hours. 
-The BS1 model describes a 1:1 bispecific antibody targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one receptor forms a binary complex, which then cross-links to the second to form a stable ternary complex.
+We replicated the BS1 bispecific antibody model from \cite{ref4} in Python. To simulate washout, we fixed the free antibody concentration at 100 nM for the first two hours. Then, we set it to zero for the rest of the four hours, while continuing the reaction simulation of the existing complexes. The BS1 model describes a 1:1 bispecific antibody targeting IL-6R and IL-8R via sequential binding: monovalent engagement of one receptor forms a binary complex, which then cross-links to the second to form a stable ternary complex.
 \par\medskip
 
 \subsection{Extension to Glofitamab (2:1 Bispecific Architecture)}
 
-Current models in the literature suggest that higher receptor occupancy does not necessarily increase the amount of ternary complex formed. Ray et al. \cite{ref4}, using a mechanistic model informed by experimental binding data, predicted that excess BS1 can favor binary complexes over receptor cross-linking. Schropp et al. \cite{ref20} predicted a bell-shaped relationship between bispecific antibody concentration and ternary-complex concentration, which was consistent with published in vitro evidence they discussed in their paper. These earlier studies motivate distinguishing total binding from target bridging in our glofitamab model, without assuming that the same concentration dependence applies to its 2:1 architecture.
+Ray et al. \cite{ref4}, using a mechanistic bispecific Ab model informed by experimental binding data, predicted that excess BS1 can favor binary complexes over receptor cross-linking. Schropp et al. \cite{ref20} predicted a bell-shaped relationship between bispecific antibody concentration and ternary-complex concentration, which was consistent with published in vitro evidence discussed in their paper. These earlier studies motivate distinguishing total binding from target bridging in our glofitamab model, without assuming that the same concentration dependence applies to its 2:1 architecture. Both models suggest that higher receptor occupancy does not necessarily increase the amount of ternary complex formed.
 \par\medskip
 
-The ODE framework was extended to Glofitamab, a 2:1 bispecific antibody with two obinutuzumab-derived CD20 arms and one CD3ε arm. This asymmetric architecture enables bivalent anchoring to tumor B-cells prior to T-cell recruitment — a mechanism absent from the 1:1 model and central to both Glofitamab’s efficacy and its improved CRS profile. The model was expanded from three to five binding states: (1) Monovalent B-Cell (CD20-Ab); (2) Bivalent B-Cell Anchor (CD20-Ab-CD20); (3) Monovalent T-Cell (CD3-Ab); (4) Monovalent Synapse (CD20-Ab-CD3); and (5) Fully Locked Synapse (CD20-Ab-CD20-CD3). The Ray et al. unit conversion factor α = 8.3 × 10\textsuperscript{−}\textsuperscript{7} nM/(\#/cell) was applied throughout. Parameters are given in \emph{Table~\ref{tab:glofitamab-binding}}.
+We extended these models to glofitamab, a 2:1 bispecific antibody with two arms that bind CD20 on B cells and one arm that binds CD3ε on T cells. This asymmetric architecture enables bivalent anchoring to tumor B-cells prior to T-cell recruitment — a mechanism absent from the 1:1 model and central to both Glofitamab’s efficacy and an improved CRS profile. The model was expanded from three to five binding states: (1) monovalent B-Cell (CD20-Ab); (2) bivalent B-Cell anchor (CD20-Ab-CD20); (3) monovalent T-Cell (CD3-Ab); (4) monovalent synapse (CD20-Ab-CD3); and (5) fully locked synapse (CD20-Ab-CD20-CD3). The Ray et al. unit conversion factor α = 8.3 × 10\textsuperscript{−}\textsuperscript{7} nM/(\#/cell) was applied throughout. Parameters are given in \emph{Table~\ref{tab:glofitamab-binding}}.
 \par\medskip
 
 
 \begin{equation}
 \begin{aligned}
-\frac{d[R_B\cdot Ab]}{dt} &= k_{\mathrm{on},B}[R_B][Ab]-k_{\mathrm{off},B}[R_B\cdot Ab]\\ &\quad-k_{\mathrm{on},B^{*}}[R_B][R_B\cdot Ab]+k_{\mathrm{off},B^{*}}[R_B\cdot Ab\cdot R_B]\\ &\quad-k_{\mathrm{on},T_{\mathrm{syn}}}[R_T][R_B\cdot Ab]+k_{\mathrm{off},T_{\mathrm{syn}}}[R_B\cdot Ab\cdot R_T].
+\frac{d[R_B\,Ab]}{dt} &= k_{\mathrm{on},B}[R_B][Ab]-k_{\mathrm{off},B}[R_B\,Ab]\\ &\quad-k_{\mathrm{on},B^{*}}[R_B][R_B\,Ab]+k_{\mathrm{off},B^{*}}[R_B\,Ab\,R_B]\\ &\quad-k_{\mathrm{on},T_{\mathrm{syn}}}[R_T][R_B\,Ab]+k_{\mathrm{off},T_{\mathrm{syn}}}[R_B\,Ab\,R_T].
 \end{aligned}
 \label{eq:glofit-binary-b}
 \end{equation}
@@ -128,7 +108,7 @@ The ODE framework was extended to Glofitamab, a 2:1 bispecific antibody with two
 
 \begin{equation}
 \begin{aligned}
-\frac{d[R_B\cdot Ab\cdot R_B]}{dt} &= k_{\mathrm{on},B^{*}}[R_B][R_B\cdot Ab]-k_{\mathrm{off},B^{*}}[R_B\cdot Ab\cdot R_B]\\ &\quad-k_{\mathrm{on},T_{\mathrm{syn}}}[R_T][R_B\cdot Ab\cdot R_B]\\ &\quad+k_{\mathrm{off},T_{\mathrm{syn}}}[R_B\cdot Ab\cdot R_B\cdot R_T].
+\frac{d[R_B\,Ab\,R_B]}{dt} &= k_{\mathrm{on},B^{*}}[R_B][R_B\,Ab]-k_{\mathrm{off},B^{*}}[R_B\,Ab\,R_B]\\ &\quad-k_{\mathrm{on},T_{\mathrm{syn}}}[R_T][R_B\,Ab\,R_B]\\ &\quad+k_{\mathrm{off},T_{\mathrm{syn}}}[R_B\,Ab\,R_B\,R_T].
 \end{aligned}
 \label{eq:glofit-anchor}
 \end{equation}
@@ -136,7 +116,7 @@ The ODE framework was extended to Glofitamab, a 2:1 bispecific antibody with two
 
 \begin{equation}
 \begin{aligned}
-\frac{d[R_T\cdot Ab]}{dt} &= k_{\mathrm{on},T}[R_T][Ab]-k_{\mathrm{off},T}[R_T\cdot Ab]\\ &\quad-k_{\mathrm{on},B_{\mathrm{syn}}}[R_B][R_T\cdot Ab]+k_{\mathrm{off},B_{\mathrm{syn}}}[R_B\cdot Ab\cdot R_T].
+\frac{d[R_T\,Ab]}{dt} &= k_{\mathrm{on},T}[R_T][Ab]-k_{\mathrm{off},T}[R_T\,Ab]\\ &\quad-k_{\mathrm{on},B_{\mathrm{syn}}}[R_B][R_T\,Ab]+k_{\mathrm{off},B_{\mathrm{syn}}}[R_B\,Ab\,R_T].
 \end{aligned}
 \label{eq:glofit-binary-t}
 \end{equation}
@@ -144,7 +124,7 @@ The ODE framework was extended to Glofitamab, a 2:1 bispecific antibody with two
 
 \begin{equation}
 \begin{aligned}
-\frac{d[R_B\cdot Ab\cdot R_T]}{dt} &= k_{\mathrm{on},T_{\mathrm{syn}}}[R_T][R_B\cdot Ab]+k_{\mathrm{on},B_{\mathrm{syn}}}[R_B][R_T\cdot Ab]\\ &\quad-\left(k_{\mathrm{off},T_{\mathrm{syn}}}+k_{\mathrm{off},B_{\mathrm{syn}}}\right)[R_B\cdot Ab\cdot R_T]\\ &\quad-k_{\mathrm{on},B^{*}}[R_B][R_B\cdot Ab\cdot R_T]\\ &\quad+k_{\mathrm{off},B^{*}}[R_B\cdot Ab\cdot R_B\cdot R_T].
+\frac{d[R_B\,Ab\,R_T]}{dt} &= k_{\mathrm{on},T_{\mathrm{syn}}}[R_T][R_B\,Ab]+k_{\mathrm{on},B_{\mathrm{syn}}}[R_B][R_T\,Ab]\\ &\quad-\left(k_{\mathrm{off},T_{\mathrm{syn}}}+k_{\mathrm{off},B_{\mathrm{syn}}}\right)[R_B\,Ab\,R_T]\\ &\quad-k_{\mathrm{on},B^{*}}[R_B][R_B\,Ab\,R_T]\\ &\quad+k_{\mathrm{off},B^{*}}[R_B\,Ab\,R_B\,R_T].
 \end{aligned}
 \label{eq:glofit-synapse}
 \end{equation}
@@ -152,23 +132,26 @@ The ODE framework was extended to Glofitamab, a 2:1 bispecific antibody with two
 
 \begin{equation}
 \begin{aligned}
-\frac{d[R_B\cdot Ab\cdot R_B\cdot R_T]}{dt} &= k_{\mathrm{on},T_{\mathrm{syn}}}[R_T][R_B\cdot Ab\cdot R_B]\\ &\quad+k_{\mathrm{on},B^{*}}[R_B][R_B\cdot Ab\cdot R_T]\\ &\quad-\left(k_{\mathrm{off},T_{\mathrm{syn}}}+k_{\mathrm{off},B^{*}}\right)[R_B\cdot Ab\cdot R_B\cdot R_T].
+\frac{d[R_B\,Ab\,R_B\,R_T]}{dt} &= k_{\mathrm{on},T_{\mathrm{syn}}}[R_T][R_B\,Ab\,R_B]\\ &\quad+k_{\mathrm{on},B^{*}}[R_B][R_B\,Ab\,R_T]\\ &\quad-\left(k_{\mathrm{off},T_{\mathrm{syn}}}+k_{\mathrm{off},B^{*}}\right)[R_B\,Ab\,R_B\,R_T].
 \end{aligned}
 \label{eq:glofit-locked}
 \end{equation}
 
-\emph{Equation~\ref{eq:glofit-binary-b} through Equation~\ref{eq:glofit-locked} extend the binding model to a 2:1 bispecific antibody, capturing sequential binding to CD20 and CD3 receptors and formation of higher-order synapse complexes}
+\emph{Eqs.~\ref{eq:glofit-binary-b}--\ref{eq:glofit-locked} extend the binding model to a 2:1 bispecific antibody, capturing sequential binding to CD20 and CD3 receptors and formation of higher-order synapse complexes}
 \par\medskip
 
-A key choice in the model is the asymmetric affinity: K\_d,CD20 = 1.0 nM vs. K\_d,CD3 = 30.0 nM. The weak CD3 affinity ensures that T-cell engagement is restricted to contexts where the antibody is already anchored to a tumor cell, reducing systemic T-cell stimulation. Given the importance, this constraint is directly encoded in the model parameters and visible in the simulation output.
+A key choice in the model is the asymmetric affinity: K\_d,CD20 = 1 nM vs. K\_d,CD3 = 30 nM. The weak CD3 affinity ensures that T-cell engagement is restricted to reactions where the antibody is already anchored to a tumor cell, reducing systemic T-cell stimulation. Given its importance, this constraint is directly encoded in the model parameters and visible in the simulation output.
 \par\medskip
 
-\subsection{Integration of PK/PD and QE Binding Frameworks}
+\subsection{Integration of PK/PD and QE Binding Submodels}
 
-The quasi-equilibrium binding component follows Ng and Bauer \cite{ref6}, and the target-mediated drug disposition framework follows Schropp et al. \cite{ref20}. Glofitamab is a 2:1 CD20xCD3 bispecific T-cell engager clinically approved for relapsed/refractory diffuse large B-cell lymphoma (DLBCL) \cite{ref22,ref26}. The model uses target-mediated drug disposition, ternary complex pharmacology, CRS risk prediction, and fatigue modeling to support dose optimization.
+The quasi-equilibrium (QE) binding submodel in our new model follows Ng and Bauer \cite{ref6}, and the target-mediated drug disposition framework follows Schropp et al. \cite{ref20}, as shown in Fig.~\ref{fig:glofitamab-mechanism-of-action}. Glofitamab is a 2:1 CD20xCD3 bispecific T-cell engager clinically approved for relapsed/refractory diffuse large B-cell lymphoma (DLBCL) \cite{ref22,ref26}. It uses target-mediated drug disposition, ternary complex pharmacology, CRS risk prediction, and fatigue modeling to support dose optimization.
 \par\medskip
 
-Glofitamab bridges CD20+ B cells (tumor) to CD3+ T-cells (effector) via a ternary complex (RCAB). The complex is pharmacologically active (triggers T-cell activation, cytokine release, and then tumor cell killing). The 2:1 format (two CD20 arms, one CD3 arm) has high tumor binding with (designed) weak CD3 affinity to reduce off-tumor activation while being effective at binding to tumours.
+We calculated the untreated starting levels of free CD20 and CD3 with the assumption that receptor synthesis balances degradation at initial conditions. Both receptor-concentrations are modelled freely after time = 0, so they can change after treatment begins.
+\par\medskip
+
+Glofitamab bridges CD20+ B cells (tumor) to CD3+ T-cells (effector) via a ternary complex (RCAB). The complex is pharmacologically active (triggers T-cell activation, cytokine release, and then tumor cell killing). The 2:1 format (two CD20 arms, one CD3 arm) has high tumor binding with (designed) weak CD3 affinity to reduce off-tumor activation, while still effective at binding to tumors.
 \par\medskip
 
 \begin{figure}[H]
@@ -180,7 +163,7 @@ Glofitamab bridges CD20+ B cells (tumor) to CD3+ T-cells (effector) via a ternar
 
 \subsection{Cytokine-PK/PD Coupled Modeling Framework}
 
-From a modeling standpoint, CRS reflects the fact that different biological processes occur on different timescales. Binding and ternary complex formation happen quickly (within minutes to hours), while pharmacokinetics, such as drug distribution and clearance, occur more slowly (over days). Because of this, many models assume quasi-equilibrium binding, where receptor interactions are treated as fast compared to PK processors \cite{ref6}. Cytokine production is then modeled as a nonlinear function of the ternary complex, while cytokine  clearance is typically first-order.
+From a modeling standpoint, CRS reflects the fact that different biological processes and their effects occur on different timescales. As noted above, binding and ternary complex formation happen quickly (within minutes to hours), while PK drug distribution and clearance, occur more slowly (over days), i.e. receptor interactions are treated as instantaneous compared to PK processors \cite{ref6}. Cytokine production is then modeled as a nonlinear saturation function (M-M function) of the ternary complex, while cytokine clearance is first-order. For IL-6,
 \par\medskip
 
 % Original web expression: dIL6dt = kprod ( 1+RTCEC50 + $R_{TC}$ ) - kclear IL6
@@ -191,10 +174,10 @@ From a modeling standpoint, CRS reflects the fact that different biological proc
 \label{eq:il6-response}
 \end{equation}
 
-\emph{Simplified $R_{TC}$-modulated IL-6 model based on a Hill-type cytokine framework from Lefèvre et al. \cite{ref1}}
+\emph{Simplified $R_{TC}$-modulated IL-6 model based on a M-M cytokine saturation \cite{ref1}}
 \par\medskip
 
-In Equation~\ref{eq:il6-response}, IL-6 represents the concentration of IL-6 in the bloodstream. The parameter k\textsubscript{prod} is the maximum rate at which activated immune cells produce IL-6, while $R_{TC}$ represents the concentration of the ternary complex responsible for activating T cells. The term EC\textsubscript{50} is the amount of ternary complex required to reach half of the maximum cytokine production rate, which introduces a nonlinear response. Finally, k\textsubscript{clear} represents the rate at which IL-6 is removed from circulation. Together, Equation~\ref{eq:il6-response} reflects how cytokine production increases with immune activation but eventually saturates, while clearance continuously reduces cytokine levels.
+In Equation~\ref{eq:il6-response}, IL-6 represents the concentration of IL-6 in the bloodstream. The parameter k\textsubscript{prod} is the maximum rate at which activated immune cells produce IL-6, while $R_{TC}$ represents the concentration of the ternary complex responsible for activating T cells. The EC\textsubscript{50} is the amount of ternary complex required to reach half maximum cytokine production rate and k\textsubscript{clear} is the fractional rate of IL-6 removal from circulation. Eq.~\ref{eq:il6-response} reflects how cytokine production increases with immune activation but eventually saturates, while clearance continuously reduces cytokine levels.
 \par\medskip
 
 To connect cytokine dynamics with drug behavior in the body, this model is coupled with pharmacokinetic equations \cite{ref20,ref21}. 
@@ -364,7 +347,7 @@ This supports the hypothesis that early immune activation is highly sensitive to
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig2_current_vs_optimized.pdf}
-\caption{Model predictions during the first 168 hours after a 2.5 mg reference first dose versus a proposed 1.0 mg first dose, using identical PK/PD parameters and the same modeled obinutuzumab pretreatment. Top left: ternary-complex (RCAB) concentration, with peak values marked. Top right: T-cell activation on a 0--1 scale; dotted vertical lines indicate the time to half of each simulated activation peak. Bottom left: IL-6 concentration and baseline, with the predicted reduction in peak IL-6 indicated. Bottom right: probabilities of any-grade CRS (grades 1--4), grade 1 alone, grade $\geq 2$ (grades 2--4), and grade $\geq 3$ (grades 3--4); cumulative categories overlap and should not be added. Clinical severity terminology follows Lee et al. \cite{lee2019}. The smaller first dose produces lower predicted complex formation, activation, IL-6 release, and CRS probabilities. Only the first-dose week is simulated here; later maintenance doses are outside this comparison.}
+\caption{Model predictions during the first 168 hours after a 2.5 mg reference first dose of glofitamab versus a proposed 1.0 mg first dose, using identical PK/PD parameters and the same modeled pretreatment as in Figure~\ref{fig:fig1-first-dose-sweet-spot}. Top left: ternary-complex (RCAB) concentration, with peak values marked. Top right: T-cell activation on a 0--1 scale; dotted vertical lines indicate the time to half of each simulated activation peak. Bottom left: IL-6 concentration and baseline, with the predicted reduction in peak IL-6 indicated. Bottom right: probabilities of any-grade CRS (grades 1--4), grade 1 alone, grade $\geq 2$ (grades 2--4), and grade $\geq 3$ (grades 3--4); cumulative categories overlap and should not be added. Clinical severity terminology follows Lee et al. \cite{lee2019}. The smaller first dose produces lower predicted complex formation, activation, IL-6 release, and CRS probabilities. Only the first-dose week is simulated here; later maintenance doses are outside this comparison.}
 \label{fig:fig2-current-vs-optimized}
 \end{figure}
 
@@ -387,7 +370,7 @@ Furthermore, the model reveals a significant relationship between drug dosage an
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/fig3_ramp_comparison.pdf}
-\caption{Model-predicted outcomes for six glofitamab dosing ramps, shown in the same row order across all panels. Left: any-grade CRS probability (grades 1--4). Center: grade $\geq 2$ CRS probability (grades 2--4), using the severity terminology of Lee et al. \cite{lee2019}. Right: cumulative RCAB AUC, normalized to the highest value across the six regimens; the dotted line marks 95\% of that maximum. RCAB AUC is an efficacy proxy, not a prediction of tumor-cell depletion. Row labels give successive doses in mg. The reference ramp is 2.5 mg on day 7 and 10 mg on day 14, followed by 30 mg maintenance. The flat and aggressive regimens start with 30 or 10 mg on day 7; gentler and slower ramps use priming doses on days 7, 14, and 21, while the ultra-slow ramp adds a day-10 dose. Every regimen receives ten 30 mg maintenance doses every 21 days, starting 14 days after its last priming dose, with the same modeled obinutuzumab pretreatment. Lower starting doses reduce predicted first-dose CRS risk while retaining high relative RCAB exposure. All bars represent model predictions.}
+\caption{Model-predicted outcomes for six glofitamab dosing ramps, shown in the same row order across all panels. Left: any-grade CRS probability (grades 1--4). Center: grade $\geq 2$ CRS probability (grades 2--4), using the severity terminology of Lee et al. \cite{lee2019}. Right: cumulative RCAB AUC, normalized to the highest value across the six regimens; the dotted line marks 95\% of that maximum. RCAB AUC is an efficacy proxy, not a prediction of tumor-cell depletion. Row labels give successive doses in mg. The reference ramp is 2.5 mg on day 7 and 10 mg on day 14, followed by 30 mg maintenance. The flat and aggressive regimens start with 30 or 10 mg on day 7; gentler and slower ramps use priming doses on days 7, 14, and 21, while the ultra-slow ramp adds a day-10 dose. Every regimen receives ten 30 mg maintenance doses every 21 days, starting 14 days after its last priming dose, with the same modeled pretreatment as in Figure~\ref{fig:fig1-first-dose-sweet-spot}. Lower starting doses reduce predicted first-dose CRS risk while retaining high relative RCAB exposure. All bars represent model predictions.}
 \label{fig:fig3-ramp-comparison}
 \end{figure}
 
