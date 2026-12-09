@@ -143,6 +143,9 @@ We extended these models to glofitamab, a 2:1 bispecific antibody with two arms 
 A key choice in the model is the asymmetric affinity: K\_d,CD20 = 1 nM vs. K\_d,CD3 = 30 nM. The weak CD3 affinity ensures that T-cell engagement is restricted to reactions where the antibody is already anchored to a tumor cell, reducing systemic T-cell stimulation. Given its importance, this constraint is directly encoded in the model parameters and visible in the simulation output.
 \par\medskip
 
+We used a simulated washout to ask whether CD20-bound glofitamab could continue forming bridges to CD3 after free antibody was removed. Free glofitamab was held at 100~nM for 2~hours and then set to zero.
+\par\medskip
+
 \subsection{Integration of PK/PD and QE Binding Submodels}
 
 The quasi-equilibrium (QE) binding submodel in our new model follows Ng and Bauer \cite{ref6}, and the target-mediated drug disposition framework follows Schropp et al. \cite{ref20}, as shown in Fig.~\ref{fig:glofitamab-mechanism-of-action}. Glofitamab is a 2:1 CD20xCD3 bispecific T-cell engager clinically approved for relapsed/refractory diffuse large B-cell lymphoma (DLBCL) \cite{ref22,ref26}. It uses target-mediated drug disposition, ternary complex pharmacology, CRS risk prediction, and fatigue modeling to support dose optimization.
@@ -284,7 +287,7 @@ Equation~\ref{eq:thermo-setpoint} defines the hypothalamic set-point ($T_{\mathr
 
 \subsection{Glofitamab Binding Dynamics (2:1 Architecture)}
 
-We used a simulated washout to ask whether CD20-bound glofitamab could continue forming bridges to CD3 after free antibody was removed. Free glofitamab was held at 100~nM for 2~hours and then set to zero. At the end of the binding phase, the model predicted approximately 87,000 singly CD20-bound antibodies and 48,600 bivalent CD20 anchors per cell. At the same time, approximately 11,600 complexes per cell bridged CD20 and CD3, counting both singly and doubly CD20-bound synapses (Figure~\ref{fig:glofitamab-concentration}). This shows that most CD20-bound antibody had still not engaged with CD3 at the washout time.
+At the end of the binding phase, the model predicted approximately 87,000 singly CD20-bound antibodies and 48,600 bivalent CD20 anchors per cell. At the same time, approximately 11,600 complexes per cell bridged CD20 and CD3, counting both singly and doubly CD20-bound synapses (Figure~\ref{fig:glofitamab-concentration}). This shows that most CD20-bound antibody had still not engaged with CD3 at the washout time.
 \par\medskip
 
 The fluxes in Figure~\ref{fig:glofitamab-flux} show how this balance changed. At washout, direct CD3 binding switched from net association to net dissociation. Over the next 2~hours, the CD3-only complex fell by 89\%, while the bivalent CD20-anchor population declined by only 2\%. Both synapse populations dipped briefly, then rose as CD3 recruitment by CD20-bound antibody became net positive. By 4~hours, the total number of bridges had increased from approximately 11,600 to 21,100 per cell. Under the assumed binding rates, antibody retained on B cells could therefore support further bridge formation after free drug was removed.
@@ -309,6 +312,9 @@ The fluxes in Figure~\ref{fig:glofitamab-flux} show how this balance changed. At
 \end{figure}
 
 \subsection{Comparative Analysis of 1:1 versus 2:1 Architectures}
+
+Upon washout at 2 hours, the binary IL-8R complex decayed while the ternary complex exhibited a brief upward inflection before plateauing — a direct manifestation of the avidity effect, wherein dissociating binary complexes release free receptors that tethered antibodies exploit to complete cross-linking. The result is sustained ternary occupancy in the complete absence of free drug, with implications for therapeutic activity beyond the pharmacokinetic window.
+\par\medskip
 
 Both models converge on the same core finding: avidity-driven complex stabilization allows therapeutic bridging activity to outlast free drug availability, with the highest-order complexes increasing post-washout as weaker monovalent species break apart and donate free receptors.
 \par\medskip
@@ -536,9 +542,6 @@ This aligns with the IL-6R ceiling of 3.16 × 10\textsuperscript{5} \#/cell.
 From these results, we can confirm that IL-6R is the limiting receptor. 
 The binary IL-8R complex (BS1-IL-8R, blue) accumulated steadily thereafter as excess antibodies engaged the more abundant IL-8R pool. 
 The binary IL-6R complex (BS1-IL-6R, yellow) remained near zero throughout, as any IL-6R-bound antibody rapidly completed cross-linking before a stable binary species could accumulate.
-\par\medskip
-
-Upon washout at 2 hours, the binary IL-8R complex decayed while the ternary complex exhibited a brief upward inflection before plateauing — a direct manifestation of the avidity effect, wherein dissociating binary complexes release free receptors that tethered antibodies exploit to complete cross-linking. The result is sustained ternary occupancy in the complete absence of free drug, with implications for therapeutic activity beyond the pharmacokinetic window.
 \par\medskip
 
 \subsubsection{Multivalent Binding and Avidity Effects}
